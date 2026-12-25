@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.local
+*.zip
+*.bundle
+node_modules/
+__pycache__/
+work/
+drafts/
+exports/
