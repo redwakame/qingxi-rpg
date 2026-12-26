@@ -2,6 +2,10 @@
 
 唐紫鈴、蘇晚晴、葉秋霜的全身及對話立繪以[第 35 版定案稿](Tianjidu-Trio-35/)為準。沈長風沿用第 20 版核准動作，監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。保留歷次歸檔的圖檔與審閱記錄。
 
+## 開場試映
+
+[94 秒開場分鏡與聲音規劃](opening-audio-plan/) · [九組原始分鏡](opening-study/) · [繁體字幕](opening-audio-plan/dialogue.srt)
+
 ## 立繪取用順序
 
 - [第 35 版三位女主定案稿](Tianjidu-Trio-35/) · [白底總覽](Tianjidu-Trio-35/overview.png) · [原檔清單與取景座標](Tianjidu-Trio-35/approved-v35.json)
