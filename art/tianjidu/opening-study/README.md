@@ -10,13 +10,14 @@
 | [京城・攙扶](keys/04-lift.png) | 右手握住對方，左手護肩，接住體重 |
 | [收押](keys/05-cell-door.png) | 入牢轉身，末格切到門外看長風 |
 | [夜深](keys/06-collapse.png) | 扶柵的手鬆開，身體失力，保留原因 |
-| [懸子](keys/07-unplayed-stone.png) | 監正察覺異狀，白子一直留在手中 |
+| [懸子](keys/07-unplayed-stone.png) | 監正先抬眼再抬手，右手持白子，左手執酒，全程不落子 |
 | [破曉](keys/08-awakening.png) | 低頭起身，伸手摸向空著的左肩 |
 | [探監](keys/09-zhixia.png) | 沈知夏走近，跪下開盒，牢飯留在柵內 |
 
 ## 人物與場景參考
 
-- [監正造型定案](reference/jianzheng-approved.png)採月白紫金袍、散髮、酒盞與透明天機盤。
+- [監正全身立繪](reference/jianzheng-approved.png)採散髮站姿、月白紫金袍與透明天機盤。以監正本人為準，右手橫握白子，左手執酒。白子左低右高、接近水平，抬手時仍看得見薄側緣。
+- [監正對話立繪](reference/jianzheng-dialogue.png)從全身圖左上角取 1024 × 840 像素，完整保留雙手與天機盤。兩張圖均為透明 PNG，不需鏡射或拉伸。
 - [觀星臺](reference/01-moonlight.png)保留白子與棋面間的空隙。
 - [獄中初醒](reference/02-first-breath.png)保留右手跨向左肩的習慣動作。
 - [知夏送飯](reference/03-breakfast.png)分清左側冷粥和右側家常飯。

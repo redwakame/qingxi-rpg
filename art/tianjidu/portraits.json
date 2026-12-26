@@ -39,9 +39,9 @@
     },
     {
       "name": "監正",
-      "dialogue": "Tianjidu-Cast-13/ink/jianzheng.png",
-      "full": "Tianjidu-Cast-13/ink/jianzheng.png",
-      "status": "十九 · 暫定"
+      "dialogue": "opening-study/reference/jianzheng-dialogue.png",
+      "full": "opening-study/reference/jianzheng-approved.png",
+      "status": "懸子站姿 · 定案"
     },
     {
       "name": "顧衡",
