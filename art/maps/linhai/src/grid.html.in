@@ -1,0 +1,280 @@
+<!doctype html><html lang="zh-Hant-TW">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天機渡 · 臨海城｜手繪方格圖</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153c3b;--gray:#685f4f;--paper:#fffaf1;--sand:#eed291;--line:#dacbae;--serif:"Noto Serif CJK TC","Songti TC","PMingLiU",serif}
+body{color:var(--ink);background:radial-gradient(ellipse at 50% 5%,#fff8ea,#e3dccd);min-height:100svh;margin:0;padding:18px 0 32px;font:15px/1.6 "PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+button{color:inherit;font:inherit;border:none;cursor:pointer;background:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #d59736;outline-offset:1px}
+button:disabled{opacity:.44;cursor:default}
+main{width:min(97vw,1140px, max(770px,134svh - 150px));margin:auto;box-shadow:0 6px 44px #3f342329,0 0 0 1px #24352618;border-radius:10px;background:var(--paper);overflow:hidden}
+header{min-height:66px;padding:10px 16px;background:#123e3d;color:#fff6dc;display:flex;align-items:center;gap:13px;border-bottom:2px solid #caa967}
+header svg{width:38px;color:var(--sand)}
+header strong{color:var(--sand);font:700 17px/1.5 var(--serif);letter-spacing:.1em;padding-right:14px;border-right:1px solid #d5b477af}
+h1,h2,p{margin:0}
+h1{font:800 28px/1.4 var(--serif);letter-spacing:.11em}
+h1 span{margin-left:13px;font:500 14px/1.4 "Noto Sans CJK TC",sans-serif;letter-spacing:.09em;color:#f6e5bf}
+nav{margin-left:auto;display:flex;border-radius:6px;border:1px solid #dde5c670;overflow:hidden}
+nav button{font-size:14px;color:#fff6e5;font-weight:600;padding:6px 13px;white-space:nowrap}
+nav button+button{border-left:1px solid #f9ebc472}
+nav button[aria-pressed=true]{background:#f2d397;color:var(--ink)}
+nav button:hover:not([aria-pressed=true]){background:#37625a}
+#stage{width:100%;margin:auto;position:relative;isolation:isolate;background:#fee8c6;aspect-ratio:3/2;overflow:hidden}
+#stage.square{aspect-ratio:1;width:min(100%,84svh)}
+#stage canvas,#stage img,#targets{position:absolute;inset:0;width:100%;height:100%;display:block}
+#targets{pointer-events:none}
+#targets button{position:absolute;transform:translate(-50%,-50%);width:4.2%;min-width:22px;aspect-ratio:1;pointer-events:auto;border-radius:50%}
+#targets button:hover{outline:2px solid #fff4c8;box-shadow:0 0 1px 3px #183934}
+#stage canvas{touch-action:manipulation;cursor:crosshair}
+#bar{border-block:1px solid var(--line);padding:8px 14px;display:flex;align-items:center;gap:5px;justify-content:space-between}
+#bar button{padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;font-size:14px;font-weight:600;white-space:nowrap}
+#bar svg,.legend svg{width:24px;height:24px;display:block}
+#bar button[aria-pressed=false]{color:#887e69}
+#bar button[aria-pressed=false] svg{filter:grayscale(1);opacity:.42}
+#bar button:enabled:hover{background:#f4e9ce}
+#bar button:last-child{border:1px solid #c4b69a}
+#bar button[aria-pressed=true]:last-child{background:#1d504d;color:white}
+section{display:grid;grid-template-columns:1fr 1.45fr;gap:18px;padding:16px 21px}
+#detail{border-right:1px solid var(--line);padding-right:18px}
+h2{font:800 21px/1.5 var(--serif);letter-spacing:.05em}
+h2 small{font:500 13px/1.4 sans-serif;color:#7c633c;letter-spacing:.04em;margin-left:12px}
+#detail p{color:#3c554d;font-size:14px;margin-top:5px}
+#detail button{font-size:13px;background:#e6ede0;border:1px solid #c5d2bf;color:#1d504d;padding:4px 9px;margin:9px 6px 0 0;border-radius:5px}
+#places{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#places button{font-size:13px;font-weight:550;background:#fffef6;border:1px solid #e1d5b8;border-radius:5px;padding:5px 2px}
+#places button:nth-child(-n+3){grid-column:span 2;background:#e9f1ed;border-color:#bdd2c8}
+#places button:hover,#places button[aria-pressed=true]{border-color:#97452f;background:#fbe4ce;color:#8f321b}
+#places button:nth-child(-n+3):is(:hover,[aria-pressed=true]){background:#184d60;color:white;border-color:#1c4252}
+#foot{padding:0 21px 14px;font-size:12px;color:var(--gray)}
+.printOnly{display:none}
+@media(max-width:795px){body{padding:5px 0}main{width:98vw}header{padding:8px 11px;min-height:48px;gap:8px}h1{font-size:22px}header strong{font-size:14px;padding-right:9px}header svg{width:27px}h1 span{display:none}nav button{font-size:13px;padding:5px 8px}#bar{padding:6px;gap:2px}#bar button{font-size:12px;gap:3px;padding:6px 4px}#bar svg{width:18px;height:18px}section{grid-template-columns:1fr;padding:12px;gap:12px}#detail{padding:0;border:0}#foot{padding:0 12px 12px}}
+@media(max-width:560px){header svg,header strong{display:none}h1{font-size:20px;letter-spacing:.03em}nav button{font-size:12px;padding:6px 8px}#bar{display:grid;grid-template-columns:repeat(3,1fr)}#bar button{font-size:13px}#bar svg{width:19px;height:19px}#places{gap:5px}#places button{font-size:12px}#detail h2{font-size:18px}#detail p{font-size:13px}#targets button{min-width:17px}#stage{overflow:auto}}
+@media(max-width:370px){nav button{padding:6px 5px}#places{grid-template-columns:repeat(6,1fr)}#places button:nth-child(n+4){grid-column:span 2}}
+body.print{padding:0;background:white}
+.print main{width:1122px;box-shadow:none;border-radius:0}
+.print nav,.print section,.print #bar,.print #foot{display:none}
+.print header{min-height:60px;padding:8px 21px}
+.print #badge{display:block;margin-left:auto;letter-spacing:.12em;font-size:16px;color:#ffedc7}
+.print .legend{display:flex;justify-content:space-evenly;align-items:center;padding:8px;gap:10px;min-height:50px;border-top:1px solid #c0a678;font-size:16px;font-weight:600}
+.legend div{display:flex;align-items:center;gap:6px}
+.legend svg{width:27px;height:27px}
+.print #stage.square{width:100%}
+</style>
+<main><header>
+<svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="21" cy="21" r="19"/><path d="M7 22Q21 11 35 22M10 21V28M32 21V28M7 28H16Q21 18 26 28H35M11 32H20M24 32H31M17 36H25"/><path d="M21 5L22.5 10L27 11L22.5 12L21 17L19.5 12L15 11L19.5 10Z" fill="currentColor" stroke="none"/></svg>
+<strong>天機渡</strong><h1>臨海城<span>手繪方格圖</span></h1>
+<nav><button data-mode="angle">立體街景</button><button data-mode="plane">正方格圖</button><button data-mode="old">上一版</button></nav>
+<div class="printOnly" id="badge">39 × 39　／　斜俯視</div>
+</header>
+<div id="stage"><img id="art" alt="臨海城手繪街景"><canvas id="plane" width="1536" height="1024" aria-label="點方格查看通行與遮擋"></canvas><div id="targets"></div></div>
+<div id="bar"></div>
+<div class="printOnly legend"></div>
+<section><div id="detail" aria-live="polite"></div><div id="places"></div></section>
+<div id="foot">點選房門或路面可查看逐格路線。正方格圖與立體街景使用同一份通行資料。房屋用途為示意，尚未製作室內場景。</div>
+</main>
+<script>
+const data=/*GRID*/, masks=/*MASKS*/,old=/*OLD*/,src=/*IMG*/,oldTiles=/*ORIGINAL*/;
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const icon={
+ grid:'<path d="M-19 -10L3 -16L20 -4L-2 6Z M-2 6V16L20 5V-4 M-2 16L-19 0V-10 M-8 -13L9 1 M-10 -2L12 -10" stroke="#184a49" stroke-width="3" stroke-linejoin="round" fill="#e8dbab"/>',
+ road:'<rect x="-18" y="-17" width="36" height="34" rx="5" fill="#80dfb6" stroke="#126b57" stroke-width="3"/><path d="M-12 8L-4 -2L3 4L12 -9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#135c50" stroke-width="3.6"/>',
+ doors:'<circle r="21.5" fill="#b63520" stroke="#fff1cd" stroke-width="3"/><g stroke="#fff9e7" fill="none" stroke-width="3" stroke-linecap="round"><path d="M-12 11H12M-9 10V-11H9V10"/><path d="M-8 -10L2 -7V10H-8Z" fill="#ffefc6" stroke-width="1.5"/></g><circle cx="-.5" cy="2.2" r="1.65" fill="#ac321d"/>',
+ exits:'<circle r="21.5" fill="#114f79" stroke="#fff5d6" stroke-width="3"/><path d="M0 12V-12M-10 -2L0 -12L10 -2" stroke="#fffcea" stroke-width="4.5" stroke-linecap="round" fill="none" stroke-linejoin="round"/>',
+ solid:'<path d="M-19 3L-9 -12L-3 -7L7 -18L20 3Z" fill="#b64c28" stroke="#324a44" stroke-width="2"/><path d="M-16 3V16H16V3M-8 16V7H1V16" fill="#eac579" stroke="#324a44" stroke-width="3"/>',
+ zone:'<path d="M-17 -17H17V17H-17ZM6 -17V17M-6 -17V17M-17 -6H17M-17 6H17" stroke="currentColor" stroke-width="3" fill="none"/>'
+}
+const glyph=k=>'<svg viewBox="-24 -24 48 48" aria-hidden="true">'+icon[k]+'</svg>'
+const toolbar=[['road','可走範圍'],['grid','方格線'],['doors','房屋 12'],['exits','出口 3'],['solid','前景遮擋']]
+$('#bar').innerHTML=toolbar.map(([k,s])=>'<button data-layer="'+k+'">'+glyph(k)+s+'</button>').join('')+'<button id="bare">純手繪</button>'
+$('.legend').innerHTML=[['road','可行走方格'],['doors','房屋入口 12 處'],['exits','對外出口 3 處'],['solid','前景會遮住後方格線']].map(([k,s])=>'<div>'+glyph(k)+s+'</div>').join('')
+const canvas=$('#plane'),ctx=canvas.getContext('2d'),n=data.n,art=$('#art'),nodes=$('#targets');
+let mode='angle',m=data,W=1536,H=1024,sel='',bare=false,cell=null;
+const opt={grid:true,road:true,doors:true,exits:true,solid:true};
+const fg=masks.map(d=>new Path2D(d))
+const imgs=oldTiles.map(s=>{let t=new Image();t.src=s;return t})
+const angled=()=>mode==='angle'
+function xy(x,y){
+ if(!angled())return [x*W/n,y*H/n]
+ const [a,b,c,d]=data.corners,s=x/n,t=y/n
+ return a.map((k,i)=>(1-t)*((1-s)*k+s*b[i])+t*((1-s)*c[i]+s*d[i]))
+}
+const ctr=(x,y)=>xy(x+.5,y+.5)
+const at=(p)=>ctr(p.x,p.y)
+function floorShape(x,y){const p=new Path2D();p.moveTo(...xy(x,y));p.lineTo(...xy(x+1,y));p.lineTo(...xy(x+1,y+1));p.lineTo(...xy(x,y+1));p.closePath();return p}
+const open=(x,y)=>m.rows[y]?.[x]==='.'
+const people=()=>[...m.exits,...m.doors]
+function findLine(x,y){
+ let todo=[m.center],prev=new Map([[m.center.toString(),null]])
+ for(let a of todo){if(a[0]===x&&a[1]===y)break
+ for(let [i,j] of [[a[0]-1,a[1]],[a[0]+1,a[1]],[a[0],a[1]-1],[a[0],a[1]+1]])if(open(i,j)&&!prev.has(i+','+j)){todo.push([i,j]);prev.set(i+','+j,a)}}
+ let q=[x,y],result=[];if(!prev.has(q.toString()))return result
+ while(q){result.unshift(q);q=prev.get(q.toString())}return result
+}
+function line(points,c,w,dash=[]){ctx.beginPath();points.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+function disk(x,y,r,fill,stroke='',lw=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
+const ui=(s,weight='bold')=>weight+' '+s+'px "Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",sans-serif'
+function text(t,x,y,s,c){ctx.font=ui(s);ctx.fillStyle=c;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+function plate(t,x,y,sz=23,col='#153a3b'){
+ const w=t.length*sz+26,h=sz*1.66
+ ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#ffe6a9';ctx.stroke();text(t,x,y,sz,'#fff7df')
+}
+function diagram(){
+ ctx.fillStyle='#e1d8bd';ctx.fillRect(0,0,W,H)
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+ let p=floorShape(i,j);ctx.fillStyle=open(i,j)?'#faf4e3':((i+j)%2?'#d8d0bb':'#dbd3be');ctx.fill(p)
+ }
+ const size=W/n
+ for(let [x,y,w,h,c] of [[0,1,7,6,0],[7,1,8,6,1],[16,1,7,5,0],[24,1,7,5,0],[31,1,8,4,1],[0,11,10,7,1],[13,11,4,6,0],[21,10,5,8,1],[26,10,4,8,1],[30,10,4,8,0],[34,10,5,7,1],[0,22,5,9,0],[6,23,4,6,0],[28,22,11,8,1],[0,35,39,4,0],[12,28,4,2,2],[14,32,3,3,2],[22,25,4,3,2],[22,31,3,2,2]]){
+ ctx.save()
+ ctx.translate(x*size,y*size)
+ let a=w*size,b=h*size
+ ctx.fillStyle=['#627c80','#ae5c3c','#b3883b'][c];ctx.fillRect(3,3,a-6,b-6)
+ ctx.fillStyle=['#8ba3a1','#d4895f','#deb364'][c];ctx.fillRect(3,3,a-6,b*.46)
+ for(let j=8;j<a-5;j+=10)line([[j,9],[j,b-8]],'#2d292830',2)
+ line([[4,b*.47],[a-4,b*.47]],'#edd090',5)
+ ctx.restore()
+ }
+ for(let [x,y,r] of [[19,29,2],[18.2,29.1,1.4],[19.6,29.8,1.1]])disk(...ctr(x,y),size*r,'#5b8262','#476144',2)
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(open(i,j)){ctx.fillStyle='#faf4e3';ctx.fill(floorShape(i,j))}
+ if(!bare){
+ for(let p of m.doors)plate(p.name,...ctr(p.tx,p.ty-1.65),22)
+ text('榕樹',...ctr(18.8,29.1),22,'#fffce6')
+ }
+}
+function roadLayer(proj){
+ const square=mode==='plane'
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+ let ok=open(x,y),p=floorShape(x,y)
+ if(ok&&opt.road){
+ ctx.fillStyle=square?'#92dcb9':opt.solid?'rgba(34,204,153,.28)':'rgba(0,207,170,.42)';ctx.fill(p)
+ }
+ if(opt.grid&&(ok||square||!opt.solid)){
+ ctx.strokeStyle=ok?(opt.road?'#07575296':'#45331f8c'):'#3644434c';ctx.lineWidth=square?1.1:ok?1.22:.82;ctx.stroke(p)
+ }
+ if(ok&&opt.road){
+ let x1=x+1,y1=y+1,a=xy(x,y),b=xy(x1,y),c=xy(x1,y1),d=xy(x,y1)
+ const color=square?'#346f60':'#066452ce',w=1.8
+ if(!open(x,y-1))line([a,b],color,w);if(!open(x1,y))line([b,c],color,w)
+ if(!open(x,y1))line([d,c],color,w);if(!open(x-1,y))line([d,a],color,w)
+ }
+ }
+ if(square&&opt.grid)for(let k of [13,26]){line([xy(k,0),xy(k,n)],'#184344a6',3,[10,5]);line([xy(0,k),xy(n,k)],'#184344a6',3,[10,5])}
+ if(proj&&angled()&&opt.solid){
+ ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000'
+ for(let p of fg)ctx.fill(p)
+ ctx.globalCompositeOperation='source-over'
+ }
+}
+function route(path){
+ if(path.length>0){
+ const points=path.map(t=>ctr(...t))
+ for(let [i,j] of path){ctx.fillStyle='#ffd979cf';ctx.fill(floorShape(i,j))}
+ line(points,'#10354c',7);line(points,'#ffebaf',3.3,[4,9])
+ disk(...points[0],9,'#15394a','#ffe598',4)
+ disk(...points.at(-1),8,'#ffe491','#143540',4)
+ }
+}
+function target(p,x,y,r){
+ const b=document.createElement('button');b.setAttribute('aria-label',p.name);b.dataset.point=p.id;b.title=p.name;b.style.left=(x*100/W)+'%';b.style.top=(y*100/H)+'%';b.style.width=(r*2.32*100/W)+'%';nodes.append(b)
+}
+function marker(p){
+ const ex=p.id.length===1,focus=p.id===sel
+ if(!opt[ex?'exits':'doors']&&!focus)return
+ let [x,y]=ex?at(p):(angled()?p.hinge:ctr(p.tx,p.ty))
+ if(mode==='old'&&!ex)[x,y]=ctr(p.tx,p.ty)
+ if(angled()&&ex)[x,y]=({N:[937,205],W:[248,369],E:[1327,617]})[p.id]
+ if(!angled()&&ex){x=Math.min(W-36,Math.max(36,x));y=Math.min(H-36,Math.max(36,y))}
+ let r=ex?28:angled()?19:18
+ if(focus)disk(x,y,r+8,'#fff1af','#153a3f',4)
+ ctx.save();ctx.shadowColor='#18171390';ctx.shadowBlur=5;ctx.shadowOffsetY=3
+ disk(x,y,r,ex?'#124c73':'#b94027','#fff3d0',3)
+ ctx.restore()
+ if(ex){
+ let rotation=({N:0,W:-Math.PI/2,E:Math.PI/2})[p.id]+(angled()?({N:.46,W:.23,E:.23})[p.id]:0)
+ ctx.save();ctx.translate(x,y);ctx.rotate(rotation);line([[0,14],[0,-14]],'#fffae9',5);line([[-11,-3],[0,-14],[11,-3]],'#fffae9',5);ctx.restore()
+ let pos=angled()?({N:[1100,48],W:[108,330],E:[1442,651]})[p.id]:p.id==='N'?[x-103,y]:[x+(p.id==='W'?94:-94),y]
+ if(angled()){let a=({N:[[965,180],[1037,49]],W:[[219,362],[162,342]],E:[[1358,624],[1385,635]]})[p.id]
+ line(a,'#fff3ca',5);line(a,'#20495a',2.6)}
+ plate(p.name,...pos,25,'#154965')
+ target(p,...pos,37)
+ }else{
+ ctx.save();ctx.translate(x,y);ctx.scale(r/20,r/20);line([[-9,10],[-9,-11],[9,-11],[9,10]],'#fffbe9',3)
+ ctx.beginPath();ctx.moveTo(-7,-10);ctx.lineTo(3,-7);ctx.lineTo(3,11);ctx.lineTo(-7,11);ctx.closePath();ctx.fillStyle='#fff3ce';ctx.fill()
+ line([[-12,11],[12,11]],'#fffbe9',3);disk(0,2,1.6,'#a53824');ctx.restore()
+ }
+ target(p,x,y,r)
+}
+function render(){
+ nodes.replaceChildren()
+ const angle=angled()
+ W=angle?1536:1254;H=angle?1024:1254
+ canvas.width=W;canvas.height=H
+ ctx.lineJoin=ctx.lineCap='round'
+ $('#stage').classList.toggle('square',!angle)
+ art.style.display=angle?'block':'none'
+ if(mode==='old')imgs.forEach((im,k)=>ctx.drawImage(im,k%3*418,Math.floor(k/3)*418))
+ if(mode==='plane')diagram()
+ const place=people().find(p=>p.id===sel)
+ const chosen=place?[place.x,place.y]:cell
+ const path=chosen?findLine(...chosen):[]
+ if(!bare){
+ roadLayer(false);route(path)
+ if(angle&&opt.solid){
+ ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';for(let p of fg)ctx.fill(p)
+ ctx.globalCompositeOperation='source-over'
+ }
+ if(chosen){
+ let p=floorShape(...chosen);ctx.fillStyle=path.length?'#ffda745c':'#e041295e';ctx.fill(p);ctx.strokeStyle=path.length?'#bc6217':'#a01d17';ctx.lineWidth=3;ctx.stroke(p)
+ }
+ for(let p of people())marker(p)
+ }
+ all('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+ all('button[data-layer]').forEach(b=>{b.disabled=!angle&&b.dataset.layer==='solid';b.setAttribute('aria-pressed',!bare&&!b.disabled&&opt[b.dataset.layer])})
+ $('#bare').textContent=bare?'顯示標記':mode==='plane'?'純分區':'純手繪'
+ $('#bare').setAttribute('aria-pressed',String(bare))
+ all('#places button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.point===sel))
+ $('.legend div:last-child').innerHTML=mode==='plane'?glyph('zone')+'每區 13 × 13 格':glyph('solid')+'前景會遮住後方格線'
+ $('#badge').textContent='39 × 39　／　'+(angle?'立體街景':mode==='plane'?'正方格圖':'上一版')
+ let head=angle?'榕樹市集':mode==='plane'?'方格俯視':'直街舊圖',sub=angle?'39 × 39 格':mode==='plane'?'每區 13 × 13 格':'比較視角'
+ let note=angle?'點「看榕樹後方」，再切換「前景遮擋」，就能比較同一條路經過樹冠下的效果。':mode==='plane'?'這是立體街景的俯視圖。格子實際是正方形，斜看時會沿著地面縮短。深色虛線劃分九區。':'舊版為正面視角。這裡依舊圖的可走輪廓重新劃格，方便比較建築朝向和入口位置。'
+ let buttons=''
+ if(place||chosen){
+ const [x,y]=chosen
+ head=place?place.name:(path.length?'可行走':'不可行走')
+ sub='第 '+(x+1)+' 欄 · 第 '+(y+1)+' 列'
+ note=path.length?'從市集沿方格走 '+(path.length-1)+' 格'+(place?(place.id.length===1?'可到出口。':'可到門前，停在門檻外一格。'):'可到這裡。'):'這一格沒有開放通行。'
+ if(angle&&path.length){let count=path.filter(c=>fg.some(f=>ctx.isPointInPath(f,...ctr(...c)))).length;if(count)note+=opt.solid?' 路線有 '+count+' 格的中心被前景遮住。關閉「前景遮擋」可看全程。':' 已顯示被遮住的 '+count+' 格。' }
+ buttons='<button id="clear">收起路線</button>'
+ }
+ if(bare){head=mode==='plane'?'街坊分區':'純手繪';sub='未疊加標記';note='點「顯示標記」可切換回格線與入口示意。'}
+ else if(!place&&!cell&&angle)buttons='<button id="tree">看榕樹後方</button><button data-point="N">看城門下方</button>'
+ $('#detail').innerHTML='<h2>'+head+'<small>'+sub+'</small></h2><p>'+note+'</p>'+buttons
+}
+function modeChange(k){mode=k;m=k==='old'?old:data;cell=null;render()}
+function pick(id){sel=sel===id?'':id;bare=false;cell=null;render()}
+$('#places').innerHTML=[data.exits[1],data.exits[0],data.exits[2],...data.doors].map(p=>'<button data-point="'+p.id+'">'+p.name+'</button>').join('')
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button')
+ if(!el)return
+ let d=el.dataset
+ if(d.mode)return modeChange(d.mode)
+ if(d.point)return pick(d.point)
+ if(d.layer){let k=d.layer;if(bare){bare=false;opt[k]=true}else opt[k]=!opt[k]}
+ if(el.id==='tree'){sel='';cell=[12,24];opt.solid=true;opt.grid=true;opt.road=true}
+ if(el.id==='clear'){sel='';cell=null}
+ if(el.id==='bare'){bare=!bare;sel='';cell=null}
+ render()
+})
+canvas.addEventListener('click',e=>{
+ if(bare)return
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
+ let t=null
+ for(let j=0;j<n&&!t;j++)for(let i=0;i<n;i++)if(ctx.isPointInPath(floorShape(i,j),x,y)){t=[i,j];break}
+ sel='';cell=t;render()
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){sel='';cell=null;bare=false;render()}})
+art.src=src
+Promise.all([art,...imgs].map(im=>im.decode())).then(()=>{render();window.ready=true})
+</script>
+</html>

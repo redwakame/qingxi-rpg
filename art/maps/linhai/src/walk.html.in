@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143b39">
+<title>天機渡 · 臨海城｜沈長風試走</title>
+<style>
+*{box-sizing:border-box}
+:root{--deep:#123b3a;--green:#15534d;--gold:#f4d394;--paper:#fff8e9;--edge:#cead72;--serif:"Songti TC","Noto Serif CJK TC","Source Han Serif TC","PMingLiU",serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#fdf4df,#ded5c2);color:var(--deep);font:15px/1.45 "PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;overscroll-behavior:none}
+main{width:min(100%,1440px);height:min(100svh,1060px);min-height:480px;background:var(--paper);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;box-shadow:0 15px 55px #38251136}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:color .13s,background-color .13s,box-shadow .13s}
+button:disabled{cursor:default;opacity:.5}button:focus-visible{outline:3px solid #e39118;outline-offset:-3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.tools,footer,.routes,.title,.strip,.group{display:flex;align-items:center}
+header{padding:12px 24px;background:linear-gradient(105deg,#113435,#194842 54%,#103334);box-shadow:inset 0 -2px #d6b471;z-index:1;color:#fff5da;justify-content:space-between;gap:12px}
+.title{gap:13px;white-space:nowrap}
+.title>svg{width:38px;height:38px;color:var(--gold)}
+.title strong{font:800 20px var(--serif);color:var(--gold);letter-spacing:.16em}
+h1{font:800 25px/1.25 var(--serif);letter-spacing:.13em;margin:0;padding-left:18px;border-left:1px solid #ffe2ac73}
+.title small{font-size:13px;letter-spacing:.13em;color:#e1ddbf}
+.tools{gap:8px}
+.tools button{height:35px;border-radius:6px;border:1px solid #fff2c43d;font-size:14px;letter-spacing:.04em;padding:0 13px}
+.tools button svg{width:17px;height:17px;color:var(--gold)}
+.tools button[aria-pressed=true]{background:var(--gold);color:var(--deep)}.tools button[aria-pressed=true] svg{color:inherit}
+#stage{width:100%;position:relative;flex:1;min-height:0;background:#f3dec1;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#scene{position:absolute;width:100%;height:100%;inset:0;cursor:crosshair;display:block}
+#stage:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22px #492a1614;pointer-events:none}
+.hud{position:absolute;background:#102e2bee;color:#fff7dd;outline:1px solid #ecc88e;outline-offset:-2px;box-shadow:0 2px 12px #301c1340;backdrop-filter:blur(7px);border-radius:9px}
+#identity{display:flex;align-items:center;gap:9px;padding:6px 16px 6px 6px;top:18px;left:19px;pointer-events:none;border-radius:32px 8px 8px 32px;min-width:152px}
+#avatar{border:1.5px solid #f4d492;background:radial-gradient(#fff3ca,#bf8c52);border-radius:50%;width:47px;height:47px}
+#identity strong{font:700 18px/1.42 var(--serif);letter-spacing:.14em}
+#status{display:flex;align-items:center;gap:6px;font-size:12px;color:#f5daa6;white-space:nowrap;letter-spacing:.03em}
+#status:before{content:"";display:block;background:#9ee5bc;width:6px;height:6px;border-radius:50%}
+#status[data-tone=blocked]:before{background:#ff957b}#status[data-tone=shade]:before{background:#efbc63}
+#zoom{right:19px;top:18px;padding:2px;display:flex;align-items:center}
+#zoom button{height:37px;min-width:39px;font-size:14px}
+#zoom button+button{border-left:1px solid #e7c48466}
+#zoom #whole{padding:0 12px;min-width:76px}
+#zoom #whole[aria-pressed=true]{color:var(--gold)}
+#zoom #whole svg{width:17px;height:17px}
+#pad{position:absolute;width:132px;height:132px;bottom:18px;left:22px;border-radius:50%;background:radial-gradient(#103936a3,#123732c7);outline:1px solid #f2ce88;outline-offset:-4px;box-shadow:0 4px 14px #30150249;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);align-content:center;touch-action:none;cursor:pointer;color:#ffedc3;backdrop-filter:blur(3px)}
+#pad svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.5;pointer-events:none}
+#pad .key{fill:#f7d695;stroke:#ffebc7;stroke-width:1.1}
+#pad .key.on{fill:white;stroke:white;stroke-width:2.8}
+#nub{position:absolute;top:50%;left:50%;width:35%;height:35%;transform:translate(-50%,-50%);background:linear-gradient(150deg,#39736a,#123b38);box-shadow:0 3px 6px #10282077,inset 0 1px 4px #ffffff47;border:1.5px solid #e6c885;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+#nub:after{content:"";width:24%;height:24%;transform:rotate(45deg);border:1px solid var(--gold)}
+#motion{bottom:20px;right:19px;gap:9px;position:absolute;display:flex;align-items:center}
+#motion button{position:relative;min-width:74px;min-height:40px;padding:0 13px;font-size:14px}
+#motion button[aria-pressed=true],#motion button.active{background:#ffe0a5;color:#133934;outline-color:#825d2f}
+#motion button svg{width:17px;height:17px}
+#notice{position:absolute;inset:auto 50% 22px auto;transform:translateX(50%);padding:10px 17px;color:#fff0c5;z-index:2;font-size:14px;white-space:nowrap;pointer-events:none}
+#legend{top:88px;left:20px;font-size:12px;padding:7px 11px;line-height:1.6;pointer-events:none}
+#legend i{display:inline-block;width:9px;height:9px;margin:0 6px 0 9px;background:#59e3c7}#legend i:first-child{margin-left:0}#legend i+b{margin-left:12px;color:var(--gold);font-size:16px}
+footer{padding:14px 24px;border-top:2px solid #c7a266;gap:15px;justify-content:space-between;background:linear-gradient(180deg,#fff9ec,#fbf3e3);flex-wrap:wrap}
+.routes{gap:10px}
+.routes>strong{font:800 17px var(--serif);letter-spacing:.11em;margin-right:4px}
+.routes button{font-size:15px;letter-spacing:.07em;border:1px solid #b69f75;background:#fffaf1;border-radius:7px;height:43px;min-width:100px;padding:0 14px;box-shadow:0 2px 0 #85603113;gap:9px}
+.routes button svg{height:24px;width:24px;color:#995824;stroke-width:1.3}
+.routes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}
+.routes button[aria-pressed=true] svg{color:var(--gold)}
+.help{font-size:13px;color:#63533e;line-height:1.9;text-align:right;display:flex;column-gap:17px;align-items:center}
+.help span{white-space:nowrap}
+kbd{font:600 12px ui-monospace,monospace;display:inline-block;letter-spacing:.03em;line-height:1.6;min-width:22px;text-align:center;padding:1px 6px;margin-right:4px;background:#fffef6;color:#254840;border:1px solid #cdbf9d;border-bottom:2px solid #c6b592;border-radius:4px}
+.touchhint{display:none}
+[hidden]{display:none!important}
+@media(hover:hover){.tools button:hover,#zoom button:hover:not(:disabled){background:#ffffff20}.routes button:hover:not([aria-pressed=true]){border-color:#846132;background:#f4e7c8}.tools button[aria-pressed=true]:hover{background:#ffe2aa} #motion button:hover{filter:brightness(1.16)}}
+@media(min-width:1100px) and (min-height:720px){main{width:min(97vw,1440px);height:min(96svh,1060px);border-radius:12px}}
+@media(max-width:970px){.help{font-size:12px;gap:10px}.help span:nth-child(2){display:none}.routes button{min-width:82px;padding:0 11px;gap:6px}footer{padding:11px 16px}.routes{gap:7px}header{padding:11px 16px}.title{gap:10px}.tools button{padding:0 10px}}
+@media(max-width:810px),(pointer:coarse){.help{display:none}.touchhint{display:block;text-align:center;color:#655741;font-size:12px}footer{justify-content:center;gap:8px 18px}}
+@media(max-width:700px){.title small,.long{display:none}.title strong{font-size:17px;letter-spacing:.04em}.title>svg{width:30px;height:30px}.title{gap:7px}h1{font-size:21px;padding-left:10px;letter-spacing:.07em}header{padding:10px 12px}.tools{gap:6px}.tools button{gap:5px;padding:0 9px}#pad{width:114px;height:114px;bottom:13px;left:13px}#motion{bottom:15px;right:13px;gap:5px}#motion button{padding:0 10px;min-width:68px}#identity{top:12px;left:12px;min-width:134px;padding:5px 11px 5px 5px;gap:6px}#avatar{width:40px;height:40px}#identity strong{font-size:16px}#status{font-size:11px}#zoom{top:12px;right:12px}#zoom #whole{min-width:60px;padding:0 7px}#zoom button{min-width:33px;height:35px}.routes{width:100%;max-width:440px}.routes>strong{font-size:15px;margin-right:0;letter-spacing:.04em}.routes button{flex:1;font-size:14px;padding:0 7px;min-width:0;height:41px;gap:4px}.routes button svg{width:21px}.touchhint{width:100%}footer{padding:12px 11px max(10px,env(safe-area-inset-bottom));gap:7px}#notice{bottom:140px;font-size:13px}#legend{top:70px;left:11px}}
+@media(max-width:450px){.tools button{font-size:12px;gap:3px;padding:0 7px;height:34px}.tools button svg{width:16px;height:16px}.tools #reset span{display:none}.tools #reset{width:33px}.title>svg{width:26px}.title strong{font-size:16px}header{gap:5px;padding:9px}.routes{gap:5px}.routes button{letter-spacing:.01em}.routes>strong{font:600 14px var(--serif)}}
+@media(max-width:375px){.title>svg,.tools #reveal svg,.tools #grid svg{display:none}.routes>strong{font-size:12px}#zoom #whole svg{display:none}#zoom #whole{min-width:44px}#motion button{gap:4px;min-width:59px;font-size:13px}.routes button svg{width:17px}}
+@media(max-height:540px) and (orientation:landscape){main{height:100svh;min-height:290px}header{padding:5px 12px}header .title>svg{width:28px;height:28px}.title strong{font-size:16px}h1{font-size:20px}.tools button{height:30px}.routes button{height:34px;font-size:14px}footer{padding:5px 13px}.help,.touchhint{display:none}#identity,#zoom{top:8px}#identity{left:10px}#avatar{height:35px;width:35px}#zoom{right:10px}#pad{width:92px;height:92px;bottom:9px;left:12px}#motion{bottom:9px;right:10px}#legend{top:64px;left:10px}#notice{bottom:7px}#motion button{min-height:33px}}
+</style></head>
+<body><main>
+<header><div class="title">
+<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19"/><path d="M7 22Q21 11 35 22M10 21V28M32 21V28M7 28H16Q21 18 26 28H35M11 32H20M24 32H31M17 36H25"/><path d="M21 5L22.5 10L27 11L22.5 12L21 17L19.5 12L15 11L19.5 10Z" fill="currentColor" stroke="none"/></svg>
+<strong>天機渡</strong><h1>臨海城</h1><small>試走示意</small></div>
+<div class="tools">
+<button id="grid" aria-pressed="false" title="顯示可走範圍與腳底碰撞圈"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg><span><span class="long">腳下</span>格線</span></button>
+<button id="reveal" aria-pressed="false" title="讓被擋住的部分半透明顯示"><svg viewBox="0 0 24 24"><path d="M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="4"/></svg><span>透視<span class="long">前景</span></span></button>
+<button id="reset" aria-label="回到市集起點" title="回到市集起點"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg><span>重置</span></button>
+</div></header>
+<section id="stage">
+<canvas id="scene" aria-label="臨海城試走地圖，可以點擊地面、用方向鍵或 WASD 沿街移動"></canvas>
+<div id="identity" class="hud"><canvas width="140" height="140" id="avatar"></canvas><div><strong>沈長風</strong><div id="status">準備中</div></div></div>
+<div id="zoom" class="hud">
+<button id="minus" aria-label="縮小" title="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="whole" aria-pressed="false" title="切換全城與跟隨長風"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="3"/></svg><span>全城</span></button>
+<button id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<div id="legend" class="hud" hidden><i></i>可走範圍<b>◎</b> 腳底碰撞圈</div>
+<div id="pad" role="group" aria-label="按住或拖曳方向盤，沿街道行走">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="31" stroke="#ffdb9c" opacity=".38"/>
+<path class="key" d="M53 21L60 12L67 21L60 18Z"/><path class="key" d="M99 53L108 60L99 67L102 60Z"/><path class="key" d="M53 99L60 108L67 99L60 102Z"/><path class="key" d="M21 53L12 60L21 67L18 60Z"/></svg><div id="nub"></div></div>
+<div id="motion"><button id="slow" class="hud" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h3m-4 5h5m-3 5h3M18 5l-5 7 5 7M12 5l-5 7 5 7"/></svg>慢走</button>
+<button id="stop" class="hud" title="立即停下（空白鍵）"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></svg>停步</button></div>
+<div id="notice" hidden role="status" class="hud"></div>
+</section>
+<footer><div class="routes"><strong>自動試走</strong>
+<button data-test="tree" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 20q2-4 1-7l-4-3m6 10q-1-4 1-8l3-2M5 21h14M12 14l2-6"/><path d="M8 13C1 15 0 8 5 7C4 4 7 3 9 4C11 0 16 2 17 5C20 4 21 6 20 8C25 12 20 16 15 13"/></svg>榕樹</button>
+<button data-test="roof" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 9Q7 11 9 4H15Q17 11 23 9Q22 13 19 13H5Q2 13 1 9ZM6 13v7M18 13v7M10 20v-5h4v5M3 20h18M11 4l-2 6M13 4l2 6"/></svg>屋簷</button>
+<button data-test="gate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 6Q7 8 9 3h6Q17 8 23 6l-3 3H4ZM6 9v4M18 9v4M10 9v4M14 9v4M2 21h7v-3a3 3 0 1 1 6 0v3h7l-2-8H4Z"/></svg>城門</button>
+</div><div class="help"><span><kbd>WASD</kbd> 或方向鍵行走</span><span>點地面前往</span><span><kbd>空白鍵</kbd>停步</span></div>
+<div class="touchhint">拖動搖桿或點地面行走 · 手動操作可隨時接手</div></footer>
+</main>
+<script>
+'use strict'
+const zones=/*ZONES*/, artSrc=/*TOWN*/, heroSrc=/*HERO*/,doors=/*DOORS*/;
+/*GROUND*/
+/*BEHAVIOR*/
+</script>
+</body></html>
