@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天機渡｜葉秋霜與監正・第九版立繪對照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123d3c;--rim:#baa176;--paper:#f9f5ea;--bg:radial-gradient(ellipse at 50% 34%,#fffdf7,#f5efdf 70%,#e9e0cb);font-family:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;color:var(--ink)}
+:root.dark{--bg:radial-gradient(ellipse at 46% 26%,#386063,#142f34 82%)}
+body{margin:0;background:var(--paper);border-top:5px solid var(--ink);min-height:100dvh}
+main{width:min(96%,1280px);margin:auto;padding:18px 0}
+h1,header,nav,footer,aside,.caption,.line{display:flex;align-items:center}
+h1{font-size:clamp(26px,3vw,42px);letter-spacing:.12em;margin:0;white-space:nowrap;font-weight:600}
+h1 svg{width:1.2em;height:1.2em;margin-right:.27em;color:#a58146}
+h1 span{font-size:.53em;font-weight:500;letter-spacing:.16em;border-left:1px solid var(--rim);padding-left:.8em;margin-left:.45em}
+h1 small{font-size:12px;letter-spacing:.08em;padding:4px 1px 2px 2px;background:#a04330;color:#fff7dc;writing-mode:vertical-rl;border:1px solid #fff1d8;outline:1px solid #a04330;margin:0 6px 0 8px;transform:rotate(3deg)}
+header{justify-content:space-between;border-bottom:1px solid var(--rim);padding-bottom:12px;position:relative;gap:14px}
+header:after{content:"";height:1px;background:#c5b08b80;position:absolute;bottom:-5px;left:0;right:0}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--rim);letter-spacing:.04em;padding:8px 16px}
+button:hover{box-shadow:inset 0 0 0 1px #b88454}
+button:focus-visible{outline:3px solid #c1502a;outline-offset:-4px}
+button[aria-pressed=true]{color:#fff4db;background:var(--ink)}
+nav{justify-content:center;gap:5px;flex-wrap:wrap}
+aside,footer{justify-content:space-between;gap:12px}
+aside{margin:22px 0 12px}
+aside h2{font-size:clamp(16px,2vw,23px);font-weight:600;letter-spacing:.12em;margin:0}
+aside button,footer button{padding:6px 12px;font-size:15px}
+#scroll{overflow-x:auto;overscroll-behavior-x:contain}#pair.large{width:max(152%,890px)}footer{margin-top:13px;color:#634e36;font-size:15px;letter-spacing:.035em}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{min-width:0;display:block;padding:0;background:var(--bg);border:1px solid var(--rim);cursor:zoom-in}
+.mat{overflow:hidden;position:relative;display:block;aspect-ratio:1/1.107}
+.mat:after{content:"";position:absolute;inset:7px 7px -1px;border:1px solid #bfa26761}
+img{display:block;height:auto;max-width:none}
+.mat img{position:absolute}
+.caption{background:var(--ink);color:#fff0ce;justify-content:center;gap:20px;font-size:clamp(18px,2vw,25px);letter-spacing:.13em;padding:10px 2px}
+.caption:before,.caption:after{content:"";width:16%;height:1px;background:#b090597d}
+.caption em{font-size:.73em;color:#efd6ab;font-style:normal;letter-spacing:.06em}
+#scene{aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#162535;isolation:isolate}
+#scene .back{position:absolute;inset:-1%;width:102%;height:102%;object-fit:cover;object-position:center top;filter:blur(3px) brightness(.6) saturate(.76)}
+#scene:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#061e21e3,transparent 55%),radial-gradient(ellipse,transparent 60%,#09152b77);z-index:0}
+.actor{position:absolute;z-index:1;filter:drop-shadow(0 4px 10px #0008);height:auto}
+#seer{width:42%;left:6.7%;top:3.5%}
+#seer.wide{width:45.5%;top:auto;bottom:23%;left:4.3%}
+#leaf{width:59%;left:41.5%;top:2.3%;clip-path:inset(0 0 53% 0)}
+#scene[data-line="0"] #leaf,#scene[data-line="1"] #seer{filter:drop-shadow(0 3px 10px #000a) brightness(.81) saturate(.85)}
+.words{position:absolute;z-index:2;bottom:3%;left:6%;width:88%;height:21.5%;background:linear-gradient(110deg,#0c2829fc,#163b38fc,#0a2929fc);padding:1.6cqw 2.8cqw;text-align:left;box-shadow:0 5px 30px #031713a0,inset 0 0 45px #01181880;color:#fff0cf;border:1px solid #c4a46d;outline:1px solid #aa885785;outline-offset:-5px}
+.words:before,.words:after{position:absolute;content:'';width:1cqw;height:1cqw;border:1px solid #b89353}
+.words:before{top:5px;left:5px;border-top:none;border-left:none}
+.words:after{bottom:5px;right:5px;border-bottom:none;border-right:none}
+.line{gap:1.05cqw;font-size:1.85cqw;line-height:1.25;color:#f3ce87;letter-spacing:.16em}
+.line:before{content:'';width:.83cqw;height:.83cqw;background:#a83e20;border:1px solid #e6b868;transform:rotate(45deg)}
+.line:after{content:'';flex-grow:1;height:1px;background:linear-gradient(90deg,#c4a45d80,transparent)}
+#speech{font-size:1.74cqw;letter-spacing:.045em;margin-top:1.14cqw;line-height:1.5}
+#count{position:absolute;bottom:1.1cqw;right:2cqw;color:#dfc999;font-size:1.15cqw}
+dialog{margin:auto;padding:0;width:96vw;height:96dvh;max-width:none;max-height:none;border:1px solid var(--rim);background:var(--paper);color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto 1fr}
+dialog::backdrop{background:#041918d9}
+#bar{display:flex;gap:6px;align-items:center;padding:10px}
+#bar b{margin-right:auto}
+#bar button{padding:6px 11px}
+#zoom{overflow:auto;background:var(--bg)}
+#zoom img{margin:auto}
+[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1030px){header{flex-direction:column}main{width:96%;padding:12px 0}}
+@media(max-width:680px){nav button{padding:6px;font-size:14px}.caption{gap:8px;font-size:16px}.caption:before,.caption:after{display:none}aside{flex-wrap:wrap;margin:16px 0 10px}aside button,footer button{font-size:13px;padding:6px}#pair{gap:4px}footer{font-size:13px;flex-wrap:wrap}#bar{font-size:13px;padding:5px}#bar button{padding:5px 7px}.mat:after{inset:3px 3px -1px}.words{outline:none}.words:before,.words:after{display:none}#speech{font-size:2.35cqw}.line{font-size:2.4cqw}#count{display:none}}
+</style></head>
+<body><main><header><h1><svg aria-hidden="true" viewBox="-36 -36 72 72" fill="none" stroke="currentColor">
+<circle r="29"/><circle r="25" stroke-dasharray="1 3.91" stroke-width="3"/><circle r="19"/>
+<path d="M-34 0L-10-6 -6-10 0-34 6-10 10-6 34 0 10 6 6 10 0 34 -6 10 -10 6Z"/>
+<path d="M-21-21L0-6 21-21 6 0 21 21 0 6 -21 21 -6 0Z" fill="currentColor"/><circle r="4" fill="#173c3a"/>
+</svg>天機渡<span>立繪對照</span><small>第九版</small></h1>
+<nav id="tabs" aria-label="對照方式"><button>秋霜近景</button><button>五官</button><button>衣裝全圖</button><button>監正坐姿</button><button>對話試排</button></nav></header>
+<aside><h2 id="title"></h2><nav id="adjust"><button id="baseline">左側換第八版</button><button id="theme">深色底</button></nav><nav id="frame"><button id="wide">改看長椅原圖</button><button id="next">下一句</button></nav></aside>
+<div id="scroll"><section id="pair"></section></div>
+<section id="scene" aria-label="對話試排" hidden>
+<img class="back" alt="" src="data:image/webp;base64,@@png[Tianjidu-Cast-09/backdrop.webp]@@"><img class="actor" id="seer" alt="監正"><img class="actor" id="leaf" alt="葉秋霜">
+<div class="words"><div class="line" id="speaker"></div><div id="speech"></div><span id="count"></span></div></section>
+<footer><span id="note"></span><button id="expand">放大並排</button></footer>
+</main>
+<dialog><div id="bar"><b id="who"></b><button id="minus" aria-label="縮小">−</button><button id="fit">100%</button><button id="plus" aria-label="放大">＋</button><button id="close">關閉</button></div><div id="zoom"><img alt=""></div></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const pics={"q0":{"src":"data:image/png;base64,@@png[Tianjidu-Cast-02/art/qiushuang.png]@@","label":"葉秋霜","tag":"定案原稿","alt":"葉秋霜・定案原稿","upper":[86,54,1040,1144],"face":[326,65,500,460],"costume":[-18,0,1290,1720],"w":1254,"h":1720},"q8":{"src":"data:image/png;base64,@@png[Tianjidu-Cast-08/art/qiushuang.png]@@","label":"葉秋霜","tag":"第八版","alt":"葉秋霜・第八版","upper":[96,3,808,888.8],"face":[284,12,388,356.96],"costume":[-112.5,-11,1212,1616],"w":987,"h":1593},"q9":{"src":"data:image/png;base64,@@png[Tianjidu-Cast-09/art/qiushuang.png]@@","label":"葉秋霜","tag":"第九版候選","alt":"葉秋霜・第九版候選","upper":[93,-13,796,875.6],"face":[270,-5,382,351.44],"costume":[-112.5,-11,1212,1616],"w":987,"h":1593},"j0":{"src":"data:image/png;base64,@@png[Tianjidu-Cast-05/art/jianzheng.png]@@","label":"監正","tag":"長椅原稿","alt":"監正・長椅原稿","w":1448,"h":1086},"j9":{"src":"data:image/png;base64,@@png[Tianjidu-Cast-09/art/jianzheng-dialogue.png]@@","label":"監正","tag":"對話近景","alt":"監正・對話近景","w":1254,"h":1254}}
+const src=key=>pics[key].src
+const tabs=[...document.querySelectorAll('#tabs button')]
+let view=0,eight=false,wide=false,turn=0,scale=1
+const titles=['葉秋霜　／　神情與身形','葉秋霜　／　眉眼與輪廓','葉秋霜　／　衣裝與佩劍','監正　／　觀星與對話','監正與葉秋霜　／　對話試排']
+const tips=['兩張以相近的臉部大小並排。點人物可放大原圖。','兩張以眼睛高度對齊。點人物可放大原圖。','紅衣原稿畫到膝下，第九版畫到鞋底。點人物可放大原圖。','圖鑑保留長椅與全盤。對話採坐姿近景，保留白子與撫鬚手勢。','台詞與場景僅供試排，人物按原圖比例顯示。']
+function card(key,v){
+ const p=pics[key],c=document.createElement('button')
+ c.className='card'
+ const [x,y,w,h]=v===0?p.upper:v===1?p.face:v===2?p.costume:[0,0,p.w,p.w]
+ let hold=v===3?'inset:0;width:100%;height:100%;object-fit:contain;padding:1.6%':('left:'+(-x/w*100)+'%;top:'+(-y/h*100)+'%;width:'+(p.w/w*100)+'%;height:auto')
+ c.innerHTML='<span class="mat" style="aspect-ratio:'+w+'/'+h+'"><img alt="'+p.alt+'" style="'+hold+'"></span><span class="caption">'+p.label+'<em>'+p.tag+'</em></span>'
+ c.querySelector('img').src=p.src;c.onclick=()=>showImage(key)
+ return c
+}
+function dialogScene(){
+ $('#scene').dataset.line=turn
+ $('#seer').src=src(wide?'j0':'j9');$('#seer').classList.toggle('wide',wide)
+ $('#leaf').src=src('q9')
+ $('#speaker').textContent=['監正','葉秋霜'][turn]
+ $('#speech').textContent=['妳看，西邊那顆星，方才還在雲裡。','您手裡的白子，從入夜就沒放下。是在等誰？'][turn]
+ $('#count').textContent=(turn+1)+' / 2'
+ $('#wide').textContent=wide?'改看對話新稿':'改看長椅原圖'
+ $('#next').textContent=turn?'上一句':'下一句'
+}
+function draw(v){
+ view=v;tabs.forEach((t,i)=>t.setAttribute('aria-pressed',v===i))
+ $('#title').textContent=titles[v];$('#note').textContent=tips[v]
+ $('#adjust').hidden=v===4;$('#frame').hidden=v!==4
+ $('#baseline').hidden=v>=3;$('#baseline').textContent=eight?'左側換定案稿':'左側換第八版'
+ $('#scene').hidden=v!==4;$('#pair').hidden=v===4;$('#expand').hidden=v===4
+ $('#pair').replaceChildren();$('#pair').classList.remove('large');$('#expand').textContent='放大並排'
+ if(v===4)dialogScene()
+ else (v===3?['j0','j9']:[eight?'q8':'q0','q9']).forEach(k=>$('#pair').append(card(k,v)))
+}
+tabs.forEach((t,i)=>t.onclick=()=>draw(i))
+$('#wide').onclick=()=>{wide=!wide;dialogScene()}
+$('#next').onclick=()=>{turn=1-turn;dialogScene()}
+$('#baseline').onclick=()=>{eight=!eight;draw(view)}
+$('#theme').onclick=()=>{$('#theme').textContent=document.documentElement.classList.toggle('dark')?'淺色底':'深色底'}
+$('#expand').onclick=()=>{const big=$('#pair').classList.toggle('large');$('#expand').textContent=big?'還原並排':'放大並排';let rail=$('#scroll');rail.scrollLeft=big?(rail.scrollWidth-rail.clientWidth)/2:0;rail.scrollIntoView({block:'start'})}
+const dlg=$('dialog'),zoom=$('#zoom'),zi=$('#zoom img')
+function size(f){
+ scale=Math.max(1,Math.min(5,f));const w=+zi.dataset.w,h=+zi.dataset.h
+ const oldW=zoom.scrollWidth,oldH=zoom.scrollHeight,xx=(zoom.scrollLeft+zoom.clientWidth/2)/oldW,yy=(zoom.scrollTop+zoom.clientHeight/2)/oldH
+ zi.style.width=Math.min(zoom.clientWidth,zoom.clientHeight*w/h)*scale+'px'
+ $('#fit').textContent=Math.round(scale*100)+'%';$('#minus').disabled=scale<=1;$('#plus').disabled=scale>=5
+ zoom.scrollTo(zoom.scrollWidth*xx-zoom.clientWidth/2,zoom.scrollHeight*yy-zoom.clientHeight/2)
+}
+function showImage(k){const d=pics[k];$('#who').textContent=d.alt;zi.src=d.src;zi.alt=d.alt;zi.dataset.w=d.w;zi.dataset.h=d.h;dlg.showModal();size(1)}
+$('#close').onclick=()=>dlg.close();$('#plus').onclick=()=>size(scale+.5);$('#minus').onclick=()=>size(scale-.5);$('#fit').onclick=()=>size(1)
+window.addEventListener('resize',()=>{if(dlg.open)size(scale)})
+draw(0)
+</script></body></html>

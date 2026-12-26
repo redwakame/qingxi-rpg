@@ -1,0 +1,163 @@
+{
+  "title": "天機渡",
+  "version": 19,
+  "status": "十二人暫定，秋霜另列髮型修訂候選",
+  "archive": [
+    {
+      "name": "沈長風",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-07/art/changfeng.png",
+          "sha": "340c3ed60a1706d657655084d8dca084aed19fd1051b8f6630b38a6d945550a1"
+        },
+        {
+          "file": "../Tianjidu-Cast-19/art/changfeng.png",
+          "sha": "0415c6cca7044d6c808fdef075198a2b4b0b6c493f180f6292498c3cab1a4c6b"
+        }
+      ]
+    },
+    {
+      "name": "唐紫鈴",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-14/art/ziling.png",
+          "sha": "608789586c7042b5b891e6c0a5084acc167d778a0845d77e6441485bee47dad1"
+        },
+        {
+          "file": "../Tianjidu-Cast-14/art/ziling.png",
+          "sha": "608789586c7042b5b891e6c0a5084acc167d778a0845d77e6441485bee47dad1"
+        }
+      ]
+    },
+    {
+      "name": "蘇晚晴",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-15/art/wanqing.png",
+          "sha": "66b57087c775d9e7813bbc371268272968d972282b6c77a77802e5a128049af7"
+        },
+        {
+          "file": "../Tianjidu-Cast-15/art/wanqing.png",
+          "sha": "66b57087c775d9e7813bbc371268272968d972282b6c77a77802e5a128049af7"
+        }
+      ]
+    },
+    {
+      "name": "葉秋霜",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-18C/art/qiushuang.png",
+          "sha": "13361fd8f161c6c4c2470be4a7fe1487004b3baca64a0717d9c19870a56762ed"
+        },
+        {
+          "file": "../Tianjidu-Cast-18C/art/qiushuang.png",
+          "sha": "13361fd8f161c6c4c2470be4a7fe1487004b3baca64a0717d9c19870a56762ed"
+        }
+      ]
+    },
+    {
+      "name": "沈知夏",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-13/art/zhixia.png",
+          "sha": "a63ed7e7a80a0c8172472edafb8b31138c973ad5c4fd7ec87f5de6342f68051d"
+        },
+        {
+          "file": "../Tianjidu-Cast-13/art/zhixia.png",
+          "sha": "a63ed7e7a80a0c8172472edafb8b31138c973ad5c4fd7ec87f5de6342f68051d"
+        }
+      ]
+    },
+    {
+      "name": "沈雲舒",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-19/art/yunshu.png",
+          "sha": "5b84714fef44dcbdc55c34be8927a282d3ef9e77c291dce82e4f90ceaa2eebd3"
+        },
+        {
+          "file": "../Tianjidu-Cast-19/art/yunshu.png",
+          "sha": "5b84714fef44dcbdc55c34be8927a282d3ef9e77c291dce82e4f90ceaa2eebd3"
+        }
+      ]
+    },
+    {
+      "name": "監正",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-13/ink/jianzheng.png",
+          "sha": "385da03495bc6cb19253849c0259443a2234afd957c647baf83779f73e728619"
+        },
+        {
+          "file": "../Tianjidu-Cast-13/ink/jianzheng.png",
+          "sha": "385da03495bc6cb19253849c0259443a2234afd957c647baf83779f73e728619"
+        }
+      ]
+    },
+    {
+      "name": "顧衡",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-07/art/04-guheng.png",
+          "sha": "0d88c3dc8137ece07cbdc06d99cf9df53a32c34732c5be1cb4c4161d6b2bd9db"
+        },
+        {
+          "file": "../Tianjidu-Cast-12-Review/candidates/04-guheng.png",
+          "sha": "6b318cd9a4e1754254a785b4d66b16adf0048e148e9e8a498c49e18f96631212"
+        }
+      ]
+    },
+    {
+      "name": "沈玄策",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-07/art/05-xuance.png",
+          "sha": "a4466c99914180deb306a8ae799ababfc6b63127eaad9023043e654203a435ad"
+        },
+        {
+          "file": "../Tianjidu-Cast-12-Review/candidates/05-xuance.png",
+          "sha": "ebc6d8425616e37800056ea7e0c322b6e83e8f183d1038c788186bb35bfb8ebe"
+        }
+      ]
+    },
+    {
+      "name": "溫如蘭",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-19/art/rulan.png",
+          "sha": "2bb9e080747788156066cc8d7a299d67d24a1b0fc80cb2db0bef6ec41ec7496a"
+        },
+        {
+          "file": "../Tianjidu-Cast-19/art/rulan.png",
+          "sha": "2bb9e080747788156066cc8d7a299d67d24a1b0fc80cb2db0bef6ec41ec7496a"
+        }
+      ]
+    },
+    {
+      "name": "沈玄朗",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-19/art/xuanlang-dialogue.png",
+          "sha": "2f8e0617de565181729795c2d7d39f485005d02a13c89f8279ead2c43a29bb52"
+        },
+        {
+          "file": "../Tianjidu-Cast-19/art/xuanlang.png",
+          "sha": "cc1d53d16b1335d9236a47d8706086db12cc054ad2ddbe7f09e71b16f0103993"
+        }
+      ]
+    },
+    {
+      "name": "方芸娘",
+      "views": [
+        {
+          "file": "../Tianjidu-Cast-19/art/yunniang.png",
+          "sha": "120a61fce49833683ede5b2ed66574d3f642efb4241d78ac41869137494c1679"
+        },
+        {
+          "file": "../Tianjidu-Cast-19/art/yunniang.png",
+          "sha": "120a61fce49833683ede5b2ed66574d3f642efb4241d78ac41869137494c1679"
+        }
+      ]
+    }
+  ]
+}

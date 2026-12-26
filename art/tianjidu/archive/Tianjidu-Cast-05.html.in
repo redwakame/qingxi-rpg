@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant" class="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天機渡・立繪對照｜唐紫鈴、沈雲舒與監正</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133b3b;--gold:#af8d50;--line:#bfa676;--paper:#f7f3e8;--back:#133737;--glow:#38615f;--ring:#debc7640}
+:root.light{--back:#dfd8c5;--glow:#fffef6;--ring:#99753a4d}
+body{margin:0;color:var(--ink);font:16px/1.5 "Songti TC","Noto Serif CJK TC","PMingLiU",serif;background:linear-gradient(110deg,#ede7d8,transparent 34%,#fff6 57%,transparent 90%),var(--paper);min-height:100vh;border-top:5px solid var(--ink)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:none;border-radius:0}
+button:focus-visible,select:focus-visible,.window:focus-visible{outline:3px solid #bd5a39;outline-offset:2px}
+main{width:min(94%,1360px);margin:auto;padding:26px 0}
+header,h1,.tools,.tones,.bar,.strip,.name,.caption,.pair,.zoom{display:flex;align-items:center}
+header,.strip,.bar{justify-content:space-between}
+header{gap:16px;margin-bottom:24px;padding:0 0 19px;border-bottom:1px solid var(--gold);position:relative}
+header:after{content:"";position:absolute;bottom:-5px;left:0;right:0;border-bottom:1px solid #b395615c}
+h1{margin:0;font-size:clamp(32px,3.2vw,48px);letter-spacing:.13em;line-height:1.18;white-space:nowrap}
+h1 svg{width:1.3em;height:1.3em;color:#987436;margin-right:.3em}
+h1 span{font-size:.51em;letter-spacing:.2em;border-left:1px solid var(--line);padding-left:.9em;margin-left:.6em;font-weight:500}
+h1 small{writing-mode:vertical-rl;font-size:12px;letter-spacing:1px;line-height:1.4;margin-left:10px;color:#fff6df;background:#9f3928;padding:3px 1px 2px;border:1px solid #f5d6b9;outline:1px solid #9f3928;transform:rotate(3deg)}
+.tools,.bar,.strip{gap:12px}
+.tones,.pair,.zoom,.plain{border:1px solid var(--line);font-size:15px}
+.tones button,.pair,.plain,.zoom button{height:40px;padding:0 15px}
+.tones button:before{display:inline-block;content:"";background:var(--ink);width:11px;height:11px;border:1px solid var(--line);border-radius:50%;margin-right:7px}
+.tones button+button:before{background:#f6f2e5}
+.tones button[aria-pressed=true],.pair{background:var(--ink);color:#fffbea}
+.pair{gap:10px;letter-spacing:.08em}
+.pair svg{width:18px;color:#e2c289}
+.tools button:hover,.bar button:hover,.strip button:hover{box-shadow:inset 0 0 0 2px var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px)}
+.card{display:block;min-width:0;border:1px solid var(--line);background:#fffbf0;box-shadow:0 5px 12px #3824050a;cursor:zoom-in;transition:box-shadow .25s}
+.card:hover{box-shadow:0 0 0 2px var(--gold),0 8px 20px #2020041c}
+.mat,.window{background:radial-gradient(ellipse at 50% 39%,var(--glow),var(--back) 78%)}
+.mat{display:block;aspect-ratio:3/4;position:relative;overflow:hidden}
+.mat:before,.mat:after{content:"";position:absolute}
+.mat:before{width:78%;aspect-ratio:1;border:1px solid var(--ring);border-radius:50%;left:11%;top:7%;outline:1px solid var(--ring);outline-offset:5px}
+.mat:after{inset:6px 6px -1px;border:1px solid var(--ring);border-bottom:none}
+.mat img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;color:var(--gold)}
+.caption{justify-content:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);white-space:nowrap}
+.caption b{font-size:clamp(18px,1.6vw,25px);letter-spacing:.14em}
+.caption span{color:#805c31;letter-spacing:.12em;font-size:14px;display:flex;align-items:center;gap:14px}
+.caption span:before{content:"";width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--gold)}
+
+main{width:min(96%,1350px);padding:16px 0 20px}header{padding-bottom:14px;margin-bottom:17px}
+.grid{grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.13vw,16px)}
+.boards{margin-top:clamp(10px,1.2vw,18px)}
+.mat{aspect-ratio:1/1.36}
+.mat img{object-fit:contain;object-position:center bottom}
+.card:last-child .mat img{object-position:center;padding:2%}
+.detail .mat{aspect-ratio:1/1.03}
+.detail .card .mat img{object-position:center top;width:155%;height:auto;left:50%;transform:translate(-50%,-3%);top:0}
+.detail .card:last-child .mat img{width:140%;transform:translateX(-50%)}
+.detail .new .mat img{width:167%;transform:translate(-50%,0.5%)}
+.detail .new:nth-child(2) .mat img{width:177%;transform:translate(-50%,0.5%)}
+.detail .new:last-child .mat img{width:214%;transform:translate(-29%,0);padding:1%}
+.caption{padding:10px 4px;gap:12px}
+.caption em{font-style:normal;font-size:14px;color:#6f5733;border:1px solid #c7af87;letter-spacing:.1em;padding:2px 7px}
+.new .caption{background:#133b3b;color:#fff9e6}
+.new .caption em,.new .caption span{color:#efd59e}
+.tones button:before{display:none}
+.tones button{height:38px}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;margin:auto;width:min(95vw,1090px);height:95dvh;max-width:none;max-height:none;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+dialog::backdrop{background:#0e2323df}
+dialog nav{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;gap:8px}
+dialog button{height:38px;min-width:38px;padding:0 12px;border:1px solid var(--line)}
+dialog button:hover{background:var(--ink);color:white}
+dialog div{overflow:auto;background:radial-gradient(ellipse,var(--glow),var(--back))}
+dialog img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+dialog .zoomed img{width:max(150%,840px);height:auto;cursor:zoom-out}
+@media(max-width:800px){
+header{flex-wrap:wrap;gap:12px;justify-content:center}h1{font-size:30px}main{padding:16px 0}
+.caption{flex-wrap:wrap;gap:4px 8px}.caption b{letter-spacing:.04em;font-size:17px}
+.caption span,.caption em{font-size:13px}.caption span:before{display:none}
+.caption em{padding:1px 4px}.caption span{letter-spacing:0}
+}
+@media(max-width:610px){
+.caption b{flex-basis:100%}.caption{min-height:100px;flex-direction:column;padding:5px 0}
+.caption b{flex-basis:auto} .grid{gap:5px}.boards{margin-top:10px}.mat:after{inset:2px 2px 0}
+dialog nav{padding:5px;gap:3px;flex-wrap:wrap;font-size:14px}dialog button{padding:0 6px}
+dialog nav strong{text-align:center;width:100%}
+}
+</style>
+<body><main><header><h1><svg aria-hidden="true" viewBox="-36 -36 72 72" fill="none" stroke="currentColor">
+<circle r="29"/><circle r="25" stroke-dasharray="1 3.91" stroke-width="3"/><circle r="19"/>
+<path d="M-34 0L-10-6 -6-10 0-34 6-10 10-6 34 0 10 6 6 10 0 34 -6 10 -10 6Z"/>
+<path d="M-21-21L0-6 21-21 6 0 21 21 0 6 -21 21 -6 0Z" fill="currentColor"/><circle r="4" fill="#173c3a"/>
+</svg>天機渡<span>立繪對照</span><small>候選</small></h1>
+<div class="tones" role="group" aria-label="構圖"><button aria-pressed="true">完整立繪</button><button aria-pressed="false">局部對照</button></div>
+</header>
+<section aria-label="候選新稿" class="grid"><button class="card new" title="查看唐紫鈴第五稿原圖"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-05/art/ziling.png]@@" alt="唐紫鈴・第五稿"></span><span class="caption"><b>唐紫鈴</b><span>第五稿</span><em>垂鈴</em></span></button><button class="card new" title="查看沈雲舒第三稿原圖"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-05/art/yunshu.png]@@" alt="沈雲舒・第三稿"></span><span class="caption"><b>沈雲舒</b><span>第三稿</span><em>新造型</em></span></button><button class="card new" title="查看監正第五稿原圖"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-05/art/jianzheng.png]@@" alt="監正・第五稿"></span><span class="caption"><b>監正</b><span>第五稿</span><em>觀星</em></span></button></section>
+<section aria-label="前稿" class="grid boards"><button class="card " title="查看唐紫鈴第四稿原圖"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-04/art/ziling.png]@@" alt="唐紫鈴・第四稿"></span><span class="caption"><b>唐紫鈴</b><span>第四稿</span><em>前稿</em></span></button><button class="card " title="查看沈雲舒第二稿原圖"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/02-yunshu.png]@@" alt="沈雲舒・第二稿"></span><span class="caption"><b>沈雲舒</b><span>第二稿</span><em>前稿</em></span></button><button class="card " title="查看監正第四稿原圖"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-04/art/jianzheng.png]@@" alt="監正・第四稿"></span><span class="caption"><b>監正</b><span>第四稿</span><em>前稿</em></span></button></section>
+</main>
+<dialog aria-label="原圖"><nav><strong></strong><button id="prev">上一張</button><button id="zoom">放大</button><button id="next">下一張</button><button id="close">關閉</button></nav><div><img alt=""></div></dialog>
+<script>
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+const modes=all('.tones button'), cards=all('.card'), dialog=$('dialog'), zoom=$('#zoom'), frame=$('dialog div')
+modes.forEach((b,i)=>b.onclick=()=>{document.body.classList.toggle('detail',i===1);modes.forEach(e=>e.setAttribute('aria-pressed',e===b))})
+let index=0
+function display(i){
+ index=(i+cards.length)%cards.length
+ const im=cards[index].querySelector('img')
+ $('dialog img').src=im.src
+ $('dialog img').alt=$('strong').textContent=im.alt
+ if(!dialog.open) dialog.showModal()
+ scale(false)
+}
+function scale(on){
+ frame.classList.toggle('zoomed',on)
+ zoom.textContent=on?'縮小':'放大'
+ frame.scrollTo((frame.scrollWidth-frame.clientWidth)/2,0)
+}
+cards.forEach((c,i)=>c.onclick=()=>display(i))
+zoom.onclick=$('dialog img').onclick=()=>scale(!frame.classList.contains('zoomed'))
+$('#prev').onclick=()=>display(index-1)
+$('#next').onclick=()=>display(index+1)
+$('#close').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')display(index-1);if(e.key==='ArrowRight')display(index+1)}
+</script></body></html>

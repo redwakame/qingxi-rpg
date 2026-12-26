@@ -1,0 +1,79 @@
+{
+  "project": "天機渡",
+  "people": [
+    {
+      "name": "沈長風",
+      "dialogue": "Tianjidu-Changfeng-20/art/D00.png",
+      "full": "Tianjidu-Changfeng-20/art/F01.png",
+      "status": "二十 · 動作通過"
+    },
+    {
+      "name": "唐紫鈴",
+      "dialogue": "Tianjidu-Cast-14/art/ziling.png",
+      "full": "Tianjidu-Cast-14/art/ziling.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "蘇晚晴",
+      "dialogue": "Tianjidu-Cast-15/art/wanqing.png",
+      "full": "Tianjidu-Cast-15/art/wanqing.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "葉秋霜",
+      "dialogue": "Tianjidu-Changfeng-20/art/Qiushuang.png",
+      "full": "Tianjidu-Changfeng-20/art/Qiushuang.png",
+      "status": "二十 · 髮型通過"
+    },
+    {
+      "name": "沈知夏",
+      "dialogue": "Tianjidu-Cast-13/art/zhixia.png",
+      "full": "Tianjidu-Cast-13/art/zhixia.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "沈雲舒",
+      "dialogue": "Tianjidu-Cast-19/art/yunshu.png",
+      "full": "Tianjidu-Cast-19/art/yunshu.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "監正",
+      "dialogue": "Tianjidu-Cast-13/ink/jianzheng.png",
+      "full": "Tianjidu-Cast-13/ink/jianzheng.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "顧衡",
+      "dialogue": "Tianjidu-Cast-07/art/04-guheng.png",
+      "full": "Tianjidu-Cast-12-Review/candidates/04-guheng.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "沈玄策",
+      "dialogue": "Tianjidu-Cast-07/art/05-xuance.png",
+      "full": "Tianjidu-Cast-12-Review/candidates/05-xuance.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "溫如蘭",
+      "dialogue": "Tianjidu-Cast-19/art/rulan.png",
+      "full": "Tianjidu-Cast-19/art/rulan.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "沈玄朗",
+      "dialogue": "Tianjidu-Cast-19/art/xuanlang-dialogue.png",
+      "full": "Tianjidu-Cast-19/art/xuanlang.png",
+      "status": "十九 · 暫定"
+    },
+    {
+      "name": "方芸娘",
+      "dialogue": "Tianjidu-Cast-19/art/yunniang.png",
+      "full": "Tianjidu-Cast-19/art/yunniang.png",
+      "status": "十九 · 暫定"
+    }
+  ],
+  "approved": "Tianjidu-Changfeng-20/approved-v20.json",
+  "baseline": "Tianjidu-Cast-19/sources.json"
+}

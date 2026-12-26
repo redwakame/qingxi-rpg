@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant" class="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天機渡・人物立繪｜第三稿</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133b3b;--gold:#af8d50;--line:#bfa676;--paper:#f7f3e8;--back:#133737;--glow:#38615f;--ring:#debc7640}
+:root.light{--back:#dfd8c5;--glow:#fffef6;--ring:#99753a4d}
+body{margin:0;color:var(--ink);font:16px/1.5 "Songti TC","Noto Serif CJK TC","PMingLiU",serif;background:linear-gradient(110deg,#ede7d8,transparent 34%,#fff6 57%,transparent 90%),var(--paper);min-height:100vh;border-top:5px solid var(--ink)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:none;border-radius:0}
+button:focus-visible,select:focus-visible,.window:focus-visible{outline:3px solid #bd5a39;outline-offset:2px}
+main{width:min(94%,1360px);margin:auto;padding:26px 0}
+header,h1,.tools,.tones,.bar,.strip,.name,.caption,.pair,.zoom{display:flex;align-items:center}
+header,.strip,.bar{justify-content:space-between}
+header{gap:16px;margin-bottom:24px;padding:0 0 19px;border-bottom:1px solid var(--gold);position:relative}
+header:after{content:"";position:absolute;bottom:-5px;left:0;right:0;border-bottom:1px solid #b395615c}
+h1{margin:0;font-size:clamp(32px,3.2vw,48px);letter-spacing:.13em;line-height:1.18;white-space:nowrap}
+h1 svg{width:1.3em;height:1.3em;color:#987436;margin-right:.3em}
+h1 span{font-size:.51em;letter-spacing:.2em;border-left:1px solid var(--line);padding-left:.9em;margin-left:.6em;font-weight:500}
+h1 small{writing-mode:vertical-rl;font-size:12px;letter-spacing:1px;line-height:1.4;margin-left:10px;color:#fff6df;background:#9f3928;padding:3px 1px 2px;border:1px solid #f5d6b9;outline:1px solid #9f3928;transform:rotate(3deg)}
+.tools,.bar,.strip{gap:12px}
+.tones,.pair,.zoom,.plain{border:1px solid var(--line);font-size:15px}
+.tones button,.pair,.plain,.zoom button{height:40px;padding:0 15px}
+.tones button:before{display:inline-block;content:"";background:var(--ink);width:11px;height:11px;border:1px solid var(--line);border-radius:50%;margin-right:7px}
+.tones button+button:before{background:#f6f2e5}
+.tones button[aria-pressed=true],.pair{background:var(--ink);color:#fffbea}
+.pair{gap:10px;letter-spacing:.08em}
+.pair svg{width:18px;color:#e2c289}
+.tools button:hover,.bar button:hover,.strip button:hover{box-shadow:inset 0 0 0 2px var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px)}
+.card{display:block;min-width:0;border:1px solid var(--line);background:#fffbf0;box-shadow:0 5px 12px #3824050a;cursor:zoom-in;transition:box-shadow .25s}
+.card:hover{box-shadow:0 0 0 2px var(--gold),0 8px 20px #2020041c}
+.mat,.window{background:radial-gradient(ellipse at 50% 39%,var(--glow),var(--back) 78%)}
+.mat{display:block;aspect-ratio:3/4;position:relative;overflow:hidden}
+.mat:before,.mat:after{content:"";position:absolute}
+.mat:before{width:78%;aspect-ratio:1;border:1px solid var(--ring);border-radius:50%;left:11%;top:7%;outline:1px solid var(--ring);outline-offset:5px}
+.mat:after{inset:6px 6px -1px;border:1px solid var(--ring);border-bottom:none}
+.mat img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;color:var(--gold)}
+.caption{justify-content:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);white-space:nowrap}
+.caption b{font-size:clamp(18px,1.6vw,25px);letter-spacing:.14em}
+.caption span{color:#805c31;letter-spacing:.12em;font-size:14px;display:flex;align-items:center;gap:14px}
+.caption span:before{content:"";width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--gold)}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:var(--paper);color:inherit;padding:12px;border:1px solid var(--line);width:min(98vw,1460px);height:96vh;height:96dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+dialog::backdrop{background:#061919e8}
+.strip .tools{margin-left:auto}
+.close{width:42px;height:42px;font:30px/1 sans-serif}
+#stage{display:flex;gap:10px;min-height:0}
+.pane{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
+.name{justify-content:center;padding:0 0 8px}
+select{font-weight:bold;font-size:19px;padding:3px 6px;border-bottom:1px solid var(--line);max-width:100%}
+.window{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) var(--back)}
+.canvas{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.canvas img{display:block;object-fit:contain;width:100%;height:100%;cursor:zoom-in}
+.zoom button{min-width:46px;font-family:system-ui,sans-serif;font-size:19px}
+.zoom #reset{font-size:14px;min-width:77px;border-inline:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:880px){
+.grid{grid-template-columns:repeat(2,1fr)}
+header{flex-direction:column}
+main{padding:19px 0}
+}
+@media(max-width:580px){
+h1{font-size:29px}
+h1 small{font-size:10px;margin-left:5px}
+.tones,.pair,.plain{font-size:14px}
+.tones button,.pair,.plain,.zoom button{padding:0 9px}
+.tools,.bar,.strip{gap:6px}
+.caption,.caption span{gap:7px;letter-spacing:0}
+.caption b{font-size:17px;letter-spacing:.04em}
+.caption{padding:9px 0}
+.caption span{font-size:13px}
+dialog{width:100vw;height:100vh;height:100dvh;padding:8px;border:none}
+.strip .tones button:before{display:none}
+.strip .pair{letter-spacing:0}
+.strip .pair svg{display:none}
+.strip .tools{margin-left:0}
+#stage{gap:4px}
+select{font-size:clamp(12px,3.7vw,15px);padding:4px 0}
+.zoom button{min-width:36px}
+.zoom #reset{min-width:58px}
+.bar .plain{font-size:13px;padding:0 5px}
+}
+@media(max-width:345px){.grid{grid-template-columns:1fr}.pair svg{display:none}h1{font-size:25px}}
+@media(max-height:500px){dialog{height:100dvh;padding:4px}dialog[open]{gap:3px}.name{padding:0}select{font-size:14px}.bar button,.strip button{height:32px}}
+</style>
+<main>
+<header>
+<h1><svg aria-hidden="true" viewBox="-36 -36 72 72" fill="none" stroke="currentColor">
+<circle r="29"/><circle r="25" stroke-dasharray="1 3.91" stroke-width="3"/><circle r="19"/>
+<path d="M-34 0L-10-6 -6-10 0-34 6-10 10-6 34 0 10 6 6 10 0 34 -6 10 -10 6Z"/>
+<path d="M-21-21L0-6 21-21 6 0 21 21 0 6 -21 21 -6 0Z" fill="currentColor"/><circle r="4" fill="#173c3a"/>
+</svg>天機渡<span>人物立繪</span><small>第三稿</small></h1>
+<div class="tools">
+<div class="tones" role="group" aria-label="立繪底色"><button aria-pressed="false">深色</button><button aria-pressed="true">淺色</button></div>
+<button id="compare" class="pair" title="並排比較（C）"><svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M1 3h7v14H1zM12 3h7v14h-7z"/></svg>並排比較</button>
+</div>
+</header>
+<section class="grid" aria-label="人物立繪">
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/changfeng.png]@@" alt=""></span><span class="caption"><b>沈長風</b><span>原稿</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-03/art/ziling.png]@@" alt=""></span><span class="caption"><b>唐紫鈴</b><span>新稿</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/wanqing.png]@@" alt=""></span><span class="caption"><b>蘇晚晴</b><span>原稿</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/qiushuang.png]@@" alt=""></span><span class="caption"><b>葉秋霜</b><span>原稿</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/01-zhixia.png]@@" alt=""></span><span class="caption"><b>沈知夏</b><span>堂妹</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/02-yunshu.png]@@" alt=""></span><span class="caption"><b>沈雲舒</b><span>親妹妹</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/03-jianzheng.png]@@" alt=""></span><span class="caption"><b>監正</b><span>天機盤</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/04-guheng.png]@@" alt=""></span><span class="caption"><b>顧衡</b><span>朝廷重臣</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/05-xuance.png]@@" alt=""></span><span class="caption"><b>沈玄策</b><span>生父</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/06-rulan.png]@@" alt=""></span><span class="caption"><b>溫如蘭</b><span>生母</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/07-xuanlang.png]@@" alt=""></span><span class="caption"><b>沈玄朗</b><span>叔父</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/08-yunniang.png]@@" alt=""></span><span class="caption"><b>方芸娘</b><span>嬸嬸</span></span></button>
+</section>
+<div id="references" hidden>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-01/art/02-yunshu.png]@@" alt=""></span><span class="caption"><b>沈雲舒</b><span>首稿參考</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/old-ziling.png]@@" alt=""></span><span class="caption"><b>唐紫鈴</b><span>原稿</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-01/art/03-jianzheng.png]@@" alt=""></span><span class="caption"><b>監正</b><span>首稿</span></span></button>
+<button class="card"><span class="mat"><img src="data:image/png;base64,@@png[Tianjidu-Cast-02/art/ziling.png]@@" alt=""></span><span class="caption"><b>唐紫鈴</b><span>第二稿</span></span></button>
+</div>
+</main>
+<dialog aria-label="檢視立繪">
+<div class="strip"><div class="tools"><button id="mode" class="pair" title="切換比較模式（C）">並排比較</button></div><button class="close" aria-label="關閉" title="關閉（Esc）" autofocus>×</button></div>
+<div id="stage"></div>
+<div class="bar">
+<button class="plain" id="prev" title="上一位（←）">‹ 上一位</button>
+<div class="zoom"><button id="minus" aria-label="縮小" title="縮小（−）">−</button><button id="reset" title="還原（0）">100%</button><button id="plus" aria-label="放大" title="放大（+）">+</button></div>
+<button class="plain" id="next" title="下一位（→）">下一位 ›</button>
+</div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s);
+const dlg=$('dialog'), stage=$('#stage'), portraits=[...document.querySelectorAll('.card')].map((card,i)=>{
+  card.onclick=()=>openArt(i,false);
+  return {img:card.querySelector('img'),label:[...card.querySelector('.caption').children].map(x=>x.textContent).join('・')};
+});
+$('.strip .tools').prepend($('.tones').cloneNode(true));
+function tone(light){
+  document.documentElement.classList.toggle('light',light);
+  document.querySelectorAll('.tones').forEach(group=>[...group.children].forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(!!i===light));
+    btn.onclick=()=>tone(!!i);
+  }));
+}
+tone(true);
+const count=document.querySelectorAll('.grid .card').length;
+const ziling=1, yunshuReference=count;
+function partner(index){
+  if(index===ziling) return 5;
+  if(index===5) return ziling;
+  if(index===6) return count+2;
+  return (index+1)%count;
+}
+let pair=false, indices=[ziling,5], scale=1;
+function openArt(first,compare){
+  indices=[first,partner(first)];
+  pair=compare;
+  if(!dlg.open) dlg.showModal();
+  draw();
+}
+function pick(side,index,refocus=true){
+  const other=1-side;
+  if(index===indices[other]) indices[other]=indices[side];
+  indices[side]=index;
+  if(!pair) indices[1]=partner(index);
+  draw(refocus?side:undefined);
+}
+function draw(focus){
+  $('#mode').textContent=pair?'單人檢視':'並排比較';
+  $('#prev').hidden=$('#next').hidden=pair;
+  $('.bar').style.justifyContent=pair?'center':'space-between';
+  stage.replaceChildren();
+  indices.slice(0,pair?2:1).forEach((index,side)=>{
+    const pane=document.createElement('section');
+    pane.className='pane';
+    pane.innerHTML='<div class="name"><select></select></div><div class="window" tabindex="0"><div class="canvas"></div></div>';
+    const choice=pane.querySelector('select');
+    choice.setAttribute('aria-label',pair?(side?'右側人物':'左側人物'):'選擇人物');
+    const current=document.createElement('optgroup'), refs=document.createElement('optgroup');
+    current.label='人物立繪';
+    refs.label='對照原圖';
+    choice.append(current,refs);
+    portraits.forEach(({label},i)=>{
+      if(i<count||pair||i===index) (i<count?current:refs).append(new Option(label,i,false,i===index));
+    });
+    if(!refs.children.length) refs.remove();
+    choice.onchange=()=>pick(side,+choice.value);
+    const img=portraits[index].img.cloneNode();
+    img.alt=portraits[index].label;
+    img.title='點按縮放';
+    img.draggable=false;
+    img.onclick=()=>resize(scale===1?2:1);
+    pane.querySelector('.canvas').append(img);
+    stage.append(pane);
+    if(focus===side) choice.focus();
+  });
+  resize(1);
+}
+function resize(n){
+  scale=Math.min(4,Math.max(1,n));
+  $('#reset').textContent=Math.round(scale*100)+'%';
+  stage.querySelectorAll('.canvas').forEach((box,side)=>{
+    const win=box.parentElement;
+    box.style.width=box.style.height=scale*100+'%';
+    box.firstChild.style.cursor=scale===1?'zoom-in':'zoom-out';
+    win.scrollLeft=(win.scrollWidth-win.clientWidth)/2;
+    const art=box.firstChild;
+    const ratio=portraits[indices[side]].img.naturalHeight/portraits[indices[side]].img.naturalWidth||4/3;
+    win.scrollTop=Math.max(0,(win.scrollHeight-win.scrollWidth*ratio)/2-10);
+  });
+}
+function step(delta){
+  const first=indices[0];
+  pick(0,first>=count?(delta>0?0:count-1):(first+delta+count)%count,false);
+}
+function togglePair(){
+  if(!dlg.open) return openArt(ziling,true);
+  pair=!pair;
+  draw();
+}
+$('#compare').onclick=$('#mode').onclick=togglePair;
+$('.close').onclick=()=>dlg.close();
+dlg.onclose=()=>stage.replaceChildren();
+$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
+$('#minus').onclick=()=>resize(scale-.5);
+$('#plus').onclick=()=>resize(scale+.5);
+$('#reset').onclick=()=>resize(1);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.target.tagName==='SELECT'&&e.key.startsWith('Arrow'))return;
+  if(e.key.toLowerCase()==='c') return togglePair();
+  if(!dlg.open)return;
+  switch(e.key){
+    case 'ArrowLeft':if(pair)return;step(-1);break;
+    case 'ArrowRight':if(pair)return;step(1);break;
+    case '+':case '=':resize(scale+.5);break;
+    case '-':resize(scale-.5);break;
+    case '0':resize(1);break;
+    default:return;
+  }
+  e.preventDefault();
+});
+</script>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天機渡　葉秋霜｜第十八版 C 稿</title>
+<style>*{box-sizing:border-box} :root{--paper:#f9f5ea;--text:#153b3a;--gold:#a37c40;--trim:#c8b489;--cinn:#9d4029;--silk:radial-gradient(ellipse at 48% 33%,#fffefb 7%,#f2ebdb 75%,#eae0cc);--label:#72532b;--bar:#fffdf5;--pop:#153c39;--ui:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;--book:"Noto Serif CJK TC","Songti TC","PMingLiU",serif}
+html.night{--paper:#102725;--text:#f7edda;--gold:#dabb86;--trim:#817454;--label:#f3d6a5;--silk:radial-gradient(ellipse at 48% 35%,#445462,#1c2c3b 78%,#152431);--cinn:#f5a392;--bar:#173230;color-scheme:dark}
+body{font-family:var(--book);margin:0;border-top:5px solid var(--pop);background:var(--paper);color:var(--text);-webkit-font-smoothing:antialiased}
+main{width:94vw;max-width:1570px;margin:auto;padding:14px 0}
+header,h1,#mark,.controls,nav,figcaption,.foot,.zoom{display:flex;align-items:center}
+header,.controls{justify-content:space-between}
+header{border-bottom:1px solid var(--gold);box-shadow:0 4px var(--paper),0 5px color-mix(in srgb,var(--trim) 72%,transparent);padding-bottom:9px;margin-bottom:19px}
+h1{margin:0;font-size:clamp(28px,3.2vw,39px);font-weight:600;letter-spacing:.14em;line-height:1.23;white-space:nowrap}
+h1 svg{color:var(--gold);height:1.33em;width:1.33em;margin-right:.26em}
+h1 span{display:inline-block;font-size:.6em;letter-spacing:.19em;line-height:1.24;font-weight:500;border-left:1px solid var(--trim);padding-left:.8em;margin-left:.65em}
+#mark{font-size:clamp(15px,1.24vw,20px);color:var(--label);letter-spacing:.17em;gap:1.05em}#mark b{font-weight:500}#mark i,figcaption small:before{content:"";display:inline-block;border:1px solid var(--gold);height:.44em;width:.44em;transform:rotate(45deg)}
+.controls,.foot{font-family:var(--ui)}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--trim);margin:0;cursor:pointer;touch-action:manipulation;padding:0 .98em;letter-spacing:.02em;font-size:16px;height:40px;font-weight:500}
+button+button{margin-left:-1px}button:hover{color:var(--cinn)}button:focus-visible{outline:3px solid #cf8655;outline-offset:-3px}button:disabled{opacity:.38;cursor:default}
+button[aria-pressed=true]{background:var(--pop);color:#fff0d6;border-color:var(--gold);position:relative}
+#view button[aria-pressed=true]{background:#963d26}
+#view{margin-left:auto;margin-right:15px}
+.scene{--height:clamp(345px,calc(100dvh - 268px),810px);display:flex;max-width:calc(var(--height)*2.28 + 16px);margin:16px auto 0;gap:clamp(8px,1vw,16px);justify-content:center}
+figure{flex:1;margin:0;background:var(--bar);border:1px solid var(--trim);box-shadow:0 3px 8px #3e321409;min-width:0}
+body:not([data-view="1"]) .scene{max-width:calc(var(--height)*1.3)}
+.mat{height:var(--height);max-height:51vw;position:relative;overflow:hidden;isolation:isolate;background:var(--silk);touch-action:none;cursor:grab;user-select:none}
+.mat:active{cursor:grabbing}
+body:not([data-view="1"]) .mat{max-height:92vw}
+[data-mode="2"] .mat{max-height:88vw}
+body:not([data-view="1"])[data-mode="2"] .mat{max-height:147vw}
+.mat:after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--trim) 56%,transparent);z-index:-1}
+.mat:before{content:"";position:absolute;inset:auto 9% auto;top:8%;aspect-ratio:1;border-radius:50%;outline:1px solid #a88c534f;outline-offset:4px;border:1px solid #a88c534f;z-index:-1}
+[data-mode="1"] .mat:before,[data-mode="1"] .mat:after{display:none}
+.mat img{display:block;position:absolute;top:0;left:0;pointer-events:none;transform-origin:0 0;height:auto;max-width:none}
+figcaption{border-top:1px solid var(--trim);justify-content:center;gap:.7em;line-height:1.4;font-size:21px;height:49px;letter-spacing:.15em;font-weight:600}
+figcaption small{color:var(--label);font-size:.7em;letter-spacing:.08em;display:flex;align-items:center;gap:1em;font-weight:400}
+figure:last-child small{color:var(--cinn)}
+.foot{justify-content:center;gap:22px;margin:15px auto 0;color:var(--label);font-size:14px}
+.foot span{flex:1}.foot span:first-child{text-align:right}.zoom button{height:39px;color:var(--text);font-size:22px;line-height:1;width:49px;padding:0}
+.zoom #reset{font-size:16px;width:94px}
+@media(max-width:900px){
+#mark{font-size:14px}#view{margin-right:8px}button{font-size:14px;padding-inline:.72em}
+.scene{--height:clamp(306px,calc(100dvh - 250px),780px)}
+}
+@media(max-width:640px){
+main{padding:12px 0;width:95vw}h1{font-size:26px}#mark{font-size:12px}#mark b,#mark i{display:none}header{margin-bottom:15px}
+.controls{flex-wrap:wrap;gap:6px}button{font-size:14px;height:36px;padding:0 .63em}
+#mode{width:100%}#mode button,#view button{flex:1 0 auto}
+#view{margin:0;flex:1}
+.scene{gap:6px;margin-top:11px;--height:clamp(260px,calc(100dvh - 249px),738px)}
+.mat{max-height:65vw}.mat:after{inset:3px}body:not([data-view="1"]) .mat{max-height:108vw}
+figcaption{font-size:16px;height:40px;gap:.4em}figcaption small{font-size:12px;gap:.6em}
+.foot{margin-top:11px;gap:10px;font-size:12px;flex-wrap:wrap}.foot span{flex:auto;text-align:right}.foot span:last-child{text-align:left}.zoom button{width:38px}.zoom #reset{width:66px;font-size:14px}
+}
+@media(max-width:365px){button{font-size:13px}.foot{gap:6px}.foot span:last-child{display:none}.foot span:first-child{flex:none}figcaption{font-size:14px}}
+@media(max-height:600px) and (min-width:641px){
+main{padding:5px 0}header{padding-bottom:4px;margin-bottom:10px}h1{font-size:24px}button,.zoom button{font-size:14px;height:31px}.foot{margin-top:7px}
+.scene{margin-top:7px;--height:clamp(208px,calc(100dvh - 182px),450px)}figcaption{height:32px;font-size:15px}
+}
+@media(min-width:641px){
+body[data-mode="2"][data-view="1"] .scene{max-width:calc(var(--height)*1.58 + 12px)}
+body[data-mode="2"]:not([data-view="1"]) .scene{max-width:calc(var(--height)*.86)}
+}
+@media(max-width:409px){
+  #view button,#tone{padding:0 5px;font-size:13px}
+  figcaption {letter-spacing:.08em}
+  figcaption small{letter-spacing:0}
+}
+@media(max-width:341px){
+  #view button,#tone{padding:0 4px;font-size:12px}
+}
+main{max-width:1080px}
+@media(max-width:640px){#mode{flex:1;width:auto}#tone{flex:0 0 auto}.controls button{padding:0 .37em;font-size:13px}}
+@media(max-width:355px){.controls button{font-size:12px;padding:0 .28em}}
+</style></head>
+<body data-mode="0" data-view="0">
+<main>
+<header><h1><svg aria-hidden="true" viewBox="-36 -36 72 72" fill="none" stroke="currentColor">
+<circle r="29"/><circle r="25" stroke-dasharray="1 3.91" stroke-width="3"/><circle r="19"/>
+<path d="M-34 0L-10-6 -6-10 0-34 6-10 10-6 34 0 10 6 6 10 0 34 -6 10 -10 6Z"/>
+<path d="M-21-21L0-6 21-21 6 0 21 21 0 6 -21 21 -6 0Z" fill="currentColor"/><circle r="4" fill="#173c3a"/>
+</svg>天機渡 <span>葉秋霜</span></h1><div id="mark"><b>人物立繪</b><i></i>第十八版 C 稿</div></header>
+<div class="controls">
+<nav id="mode" aria-label="畫面取景"><button aria-pressed="true">對話立繪</button><button>五官特寫</button><button>全身立繪</button></nav>
+<button id="tone">深色底</button>
+</div>
+<section class="scene" aria-label="立繪">
+<figure><div class="mat"><img alt="葉秋霜，第十八版 C 稿，棕色半束長髮" src="data:image/png;base64,@@png[Tianjidu-Cast-18/studies/yunshu-brush.png]@@" draggable="false"></div><figcaption>葉秋霜<small>棕色半束長髮</small></figcaption></figure>
+</section>
+<div class="foot"><span>縮放與拖曳</span><div class="zoom"><button id="minus" aria-label="縮小">−</button><button id="reset" title="還原取景">100%</button><button id="plus" aria-label="放大">＋</button></div><span>雙擊還原</span></div>
+</main>
+<script>const sources=[{"face":[554,155,310,0.5],"crop":[563,719,-22],"body":[-2,-24,1010,1666.5],"W":1006,"H":1564}];
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
+const panes=$$('.mat')
+let mode=0,view=0,zoom=1,dx=0,dy=0
+const clamp=(n,l,h)=>Math.max(l,Math.min(n,h))
+function bounds(v){
+ if(mode===2)return v.body
+ if(mode===1){const [x,y,w,a]=v.face;return [x-a*w,y-.5*w,w,w]}
+ const [cx,w,y]=v.crop;return [cx-w/2,y,w,w]
+}
+function place(){
+ panes.forEach((pane,i)=>{
+   const v=sources[i],img=pane.querySelector('img'),vw=pane.clientWidth,vh=pane.clientHeight
+   if(!vw||!vh)return
+   const [x,y,w,h]=bounds(v)
+   const k=Math.min(vw/w,vh/h)*zoom
+   const px=vw/2-(x+w/2)*k+dx,py=vh/2-(y+h/2)*k+dy
+   img.style.width=v.W*k+'px'
+   img.style.transform='translate('+px+'px,'+py+'px)'
+ })
+ $('#reset').textContent=Math.round(zoom*100)+'%'
+ $('#minus').disabled=zoom<=.5
+ $('#plus').disabled=zoom>=5
+}
+function move(x,y){
+ const j=0,v=sources[j],pane=panes[j],vw=pane.clientWidth,vh=pane.clientHeight
+ const [l,t,w,h]=bounds(v), k=Math.min(vw/w,vh/h)*zoom
+ const px=vw/2-(l+w/2)*k,py=vh/2-(t+h/2)*k
+ dx=clamp(x,vw*.2-v.W*k-px,vw*.8-px)
+ dy=clamp(y,vh*.2-v.H*k-py,vh*.8-py)
+ place()
+}
+function magnify(n,x=0,y=0){
+ const to=clamp(n,.5,5),ratio=to/zoom
+ zoom=to;move(dx*ratio+x*(1-ratio),dy*ratio+y*(1-ratio))
+}
+function reset(){zoom=1;dx=dy=0;place()}
+function toggle(what,index){
+ document.body.dataset[what]=String(index)
+ $$('#'+what+' button').forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
+}
+$$('#mode button').forEach((el,i)=>el.onclick=()=>{mode=i;toggle('mode',i);reset()})
+$('#tone').onclick=()=>{$('#tone').textContent=document.documentElement.classList.toggle('night')?'淺色底':'深色底'}
+$('#minus').onclick=()=>magnify(zoom/1.25)
+$('#plus').onclick=()=>magnify(zoom*1.25)
+$('#reset').onclick=reset
+for(const pane of panes){
+ const points=new Map()
+ let start=null
+ const distance=()=>{const [a,b]=[...points.values()];return Math.hypot(b[0]-a[0],b[1]-a[1])}
+ pane.onpointerdown=e=>{
+   if(e.button!==0)return
+   pane.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY])
+   if(points.size===2)start=[Math.max(1,distance()),zoom]
+ }
+ pane.onpointermove=e=>{
+   const prev=points.get(e.pointerId);if(!prev)return
+   points.set(e.pointerId,[e.clientX,e.clientY])
+   if(points.size===2&&start){magnify(start[1]*distance()/start[0]);return}
+   move(dx+e.clientX-prev[0],dy+e.clientY-prev[1])
+ }
+ pane.onlostpointercapture=pane.onpointerup=pane.onpointercancel=e=>{points.delete(e.pointerId)}
+ pane.onwheel=e=>{e.preventDefault();const box=pane.getBoundingClientRect();magnify(zoom*(e.deltaY<0?1.15:.87),e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2)}
+ pane.ondblclick=reset
+}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ const f={ArrowLeft:()=>move(dx-20,dy),ArrowRight:()=>move(dx+20,dy),ArrowUp:()=>move(dx,dy-20),ArrowDown:()=>move(dx,dy+20),'+':()=>magnify(zoom*1.25),'=':()=>magnify(zoom*1.25),'-':()=>magnify(zoom/1.25),'0':reset,Escape:reset}[e.key]
+ if(f){e.preventDefault();f()}
+})
+addEventListener('resize',reset)
+reset()
+</script></body></html>

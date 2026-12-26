@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天機渡｜十二人立繪 · 第十九版</title>
+<style>@css@</style>
+</head>
+<body>
+<main>
+<header><h1>@mark@天機渡 <span>人物立繪</span></h1><div id="mark"><b>十二人</b><i></i><span>第十九版</span></div></header>
+<section class="controls">
+<nav id="mode" aria-label="畫面取景"><button>對話立繪</button><button>全身立繪</button><button>五官特寫</button><button>同頁並看</button></nav>
+<div class="right"><button id="revision" class="action">第十九版修前／修後</button><button id="duo">雙人對照</button><button id="hero">對照長風</button><button id="tone">深色底</button></div>
+</section>
+<aside class="info"><span>點選立繪放大。長風更新全身稿，雲舒、如蘭、玄朗與芸娘更新對話及全身稿。</span></aside>
+<div class="grid" id="grid"></div>
+<footer>天機渡　·　十二人立繪</footer>
+</main>
+<dialog aria-label="立繪放大比較">
+<div class="viewer">
+<div class="vtop">
+<nav id="layout" aria-label="檢視方式"><button>單人</button><button>對話與全身</button><button>雙人對照</button><button>對照長風</button><button id="review" title="第十九版修前與修後">修前／修後</button></nav>
+<button id="close" aria-label="關閉">×</button>
+</div>
+<div id="stage"></div>
+<div class="toolbar"><nav id="vMode" aria-label="放大取景"><button>對話</button><button>全身</button><button>五官</button><button>原圖</button></nav><button id="shade">深色底</button></div>
+<div class="vbottom"><button id="prev" aria-label="上一位">‹</button>
+<div class="zoom"><button id="minus" aria-label="縮小">−</button><button id="reset" title="回到原始取景">100%</button><button id="plus" aria-label="放大">＋</button></div>
+<span id="help">雙指或滾輪縮放　·　雙擊還原</span><button id="next" aria-label="下一位">›</button></div>
+</div></dialog>
+<script type="application/json" id="pictures">@images@</script>
+<script>const portraits=@data@;
+@js@</script></body></html>
