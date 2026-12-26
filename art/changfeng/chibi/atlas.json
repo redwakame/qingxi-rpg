@@ -1,0 +1,896 @@
+{
+  "version": 1,
+  "character": "沈長風",
+  "characterId": "changfeng",
+  "project": "天機渡",
+  "status": "candidate",
+  "reference": "38da82f733a65461b82fb7a7b9dc66fd88aa8511:art/reference/changfeng.png",
+  "unit": "px",
+  "origin": "top-left",
+  "grid": [
+    4,
+    4
+  ],
+  "cellSize": [
+    320,
+    320
+  ],
+  "groups": [
+    {
+      "id": "walk",
+      "title": "行走",
+      "file": "walk.png",
+      "imageSize": [
+        1280,
+        1280
+      ],
+      "loop": true,
+      "clips": [
+        {
+          "id": "down",
+          "name": "正面",
+          "fps": 7,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                320,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                960,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ],
+          "idleFrame": 0
+        },
+        {
+          "id": "right",
+          "name": "向右",
+          "fps": 7,
+          "frames": [
+            {
+              "rect": [
+                0,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                320,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                960,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ],
+          "idleFrame": 0
+        },
+        {
+          "id": "up",
+          "name": "背面",
+          "fps": 7,
+          "frames": [
+            {
+              "rect": [
+                0,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                320,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                960,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ],
+          "idleFrame": 0
+        },
+        {
+          "id": "left",
+          "name": "向左",
+          "fps": 7,
+          "frames": [
+            {
+              "rect": [
+                0,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                320,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                960,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ],
+          "idleFrame": 0
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "title": "跑步",
+      "file": "run.png",
+      "imageSize": [
+        1280,
+        1280
+      ],
+      "loop": true,
+      "clips": [
+        {
+          "id": "down",
+          "name": "正面",
+          "fps": 11,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 9
+            },
+            {
+              "rect": [
+                320,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 9
+            },
+            {
+              "rect": [
+                960,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "name": "向右",
+          "fps": 11,
+          "frames": [
+            {
+              "rect": [
+                0,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 9
+            },
+            {
+              "rect": [
+                320,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 13
+            },
+            {
+              "rect": [
+                960,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ]
+        },
+        {
+          "id": "up",
+          "name": "背面",
+          "fps": 11,
+          "frames": [
+            {
+              "rect": [
+                0,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 14
+            },
+            {
+              "rect": [
+                320,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 6
+            },
+            {
+              "rect": [
+                960,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "向左",
+          "fps": 11,
+          "frames": [
+            {
+              "rect": [
+                0,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 8
+            },
+            {
+              "rect": [
+                320,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            },
+            {
+              "rect": [
+                640,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": false,
+              "lift": 12
+            },
+            {
+              "rect": [
+                960,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ],
+              "contact": true,
+              "lift": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poses",
+      "title": "表情動作",
+      "file": "poses.png",
+      "imageSize": [
+        1280,
+        1280
+      ],
+      "loop": false,
+      "clips": [
+        {
+          "id": "Q01",
+          "action": "talk",
+          "name": "平靜交談",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                0,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D01"
+        },
+        {
+          "id": "Q02",
+          "action": "laugh",
+          "name": "真心歡笑",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                320,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D02"
+        },
+        {
+          "id": "Q03",
+          "action": "surprise",
+          "name": "意外",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                640,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D03"
+        },
+        {
+          "id": "Q04",
+          "action": "doubt",
+          "name": "疑問",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                960,
+                0,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D04"
+        },
+        {
+          "id": "Q05",
+          "action": "think",
+          "name": "沉思",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                0,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D05"
+        },
+        {
+          "id": "Q06",
+          "action": "concern",
+          "name": "關切",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                320,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D06"
+        },
+        {
+          "id": "Q07",
+          "action": "sadness",
+          "name": "悲傷",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                640,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D07"
+        },
+        {
+          "id": "Q08",
+          "action": "anger",
+          "name": "動怒",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                960,
+                320,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D08"
+        },
+        {
+          "id": "Q09",
+          "action": "resolve",
+          "name": "堅決",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                0,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D09"
+        },
+        {
+          "id": "Q10",
+          "action": "embarrassed",
+          "name": "難為情",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                320,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D10"
+        },
+        {
+          "id": "Q11",
+          "action": "alert",
+          "name": "警覺",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                640,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D11"
+        },
+        {
+          "id": "Q12",
+          "action": "relief",
+          "name": "釋然",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                960,
+                640,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ],
+          "dialogueReference": "D12"
+        },
+        {
+          "id": "Q13",
+          "action": "wave",
+          "name": "招手",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                0,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q14",
+          "action": "salute",
+          "name": "抱拳",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                320,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q15",
+          "action": "point",
+          "name": "指路",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                640,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q16",
+          "action": "inspect",
+          "name": "蹲下察看",
+          "fps": 0,
+          "frames": [
+            {
+              "rect": [
+                960,
+                960,
+                320,
+                320
+              ],
+              "pivot": [
+                160,
+                290
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>沈長風 · 角色素材檢視｜天機渡</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#123e3d;--pine:#0e3939;--dark:#0a2c2e;--gold:#c3a060;--brass:#89642d;
+  --paper:#fffcf4;--rule:#dbd2bb;--dim:#536561;
+  --serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;
+  --sans:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 var(--sans);background:radial-gradient(100% 80% at 50% 0,#fcf8ed,transparent),#ece7d9}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;accent-color:var(--ink)}
+button{margin:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #c17d20;outline-offset:3px}
+button,select{border-radius:6px}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1176px,calc(100% - 72px));margin:auto}
+header{background:linear-gradient(105deg,var(--dark),#154c4b);color:#f9edcd;border-bottom:2px solid var(--gold)}
+header .wrap,.brand,.offline,.titlebar,nav,.cap,.transport,.controls,.speed,.subhead,.settings,.setting,.backdrops,.scrub,.legend{display:flex;align-items:center}
+header .wrap,.titlebar,.cap,.transport,.subhead,.setting,.legend{justify-content:space-between}
+header .wrap{height:65px}
+.brand{gap:17px}
+.brand b{font:700 25px/1 var(--serif);letter-spacing:.17em;color:#f2d291}
+.brand span{padding-left:19px;border-left:1px solid #dbbe805e;font-size:14px;letter-spacing:.16em}
+.seal{width:23px;height:23px;position:relative;transform:rotate(45deg);border:1px solid #e1bd76}
+.seal:before,.seal:after{content:"";position:absolute;inset:3px;border:1px solid #e1bd76;border-radius:50%}
+.seal:after{inset:8px;border-radius:0;background:#e1bd76}
+.offline{color:#e3d9c0;gap:8px;font-size:13px;letter-spacing:.08em}
+.offline i{width:7px;height:7px;border-radius:50%;background:#b1d1ad;box-shadow:0 0 0 4px #a4cd9620}
+.titlebar{padding:25px 0 21px;gap:14px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:700 37px/1.25 var(--serif);letter-spacing:.13em}
+nav{gap:5px;flex-wrap:wrap}
+nav button{min-height:41px;padding:8px 21px;font-weight:600;letter-spacing:.06em;color:#425e58}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1px #123e3d, inset 0 0 0 3px #255251}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(308px,30vw,374px);gap:20px;align-items:stretch}
+.card{border-radius:12px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 20px #392b1710}
+.viewer{overflow:hidden;min-width:0}
+.stage{height:clamp(375px,calc(100vh - 338px),610px);height:clamp(375px,calc(100svh - 338px),610px);position:relative;isolation:isolate;color:var(--ink);--line:#796335;--corner:#b49457}
+.stage[data-bg=paper]{background:radial-gradient(ellipse at 50% 42%,#fffefa 0%,#f8f1df 58%,#e8dfca 105%)}
+.stage[data-bg=teal]{color:#fbf2da;--line:#eed299;--corner:#c5a15f;background:radial-gradient(ellipse at 50% 42%,#29605e,#0c3639 80%)}
+.stage[data-bg=grid],.swatch.grid{background:repeating-conic-gradient(#d7dbd7 0% 25%,#f3f4ef 0% 50%) 0 0/24px 24px}
+.stage:after{content:"";pointer-events:none;position:absolute;inset:14px;opacity:.76;background:
+  linear-gradient(var(--corner),var(--corner)) left top/21px 1px,
+  linear-gradient(var(--corner),var(--corner)) left top/1px 21px,
+  linear-gradient(var(--corner),var(--corner)) right top/21px 1px,
+  linear-gradient(var(--corner),var(--corner)) right top/1px 21px,
+  linear-gradient(var(--corner),var(--corner)) left bottom/21px 1px,
+  linear-gradient(var(--corner),var(--corner)) left bottom/1px 21px,
+  linear-gradient(var(--corner),var(--corner)) right bottom/21px 1px,
+  linear-gradient(var(--corner),var(--corner)) right bottom/1px 21px;
+  background-repeat:no-repeat}
+#stageCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;top:22px;left:28px;right:28px;pointer-events:none;align-items:baseline;font-weight:600;letter-spacing:.09em}
+#current{max-width:72%;overflow-wrap:anywhere}
+#kind{font-size:13px;opacity:.76;font-weight:500}
+.notice{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:85%}
+.playbar{padding:15px 23px 17px;border-top:1px solid var(--rule)}
+.scrub{gap:14px;margin-bottom:10px}
+.scrub input{flex:1;min-width:0;margin:0;height:24px;background:transparent}
+input[type=range]{appearance:none;-webkit-appearance:none;--progress:0%}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--ink) var(--progress),#ded8c9 var(--progress))}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--ink) var(--progress),#ded8c9 var(--progress))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;margin-top:-5px;background:var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #b29255}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:none;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px #b29255}
+.counter{font:500 14px/1.45 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em}
+.controls{gap:7px}
+.controls button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:#fffcf6}
+.controls #play{background:var(--pine);color:var(--paper);border-color:var(--pine);width:46px;height:46px}
+#play svg{fill:currentColor;stroke-width:1.3}
+.speed{gap:13px}
+.speed label,.speed output,.subhead span,.legend{font-size:13px;color:var(--dim)}
+.speed output{font-variant-numeric:tabular-nums}
+.speed select{min-height:38px;padding:5px 8px;background:var(--paper);border:1px solid #ccc3ac;min-width:84px}
+.sidebar{display:flex;flex-direction:column;min-width:0;padding:21px 21px 19px}
+.subhead{padding:0 0 14px;gap:10px}
+h2{font:700 20px/1.4 var(--serif);letter-spacing:.08em}
+.subhead span{white-space:nowrap}
+.gallery{position:relative;flex:1;min-height:223px}
+.choices{position:absolute;inset:0;display:grid;align-content:start;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:9px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:3px;scrollbar-width:thin;scrollbar-color:#bfb69f transparent}
+.choice{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;min-width:0;gap:3px;padding:7px 3px 9px;border:1px solid #e3dbc7;background:#f9f5e9;letter-spacing:.04em;font-size:14px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.choice canvas{width:min(100%,clamp(66px,10vh,104px));height:auto;aspect-ratio:1}
+.choice[aria-pressed=true]{background:#e6eee5;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine);color:var(--dark);font-weight:700}
+.choice[aria-pressed=true]:after{content:"";position:absolute;top:10px;right:10px;width:7px;height:7px;background:var(--pine);transform:rotate(45deg)}
+.choice:focus-visible{outline-offset:0}
+.settings{flex-direction:column;align-items:stretch;gap:15px;padding-top:17px;margin-top:15px;border-top:1px solid var(--rule);font-size:14px}
+.setting{gap:8px}
+.backdrops{gap:9px}
+.backdrops button{padding:3px;border:1px solid transparent}
+.backdrops button[aria-pressed=true]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.swatch{display:block;width:34px;height:24px;box-shadow:inset 0 0 0 1px #17291b27;border-radius:3px}
+.swatch.paper{background:#f1e6ca}
+.swatch.teal{background:var(--pine)}
+.swatch.grid{background-size:12px 12px}
+.switch{width:43px;height:25px;padding:3px;background:#c7c6b7;border-radius:20px}
+.switch:before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002}
+.switch[aria-checked=true]{background:var(--ink)}
+.switch[aria-checked=true]:before{margin-left:auto}
+.legend{padding:15px 2px 22px;gap:10px;flex-wrap:wrap}
+kbd{font:inherit;display:inline-block;min-width:23px;text-align:center;padding:0 5px;border:1px solid #cfc6b0;border-radius:4px;background:#f6f1e4;color:var(--ink);margin:0 1px}
+@media(hover:hover){
+  nav button[aria-pressed=false]:hover,.controls button:not(#play):hover,.choice[aria-pressed=false]:hover{background:#f1e7ce}
+  #play:hover{background:#23635e}
+  .backdrops button:hover{border-color:var(--gold)}
+}
+@media(max-width:940px){
+  .wrap{width:calc(100% - 36px)}
+  .layout{grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+  .sidebar{padding:17px 14px}
+  .speed{gap:9px}
+  .playbar{padding:13px 18px 15px}
+  .choice{font-size:13px}
+  .choices{gap:6px}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 28px)}
+  header .wrap{height:51px}
+  .brand{gap:12px}
+  .brand b{font-size:21px}
+  .brand span{padding-left:12px;font-size:12px}
+  .seal{width:18px;height:18px;margin-left:4px}
+  .seal:after{inset:6px}
+  .offline{font-size:12px}
+  .titlebar{padding:15px 0 13px;gap:8px}
+  h1{font-size:27px;letter-spacing:.07em}
+  nav{gap:2px}
+  nav button{font-size:14px;letter-spacing:0;padding:6px 10px;min-height:37px}
+  .layout{display:flex;flex-direction:column;gap:12px}
+  .stage{height:clamp(279px,42vh,452px);height:clamp(279px,42svh,452px)}
+  .stage:after{inset:9px}
+  .cap{top:15px;left:19px;right:19px;font-size:14px}
+  .cap #kind{font-size:12px}
+  .playbar{padding:10px 16px 13px}
+  .scrub{margin-bottom:6px;gap:12px}
+  .controls{gap:7px}
+  .controls button{width:37px;height:37px}
+  .controls #play{width:41px;height:41px}
+  .speed{gap:7px;font-size:14px}
+  .speed select{min-width:75px;padding:5px;min-height:36px}
+  .speed label{display:none}
+  .sidebar{padding:13px 14px 15px}
+  .subhead{padding:0 0 8px}
+  h2{font-size:17px}
+  .gallery{min-height:0}
+  .choices{position:relative;grid-template-columns:repeat(var(--mobilecols,4),minmax(0,1fr));max-height:242px;padding:2px}
+  .choice{padding:5px 1px 7px;font-size:13px;letter-spacing:0}
+  .choice canvas{width:min(100%,69px)}
+  .choice[aria-pressed=true]:after{top:7px;right:7px;width:6px;height:6px}
+  .settings{flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:11px;margin-top:11px;font-size:13px}
+  .setting{gap:8px}
+  .swatch{width:25px;height:23px}
+  .backdrops{gap:5px}
+  .legend{padding:10px 1px 18px;font-size:12px}
+  #shortcuts{display:none}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 20px)}
+  .titlebar{gap:5px}
+  nav button{font-size:13px;padding:5px 7px}
+  h1{font-size:24px}
+  .speed output,.offline{display:none}
+  .settings{gap:8px}
+  .setting{gap:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><i class="seal" aria-hidden="true"></i><b>天機渡</b><span>角色素材</span></div>
+    <span class="offline"><i></i>離線檢視</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="titlebar">
+    <h1>沈長風</h1>
+    <nav id="groups" aria-label="選擇素材分類"></nav>
+  </div>
+  <div class="layout">
+    <section class="viewer card" aria-label="角色預覽">
+      <div class="stage" id="stage" data-bg="paper">
+        <canvas id="stageCanvas" width="320" height="320" role="img" aria-label="沈長風"></canvas>
+        <div class="cap"><span id="current"></span><span id="kind"></span></div>
+        <p class="notice" id="notice" role="status">正在讀取素材…</p>
+      </div>
+      <div class="playbar">
+        <div class="scrub" id="scrub">
+          <input type="range" id="position" min="1" max="1" step="1" value="1" aria-label="逐幀檢視">
+          <span class="counter" id="count"></span>
+        </div>
+        <div class="transport">
+          <div class="controls">
+            <button type="button" id="prev" title="上一幀" aria-label="上一幀">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-13L9 12l10 6Z"/></svg>
+            </button>
+            <button type="button" id="play" title="播放" aria-label="播放">
+              <svg id="triangle" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12Z"/></svg>
+              <svg id="pause" hidden viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <button type="button" id="next" title="下一幀" aria-label="下一幀">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 6l10 6-10 6Z"/></svg>
+            </button>
+          </div>
+          <span class="counter" id="stillCount" hidden></span>
+          <div class="speed" id="speed">
+            <output id="fps" aria-label="每秒幀數"></output>
+            <label for="rate">速度</label>
+            <select id="rate" aria-label="播放速度">
+              <option value=".25">0.25×</option><option value=".5">0.5×</option>
+              <option value=".75">0.75×</option><option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="sidebar card">
+      <div class="subhead"><h2 id="chooseTitle">方向</h2><span id="total"></span></div>
+      <div class="gallery"><div id="choices" class="choices" role="group" aria-labelledby="chooseTitle"></div></div>
+      <div class="settings">
+        <div class="setting">
+          <span id="bgLabel">背景</span>
+          <div class="backdrops" id="backdrops" role="group" aria-labelledby="bgLabel">
+            <button type="button" data-bg="paper" aria-label="米白背景" title="米白背景" aria-pressed="true"><i class="swatch paper"></i></button>
+            <button type="button" data-bg="teal" aria-label="深青背景" title="深青背景" aria-pressed="false"><i class="swatch teal"></i></button>
+            <button type="button" data-bg="grid" aria-label="透明格線背景" title="透明格線背景" aria-pressed="false"><i class="swatch grid"></i></button>
+          </div>
+        </div>
+        <div class="setting"><span id="groundLabel">腳底基準線</span><button type="button" class="switch" id="ground" role="switch" aria-checked="true" aria-labelledby="groundLabel"></button></div>
+      </div>
+    </aside>
+  </div>
+  <div class="legend">
+    <span id="info"></span>
+    <span id="shortcuts"><kbd>←</kbd><kbd>→</kbd> <span id="moveHint">逐幀</span>　<span id="spaceHint"><kbd>空白鍵</kbd> 播放或暫停</span></span>
+  </div>
+</main>
+<script>
+const pack={"version":1,"character":"沈長風","characterId":"changfeng","project":"天機渡","status":"candidate","reference":"38da82f733a65461b82fb7a7b9dc66fd88aa8511:art/reference/changfeng.png","unit":"px","origin":"top-left","grid":[4,4],"cellSize":[320,320],"groups":[{"id":"walk","title":"行走","file":"walk.png","imageSize":[1280,1280],"loop":true,"clips":[{"id":"down","name":"正面","fps":7,"frames":[{"rect":[0,0,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[320,0,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,0,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[960,0,320,320],"pivot":[160,290],"contact":true,"lift":0}],"idleFrame":0},{"id":"right","name":"向右","fps":7,"frames":[{"rect":[0,320,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[320,320,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,320,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[960,320,320,320],"pivot":[160,290],"contact":true,"lift":0}],"idleFrame":0},{"id":"up","name":"背面","fps":7,"frames":[{"rect":[0,640,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[320,640,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,640,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[960,640,320,320],"pivot":[160,290],"contact":true,"lift":0}],"idleFrame":0},{"id":"left","name":"向左","fps":7,"frames":[{"rect":[0,960,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[320,960,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,960,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[960,960,320,320],"pivot":[160,290],"contact":true,"lift":0}],"idleFrame":0}],"src":"walk.png"},{"id":"run","title":"跑步","file":"run.png","imageSize":[1280,1280],"loop":true,"clips":[{"id":"down","name":"正面","fps":11,"frames":[{"rect":[0,0,320,320],"pivot":[160,290],"contact":false,"lift":9},{"rect":[320,0,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,0,320,320],"pivot":[160,290],"contact":false,"lift":9},{"rect":[960,0,320,320],"pivot":[160,290],"contact":true,"lift":0}]},{"id":"right","name":"向右","fps":11,"frames":[{"rect":[0,320,320,320],"pivot":[160,290],"contact":false,"lift":9},{"rect":[320,320,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,320,320,320],"pivot":[160,290],"contact":false,"lift":13},{"rect":[960,320,320,320],"pivot":[160,290],"contact":true,"lift":0}]},{"id":"up","name":"背面","fps":11,"frames":[{"rect":[0,640,320,320],"pivot":[160,290],"contact":false,"lift":14},{"rect":[320,640,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,640,320,320],"pivot":[160,290],"contact":false,"lift":6},{"rect":[960,640,320,320],"pivot":[160,290],"contact":true,"lift":0}]},{"id":"left","name":"向左","fps":11,"frames":[{"rect":[0,960,320,320],"pivot":[160,290],"contact":false,"lift":8},{"rect":[320,960,320,320],"pivot":[160,290],"contact":true,"lift":0},{"rect":[640,960,320,320],"pivot":[160,290],"contact":false,"lift":12},{"rect":[960,960,320,320],"pivot":[160,290],"contact":true,"lift":0}]}],"src":"run.png"},{"id":"poses","title":"表情動作","file":"poses.png","imageSize":[1280,1280],"loop":false,"clips":[{"id":"Q01","action":"talk","name":"平靜交談","fps":0,"frames":[{"rect":[0,0,320,320],"pivot":[160,290]}],"dialogueReference":"D01"},{"id":"Q02","action":"laugh","name":"真心歡笑","fps":0,"frames":[{"rect":[320,0,320,320],"pivot":[160,290]}],"dialogueReference":"D02"},{"id":"Q03","action":"surprise","name":"意外","fps":0,"frames":[{"rect":[640,0,320,320],"pivot":[160,290]}],"dialogueReference":"D03"},{"id":"Q04","action":"doubt","name":"疑問","fps":0,"frames":[{"rect":[960,0,320,320],"pivot":[160,290]}],"dialogueReference":"D04"},{"id":"Q05","action":"think","name":"沉思","fps":0,"frames":[{"rect":[0,320,320,320],"pivot":[160,290]}],"dialogueReference":"D05"},{"id":"Q06","action":"concern","name":"關切","fps":0,"frames":[{"rect":[320,320,320,320],"pivot":[160,290]}],"dialogueReference":"D06"},{"id":"Q07","action":"sadness","name":"悲傷","fps":0,"frames":[{"rect":[640,320,320,320],"pivot":[160,290]}],"dialogueReference":"D07"},{"id":"Q08","action":"anger","name":"動怒","fps":0,"frames":[{"rect":[960,320,320,320],"pivot":[160,290]}],"dialogueReference":"D08"},{"id":"Q09","action":"resolve","name":"堅決","fps":0,"frames":[{"rect":[0,640,320,320],"pivot":[160,290]}],"dialogueReference":"D09"},{"id":"Q10","action":"embarrassed","name":"難為情","fps":0,"frames":[{"rect":[320,640,320,320],"pivot":[160,290]}],"dialogueReference":"D10"},{"id":"Q11","action":"alert","name":"警覺","fps":0,"frames":[{"rect":[640,640,320,320],"pivot":[160,290]}],"dialogueReference":"D11"},{"id":"Q12","action":"relief","name":"釋然","fps":0,"frames":[{"rect":[960,640,320,320],"pivot":[160,290]}],"dialogueReference":"D12"},{"id":"Q13","action":"wave","name":"招手","fps":0,"frames":[{"rect":[0,960,320,320],"pivot":[160,290]}]},{"id":"Q14","action":"salute","name":"抱拳","fps":0,"frames":[{"rect":[320,960,320,320],"pivot":[160,290]}]},{"id":"Q15","action":"point","name":"指路","fps":0,"frames":[{"rect":[640,960,320,320],"pivot":[160,290]}]},{"id":"Q16","action":"inspect","name":"蹲下察看","fps":0,"frames":[{"rect":[960,960,320,320],"pivot":[160,290]}]}],"src":"poses.png"}]};
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const ui = Object.fromEntries(Array.from(document.querySelectorAll('[id]'),node=>[node.id,node]));
+  const setLabel = (button,str) => { button.title=str;button.setAttribute('aria-label',str); };
+  const show = (node,on) => node.toggleAttribute('hidden',!on);
+  const pad = n => String(n).padStart(2,'0');
+  const mark = (box,i) => Array.from(box.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  const makeButton = (parent,label,fn) => {
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;button.addEventListener('click',fn);
+    parent.appendChild(button);return button;
+  };
+  const groups=pack.groups.filter(g=>g.clips.some(c=>c.frames.length));
+  if(!groups.length){ui.notice.textContent='尚無可檢視的素材。';return;}
+  const state=new Map(), cache=new Map();
+  const context=ui.stageCanvas.getContext('2d');
+  let group,options=[],index=0,frame=0,still=false,image=null,sequence=0;
+  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ground=true,timer=0,lastTick=0,bounds;
+  const clip=()=>options[index];
+  const fps=()=>Math.max(1,Number(clip().fps)||7)*Number(ui.rate.value);
+  function load(g){
+    if(!cache.has(g)){
+      const img=new Image();
+      const ready=new Promise((resolve,reject)=>{
+        img.onload=()=>resolve(img);
+        img.onerror=reject;
+      });
+      cache.set(g,ready);img.src=g.src;
+    }
+    return cache.get(g);
+  }
+  // Keep one camera for the entire sheet. Moving feet use the supplied anchor
+  // rather than the centre of the cropped silhouette.
+  function measure(items){
+    let left=0,right=0,up=0,down=0;
+    for(const item of items) for(const f of item.frames){
+      const [, , w,h]=f.rect,[x,y]=f.pivot;
+      left=Math.max(left,x);right=Math.max(right,w-x);
+      up=Math.max(up,y);down=Math.max(down,h-y);
+    }
+    return {w:2*Math.max(left,right),h:up+down,up};
+  }
+  function paint(ctx,f,camera,line=false,margin=0){
+    const w=ctx.canvas.width,h=ctx.canvas.height;
+    ctx.clearRect(0,0,w,h);
+    if(!image||!f)return;
+    const scale=Math.min((w-2*margin)/camera.w,(h-2*margin)/camera.h);
+    if(scale<=0)return;
+    const x=w/2, y=(h-camera.h*scale)/2+camera.up*scale;
+    const [sx,sy,sw,sh]=f.rect, [ox,oy]=f.pivot;
+    if(line){
+      const px=w/ui.stageCanvas.clientWidth;
+      ctx.save();
+      ctx.strokeStyle=getComputedStyle(ui.stage).getPropertyValue('--line').trim();
+      ctx.globalAlpha=.62;ctx.lineWidth=px;ctx.setLineDash([6*px,5*px]);
+      ctx.beginPath();ctx.moveTo(px*25,y);ctx.lineTo(w-25*px,y);ctx.stroke();
+      ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x,y-7*px);ctx.lineTo(x,y+7*px);ctx.stroke();
+      ctx.restore();
+    }
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(image,sx,sy,sw,sh,x-ox*scale,y-oy*scale,sw*scale,sh*scale);
+  }
+  function draw(){
+    if(!options.length)return;
+    const c=clip(),f=c.frames[frame],n=c.frames.length;
+    paint(context,f,bounds,ground,Math.round(ui.stageCanvas.height*.026));
+    if(!still){
+      ui.position.value=String(frame+1);
+      ui.position.style.setProperty('--progress',(100*frame/Math.max(1,n-1))+'%');
+      ui.position.setAttribute('aria-valuetext','第 '+(frame+1)+' 幀，共 '+n+' 幀');
+      ui.count.textContent=pad(frame+1)+' / '+pad(n);
+    }
+  }
+  function resize(){
+    const ratio=Math.min(3,window.devicePixelRatio||1);
+    const w=ui.stage.clientWidth,h=ui.stage.clientHeight;
+    if(!w||!h)return;
+    ui.stageCanvas.width=Math.round(w*ratio);ui.stageCanvas.height=Math.round(h*ratio);
+    draw();
+  }
+  function thumbnails(){
+    const list=ui.choices;
+    list.replaceChildren();
+    list.style.setProperty('--cols',options.length>4?3:2);
+    list.style.setProperty('--mobilecols',Math.min(4,options.length));
+    options.forEach((item,i)=>{
+      const button=makeButton(list,item.name,()=>select(i,true));
+      button.className='choice';
+      const canvas=document.createElement('canvas');
+      canvas.width=canvas.height=210;canvas.setAttribute('aria-hidden','true');
+      button.prepend(canvas);
+      paint(canvas.getContext('2d'),item.frames[0],bounds);
+    });
+    list.scrollTop=0;
+  }
+  function select(i,keepPhase=false){
+    const phase=keepPhase && !still ? frame/clip().frames.length:0;
+    index=i;const c=clip(),n=c.frames.length;
+    frame=Math.min(n-1,Math.round(n*phase));
+    mark(ui.choices,i);
+    const selected=ui.choices.children[i];
+    if(selected){
+      const wrap=ui.choices;
+      if(selected.offsetTop<wrap.scrollTop)wrap.scrollTop=selected.offsetTop;
+      else if(selected.offsetTop+selected.offsetHeight>wrap.scrollTop+wrap.clientHeight)
+        wrap.scrollTop=selected.offsetTop+selected.offsetHeight-wrap.clientHeight;
+    }
+    ui.current.textContent=c.name;
+    ui.stageCanvas.setAttribute('aria-label','沈長風，'+group.title+'，'+c.name);
+    ui.position.max=String(n);
+    ui.position.disabled=ui.play.disabled=n<2;
+    ui.prev.disabled=ui.next.disabled=still?options.length<2:n<2;
+    ui.stillCount.textContent=pad(i+1)+' / '+pad(options.length);
+    const [, ,w,h]=c.frames[0].rect;
+    ui.info.textContent='單格 '+w+' × '+h+' px　·　'+(still?'單張檢視':'依腳底錨點對齊');
+    draw();sync();
+  }
+  function sync(){
+    cancelAnimationFrame(timer);
+    const active=running&&!still&&clip().frames.length>1;
+    show(ui.pause,active);show(ui.triangle,!active);
+    setLabel(ui.play,active?'暫停':'播放');
+    ui.fps.textContent=Number(fps().toFixed(2))+' FPS';
+    if(active&&image&&!document.hidden){
+      lastTick=performance.now();
+      timer=requestAnimationFrame(tick);
+    }
+  }
+  function tick(now){
+    const interval=1000/fps(),delta=now-lastTick;
+    if(delta>=interval){
+      const steps=Math.floor(delta/interval);
+      lastTick+=interval*steps;
+      frame=(frame+steps)%clip().frames.length;
+      draw();
+    }
+    timer=requestAnimationFrame(tick);
+  }
+  async function changeGroup(i){
+    const next=groups[i];
+    if(group===next && image)return;
+    const token=++sequence;
+    cancelAnimationFrame(timer);
+    if(group)state.set(group,{index,frame,name:clip().name});
+    const previous=group&&!still ? clip().name:'';
+    group=next;image=null;frame=index=0;
+    const clips=group.clips.filter(c=>c.frames.length);
+    still=group.id==='poses'||group.loop===false||clips.every(c=>c.frames.length===1);
+    options=still ? clips.flatMap(c=>c.frames.map((f,j)=>({
+      name:f.name||(c.frames.length===1?c.name:c.name+' '+pad(j+1)),frames:[f]
+    }))) : clips;
+    bounds=measure(options);
+    ui.choices.replaceChildren();mark(ui.groups,i);
+    ui.notice.textContent='正在讀取素材…';show(ui.notice,true);
+    ui.kind.textContent=group.title;
+    ui.chooseTitle.textContent=still?'單張選擇':'方向';
+    ui.total.textContent=options.length+(still?' 張':' 個方向');
+    setLabel(ui.prev,still?'上一張':'上一幀');setLabel(ui.next,still?'下一張':'下一幀');
+    ui.moveHint.textContent=still?'切換圖片':'逐幀';
+    for(const node of [ui.play,ui.scrub,ui.speed,ui.spaceHint])show(node,!still);
+    show(ui.stillCount,still);
+    const held=state.get(group);
+    const match=still?-1:options.findIndex(o=>o.name===previous);
+    const chosen=match>=0?match:(held?.index??0);
+    select(chosen);
+    if(held?.index===chosen)frame=held.frame;
+    try{
+      const sheet=await load(next);
+      if(token!==sequence)return;
+      image=sheet;show(ui.notice,false);
+      thumbnails();select(index,true);
+    }catch{
+      if(token!==sequence)return;
+      cache.delete(next);
+      ui.notice.textContent='無法顯示這組素材，請重新選取分類。';
+    }
+  }
+  function step(delta){
+    if(still){select((index+delta+options.length)%options.length);return;}
+    running=false;
+    const n=clip().frames.length;frame=(frame+delta+n)%n;
+    draw();sync();
+  }
+  function toggle(){
+    if(still||clip().frames.length<2)return;
+    running=!running;sync();
+  }
+  ui.prev.onclick=()=>step(-1);
+  ui.next.onclick=()=>step(1);
+  ui.play.onclick=toggle;
+  ui.rate.onchange=sync;
+  ui.position.oninput=()=>{running=false;frame=Number(ui.position.value)-1;draw();sync();};
+  ui.ground.onclick=()=>{
+    ground=!ground;ui.ground.setAttribute('aria-checked',String(ground));draw();
+  };
+  Array.from(ui.backdrops.children).forEach((button,i)=>{
+    button.onclick=()=>{ui.stage.dataset.bg=button.dataset.bg;mark(ui.backdrops,i);draw();};
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input,textarea'))return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
+    }else if(e.code==='Space'&&!e.repeat&&!still&&!e.target.closest('button')){
+      e.preventDefault();toggle();
+    }
+  });
+  document.addEventListener('visibilitychange',sync);
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(ui.stage);
+  window.addEventListener('resize',resize);
+  groups.forEach((g,i)=>makeButton(ui.groups,g.title,()=>changeGroup(i)));
+  resize();changeGroup(0);
+})();
+</script>
+</body>
+</html>
