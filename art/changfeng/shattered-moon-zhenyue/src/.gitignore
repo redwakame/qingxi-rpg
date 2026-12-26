@@ -1,0 +1,8 @@
+/sky
+/film
+/*.bin
+/sky.rgb
+/sfx.wav
+/v*.ppm
+/__pycache__/
+/check-geometry
