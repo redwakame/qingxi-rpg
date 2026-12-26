@@ -1,0 +1,82 @@
+{
+  "project": "天機渡",
+  "revision": 35,
+  "status": "approved",
+  "scope": "三位女主白底立繪，全身與對話各一張",
+  "background": "opaque-white",
+  "overview": "overview.png",
+  "people": [
+    {
+      "id": "ziling",
+      "name": "唐紫鈴",
+      "description": "第 19 版五官、髮型與髮飾，保留第 28 版的衣裝及姿勢。",
+      "full": {
+        "path": "full/ziling.png",
+        "width": 1014,
+        "height": 1676,
+        "sha256": "e4ee50cbd4984215b899d01f732bb2cd48714e825bc87327dc1603f5056d8a12"
+      },
+      "dialogue": {
+        "path": "dialogue/ziling.png",
+        "width": 740,
+        "height": 705,
+        "sha256": "77313e4248979a8b730dc3af0e5a396bdf43fd85b61893ce164151ab4292bdfc",
+        "cropFromFull": {
+          "left": 147,
+          "top": 54,
+          "width": 740,
+          "height": 705
+        },
+        "whitePaddingTop": 0
+      }
+    },
+    {
+      "id": "wanqing",
+      "name": "蘇晚晴",
+      "description": "花神 B 稿。保留原有面容、身形與花卉服飾。",
+      "full": {
+        "path": "full/wanqing.png",
+        "width": 2048,
+        "height": 3072,
+        "sha256": "ff2d177c8a12e251d62d9221444d0d6d2b54fcf922a2e409964d5211323a105c"
+      },
+      "dialogue": {
+        "path": "dialogue/wanqing.png",
+        "width": 1461,
+        "height": 1392,
+        "sha256": "c9dbaeb3c08cc5211f7c717e6c17d88456e25a03333ac5cdb614b128df3f3dd9",
+        "cropFromFull": {
+          "left": 317,
+          "top": -61,
+          "width": 1461,
+          "height": 1392
+        },
+        "whitePaddingTop": 61
+      }
+    },
+    {
+      "id": "qiushuang",
+      "name": "葉秋霜",
+      "description": "第 34 版的側編髮、雪白朱金衣裝與佩劍，採用第 35 版修細的腿部輪廓。",
+      "full": {
+        "path": "full/qiushuang.png",
+        "width": 1014,
+        "height": 1676,
+        "sha256": "d328ddd4456883e078eeb9fde7fb580315f1aedd5aed1c8b3f21ed2fe9e6c4b3"
+      },
+      "dialogue": {
+        "path": "dialogue/qiushuang.png",
+        "width": 740,
+        "height": 705,
+        "sha256": "ac7e40ae5aec36179f78048bcdfcb3904d998fcc2becb07070449c6935ed5990",
+        "cropFromFull": {
+          "left": 171,
+          "top": 55,
+          "width": 740,
+          "height": 705
+        },
+        "whitePaddingTop": 0
+      }
+    }
+  ]
+}

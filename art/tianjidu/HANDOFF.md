@@ -4,8 +4,8 @@
 
 ## 取用順序
 
-1. 請先讀[人物總索引](README.md)及[二十版核准表](Tianjidu-Changfeng-20/approved-v20.md)。[十二人索引](portraits.json)列出每人兩種用途的原圖位置。[十九版資料](Tianjidu-Cast-19/sources.json)提供原始取景，未列檔名的項目可從十二人索引找圖並核對 SHA-256。
-2. 沈長風及葉秋霜以[二十版核准資料](Tianjidu-Changfeng-20/approved-v20.json)為準。baseline.json 和早期對照頁保留當時狀態。D00 只供參考。D01、D11、F02 至 F05 請用核准表指定的 HD 檔。F01 計入五張全身。秋霜取第十八版左圖髮型、右圖 C 稿五官，兩個視圖共用二十版 Qiushuang.png。其餘十人沿用十九版暫定稿。
+1. 請先讀[人物總索引](README.md)與[十二人取圖清單](portraits.json)。唐紫鈴、蘇晚晴、葉秋霜各有兩張[第 35 版定案 PNG](Tianjidu-Trio-35/)，皆為白底。對話稿已取景，詳見[尺寸與校驗值](Tianjidu-Trio-35/approved-v35.json)。
+2. 沈長風以[二十版核准資料](Tianjidu-Changfeng-20/approved-v20.json)為準。D00 只供參考。D01、D11、F02 至 F05 請用核准表指定的 HD 檔。F01 計入五張全身。其餘八位角色沿用[十九版暫定稿](Tianjidu-Cast-19/sources.json)。
 3. [歷版索引](ARCHIVE.md)保留圖稿沿革。使用二十版的取景框時，超出畫布的區域留透明邊，等比例縮放。監正連同坐具與棋盤保持原比例。臉部對比取髮頂約 7%、下巴約 77%。十九版長風取自全身圖，雲舒取自對話圖，縮圖中的留白不能推斷身高。
 4. [臨海城說明](../maps/linhai/README.md)與[Q 版說明](../changfeng/chibi/README.md)對應[交入版本 8dbba8c](https://github.com/redwakame/qingxi-rpg/tree/8dbba8cdfc85a233f965963396b2b1d034bf60b2/art)。上述兩個目錄均未修改。
 

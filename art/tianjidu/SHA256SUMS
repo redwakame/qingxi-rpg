@@ -1,6 +1,6 @@
-564e05359efaaf8d94b2ad19c1037767938b3408197c55d81112a4ae8dbec8e2  ./ARCHIVE.md
-f3517948c0ebb028476ee908016f34bad79a18c1139f7bf79fbcb16cb63dfc6f  ./HANDOFF.md
-a641fde06999732b68a22e601eb876da2d64605c9aef09d73abc928dfb2dedb6  ./README.md
+8e29ac735e5d75514384b543e98a06a8ea6624db7dc6b94bb51fb1d6116d6224  ./ARCHIVE.md
+539303a302a1ce68c604035d2e2f658dbf5593a754e7414086aa0c89c24db0eb  ./HANDOFF.md
+22b74a07b1af7138157b2376824fb9060f64ed97e9ecbce154df9e47bed7fca4  ./README.md
 28d72bcde0850bdfd35df7b1248178a8b464ec1ebf2d045cd772942e59fca705  ./Tianjidu-Cast-01/art/01-zhixia.png
 4e5d1c23d03c9b30fbf092d12582202e80742dde28d14141877ee9ed92592195  ./Tianjidu-Cast-01/art/02-yunshu.png
 79a4a3b69c42a0ce480695f4d0443ddfc720cecd785a0b8786bf5eadb021db7b  ./Tianjidu-Cast-01/art/03-jianzheng.png
@@ -290,6 +290,15 @@ fd925d1c99a5991046b22f8904f3287fd75d5176ada2813175bfc4919659c922  ./Tianjidu-Cha
 a29c414f9a14a6417996ed7a7c2dfe9390477fc279edad9a5194b4469da5cd9b  ./Tianjidu-Changfeng-20/sources.json
 83a90df411421eb93b4740a5df445536ba4b97874c3b0f81c5c0ef35957ab074  ./Tianjidu-Qiushuang-20-hair.jpg
 58c44a1e740083f0b3a23eeaf883b17ee263e8999af4cabcb2b59f7820e79906  ./Tianjidu-Qiushuang-review.jpg
+9c603c7de9c78a23c5569022a9bcaf539adc34182112eed2c8f0a0065592e7a0  ./Tianjidu-Trio-35/README.md
+657423e55a7b99d2738d11f226d08e25de4e039dd6f46717c3b4c93940aa7c44  ./Tianjidu-Trio-35/approved-v35.json
+ac7e40ae5aec36179f78048bcdfcb3904d998fcc2becb07070449c6935ed5990  ./Tianjidu-Trio-35/dialogue/qiushuang.png
+c9dbaeb3c08cc5211f7c717e6c17d88456e25a03333ac5cdb614b128df3f3dd9  ./Tianjidu-Trio-35/dialogue/wanqing.png
+77313e4248979a8b730dc3af0e5a396bdf43fd85b61893ce164151ab4292bdfc  ./Tianjidu-Trio-35/dialogue/ziling.png
+d328ddd4456883e078eeb9fde7fb580315f1aedd5aed1c8b3f21ed2fe9e6c4b3  ./Tianjidu-Trio-35/full/qiushuang.png
+ff2d177c8a12e251d62d9221444d0d6d2b54fcf922a2e409964d5211323a105c  ./Tianjidu-Trio-35/full/wanqing.png
+e4ee50cbd4984215b899d01f732bb2cd48714e825bc87327dc1603f5056d8a12  ./Tianjidu-Trio-35/full/ziling.png
+5a71f3723370b4754bd0a2c9f3311a694055906cf4e1f21ce6c478eaa3f3bcce  ./Tianjidu-Trio-35/overview.png
 9b9058db86327b83590064c32e52fb8ea5fbc44a25a4c9174ed7b4fab001480b  ./archive/Tianjidu-Cast-02.html.in
 4fb6b9050cbbe238fd26cd57c74bb33ea1f4f300ae59aa6c7f972c626100e94e  ./archive/Tianjidu-Cast-03.html.in
 ef5cb10689f82bfced2c4cdd1be8c090d132d8ff71026ecd1352d2e97e492972  ./archive/Tianjidu-Cast-04.html.in
@@ -309,4 +318,4 @@ b28ec1e4306d298ddb16a093dac4751abfa537899ab24b8b0e08581c80136cba  ./archive/Tian
 a4b1c0c148276e10d7293a4143480790d5f1ecb3cd2b345af092955448100448  ./archive/pages.json
 deffbd762458be24b7d9b0ad118c11984ee50d3b4d73a462acac9f4f9a606bfb  ./archive/restore.cjs
 c7d24ae52b0c33ea05523b2d8c89cb3dcadb106574d9e10469276caec9a59f8a  ./linhai-cells.csv
-5e453dfa69325c3f83d1c7e512f981063aeb6882e6f3bd287eae056d9d02f176  ./portraits.json
+6688c3fb2bcf92a765058dee06a3ac9fc62a40869d3c1c6fa3454d8eaf902c41  ./portraits.json

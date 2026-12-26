@@ -2,6 +2,10 @@
 
 一至十八版、各次試色及修改前的圖稿均供追溯。最新核准稿以[取圖索引](README.md)為準。
 
+## [Trio-35](Tianjidu-Trio-35/)
+
+唐紫鈴、蘇晚晴、葉秋霜的[定案總覽](Tianjidu-Trio-35/overview.png)與[六張原圖清單](Tianjidu-Trio-35/approved-v35.json)。本版取代前期三人的取圖指向，歷史稿原樣保留。
+
 ## [Cast-01](Tianjidu-Cast-01/)
 
 
