@@ -26,7 +26,7 @@
 | 顧衡 | [04-guheng.png](Tianjidu-Cast-07/art/04-guheng.png) | [04-guheng.png](Tianjidu-Cast-12-Review/candidates/04-guheng.png) | 十九 · 暫定 |
 | 沈玄策 | [05-xuance.png](Tianjidu-Cast-07/art/05-xuance.png) | [05-xuance.png](Tianjidu-Cast-12-Review/candidates/05-xuance.png) | 十九 · 暫定 |
 | 溫如蘭 | [rulan.png](Tianjidu-Cast-19/art/rulan.png) | [rulan.png](Tianjidu-Cast-19/art/rulan.png) | 十九 · 暫定 |
-| 沈玄朗 | [xuanlang-dialogue.png](Tianjidu-Cast-19/art/xuanlang-dialogue.png) | [xuanlang.png](Tianjidu-Cast-19/art/xuanlang.png) | 十九 · 暫定 |
+| 沈玄朗（叔叔） | [xuanlang-dialogue.png](Tianjidu-Cast-19/art/xuanlang-dialogue.png) | [xuanlang.png](Tianjidu-Cast-19/art/xuanlang.png) | 十九 · 暫定 |
 | 方芸娘 | [yunniang.png](Tianjidu-Cast-19/art/yunniang.png) | [yunniang.png](Tianjidu-Cast-19/art/yunniang.png) | 十九 · 暫定 |
 
 ## 離線對照與原檔

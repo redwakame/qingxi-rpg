@@ -1,6 +1,6 @@
 8e29ac735e5d75514384b543e98a06a8ea6624db7dc6b94bb51fb1d6116d6224  ./ARCHIVE.md
 47f6ba6e18d74fda62f78a165621d750e038624bd2e3360372362cd90e3583d5  ./HANDOFF.md
-c351f743d6e2ebe77378b9929be2fb5ec0b1ad666663974e04d27e8a49a53a32  ./README.md
+8e968001b455a9122fb2e2961a3c50391a6c9bd8ba270f9ebe4219cce099ab86  ./README.md
 28d72bcde0850bdfd35df7b1248178a8b464ec1ebf2d045cd772942e59fca705  ./Tianjidu-Cast-01/art/01-zhixia.png
 4e5d1c23d03c9b30fbf092d12582202e80742dde28d14141877ee9ed92592195  ./Tianjidu-Cast-01/art/02-yunshu.png
 79a4a3b69c42a0ce480695f4d0443ddfc720cecd785a0b8786bf5eadb021db7b  ./Tianjidu-Cast-01/art/03-jianzheng.png
@@ -221,15 +221,15 @@ eaa565cf48f85fd6a4a5cad316a2cdfa0c2f8434862b7d0c260e3320f7a1fdcb  ./Tianjidu-Cas
 13361fd8f161c6c4c2470be4a7fe1487004b3baca64a0717d9c19870a56762ed  ./Tianjidu-Cast-18C/art/qiushuang.png
 c51e7e3c214ce88c2380cb304e141f2df6b02bd32443c8d2e68b9e8ff4d68bc5  ./Tianjidu-Cast-18C/crops.json
 5a6d1583e2756a4d62aa38691304eb35f71e12e394087284c4075dbf6e8546a1  ./Tianjidu-Cast-18C/gallery/sources.json
-db4123d8c01a3d35d8c88dc066c0984f755936b4b99925eaec896fb4016a41b6  ./Tianjidu-Cast-19-body.jpg
-4bf62b0bf31042d3ee19e38f8b248f65606a0c6f687a09903bcaeb295dfc0983  ./Tianjidu-Cast-19-both.jpg
-93ad6756b212657a4e83237a876952a5e31e48e888967d10a0202383c285b3e2  ./Tianjidu-Cast-19-dialogue.jpg
+6a59baf10305977acf7d9303a538c7b9f83bbd0aaeefa82b834a07de3e028b42  ./Tianjidu-Cast-19-body.jpg
+a0e5f029224b754e9b5ca9c4f33df589d2d603b68f20fe521f942f0cae1a21f1  ./Tianjidu-Cast-19-both.jpg
+8acaff83367383805a0a0c78f1a600c3170e7ea516638f259db300eb27f1a691  ./Tianjidu-Cast-19-dialogue.jpg
 5cfc390d2aafde55e57bc3943ae63f470c2b88c80b242552320a9f16a6c16e4d  ./Tianjidu-Cast-19-edits.jpg
-27a8ae6ad46bbcc1ecac263f05d06f070755e31e6270663b502599039212f540  ./Tianjidu-Cast-19-face.jpg
+ec007804f44e10931c27b3c04dc7ab8c8d336f91d3144f743ed6ed880019fe79  ./Tianjidu-Cast-19-face.jpg
 549a08ce9cf90bd9a0d2985d77095294129b327cf6fcf3f440485472ddf411ce  ./Tianjidu-Cast-19-family.jpg
 b34f92de8dd0f05285465954c3e79d48334b81a75236cbb2a528b3c4e2a91945  ./Tianjidu-Cast-19-hero.jpg
 a5cb35efa5f0169d5c74807bd011a99b3b71c42f61283a423b7fdade446b4fd5  ./Tianjidu-Cast-19-lines.jpg
-3192762a2461d2b551c64bcb12ec2de61b6b65296b44c50d4c13767023c893b7  ./Tianjidu-Cast-19.html
+8f73b4a2fdaf602c7ce6e8675fcf117274a07de8e4059d19b30539ad46ba2cff  ./Tianjidu-Cast-19.html
 0415c6cca7044d6c808fdef075198a2b4b0b6c493f180f6292498c3cab1a4c6b  ./Tianjidu-Cast-19/art/changfeng.png
 2bb9e080747788156066cc8d7a299d67d24a1b0fc80cb2db0bef6ec41ec7496a  ./Tianjidu-Cast-19/art/rulan.png
 2f8e0617de565181729795c2d7d39f485005d02a13c89f8279ead2c43a29bb52  ./Tianjidu-Cast-19/art/xuanlang-dialogue.png
@@ -242,7 +242,7 @@ fc15d2f0ac47e1d061807df035574aaeaae6532fb03f268dc219edc7ff0339d7  ./Tianjidu-Cas
 02e6198f402de12d7d6c8553f21fca11d3e0b7e398a8711a41df683d2f3f4d08  ./Tianjidu-Cast-19/gallery/index.in
 8d2b0e3733cdc622d20c6851aad9155b3178508cc792b70943fc31692e02b293  ./Tianjidu-Cast-19/gallery/style.css
 338b19f4c9fe7dfbc042dee8a843ee08a71e72eb083b8c2fc01a4f5d239f98cf  ./Tianjidu-Cast-19/plates.cjs
-a087b0324252173f42cd98b718d1a86d9aa7b5a3ad4baa405b6bcce02ee85357  ./Tianjidu-Cast-19/sources.json
+ab19491eda2e5afb178a6fd705d57c69f749c338ed436adb4a130609fcb01e16  ./Tianjidu-Cast-19/sources.json
 8bbd4b344bc7c796adb1c0fa590a2a807318cfddabeb8a52770764a1a79b7285  ./Tianjidu-Changfeng-20-both.jpg
 d0eda39f695fd01619250af08df887ee69c463e712540e168b0e5e6a4c7b67af  ./Tianjidu-Changfeng-20-dialogue.jpg
 4eb32f17eaa6008eceba44fa23d10362e09d9ff29d221ee43404b568e2af408b  ./Tianjidu-Changfeng-20-face.jpg
@@ -319,4 +319,4 @@ a4b1c0c148276e10d7293a4143480790d5f1ecb3cd2b345af092955448100448  ./archive/page
 deffbd762458be24b7d9b0ad118c11984ee50d3b4d73a462acac9f4f9a606bfb  ./archive/restore.cjs
 c7d24ae52b0c33ea05523b2d8c89cb3dcadb106574d9e10469276caec9a59f8a  ./linhai-cells.csv
 503e5252e22b1a283d8a80988108544143038fa9fe02c2cefcbbe6c152d70e60  ./opening-study/SHA256SUMS
-6b27ab0a47a510440875faad9ca8d03d42cfaf9708a4e31bfb82d47ba23b4772  ./portraits.json
+09187d0b6e446c028afaefa809252e7b77d5b53cc0f7a38ac85679146c6437ba  ./portraits.json
