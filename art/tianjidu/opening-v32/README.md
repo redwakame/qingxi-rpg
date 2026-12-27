@@ -1,7 +1,9 @@
 # 《天機渡》開場動畫 · V3.2
 
-**本頁提供分鏡規格、定位表和分工作業單。完整 ZIP 與原畫待補。** 收到各鏡原圖和主對話的開工確認後再生成。不要拿舊版 94 秒試映圖代替。
+**本頁提供分鏡規格、定位表、分工作業單和兩張補畫候選。完整版 ZIP 請在 [Releases](https://github.com/redwakame/qingxi-rpg/releases) 確認是否已有標籤 `tjd-opening-v3.2`。** 收到各鏡原圖和主對話的開工確認後再生成。不要拿舊版 94 秒試映圖代替。
 
+- [A12 閉眼近景和 A13 牢門空景候選](candidates/)
+- [本機 Codex 發布交接與 SHA-256](WINDOWS.md)
 - [75 秒分鏡與結尾候選剪法](STORYBOARD.md)
 - [嘎嘎用的九支影片定位表](Locks.csv)
 - [分組工作與驗收清單](WORKSTREAMS.md)
