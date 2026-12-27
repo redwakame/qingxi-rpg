@@ -1,0 +1,10 @@
+﻿分組,鏡號,原片秒數,定位圖數,首幀,中間幀與秒位,尾幀,正片秒位,使用範圍,回片名
+01_Bank,A04a,3,2,11a_A04a-S.png,,11_A04-S.png,16–18.5,0.5–3,V32_A04a.mp4
+01_Bank,A04b,6,6,11_A04-S.png,2.0s 12_A04-K1.png ／ 2.8s 12a_A04-Kturn.png ／ 3.4s 13_A04-K2.png ／ 4.8s 13a_A04-K3.png,14_A04-E.png,18.5–23,0–6 依接觸點調速,V32_A04b.mp4
+02_Fall,A05a,4,4,15_A05a-S.png,2.2s 15a_A05a-K.png ／ 3s 15b_A05a-K3000.png,16_A05a-E.png,23–25.5,0.5–3 另留 3–4,V32_A05a.mp4
+02_Fall,A05b,5,3,17_A05b-S.png,1s 18_A05b-K.png,19_A05b-E.png,25.5–30,0–4.5,V32_A05b.mp4
+03_Jail,A07,9,4,10_A03-E.png,2s 22_A07-K.png ／ 7.1s 22a_A07-K7100.png,23_A07-E.png,35–44,0–9,V32_A07.mp4
+04_Board,A08,5,3,21_A06-E.png,1.5s 24_A08-K.png,25_A08-E.png,44–49,0–5,V32_A08.mp4
+04_Board,A09,5,2,25_A08-E.png,,26_A09-E.png,49–53,0–4 另留 4–5,V32_A09.mp4
+05_White,A11,3,3,27_A11-S.png,1.2s 28_A11-K.png,29_A11-E.png,60–63,0–3,V32_A11.mp4
+03_Jail,A12,5,4,23_A07-E.png,2s 30_A12-K1.png ／ 3.5s 31_A12-K2.png,32_A12-E.png,65.5–70,0.5–5,V32_A12.mp4
