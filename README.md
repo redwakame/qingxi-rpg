@@ -1,6 +1,34 @@
-# 《天機渡》｜銀行倒地段 V3.2 修訂 R2
+# 《天機渡》｜開場原畫修訂 V3.2 R2
 
-本包只替換原交付包的 `02_Fall`。請獨立解壓，保留原稿。兩支影片各自生成，不合成。請先讀 [PROMPT.txt](02_Fall/PROMPT.txt) 和 [Locks.csv](02_Fall/Locks.csv)。
+本分支僅供素材交接與驗收。死牢段有 6 張候選圖，[請先看回片核對及動作說明](Jail_Review/README.md)。點圖可放大。死牢段暫不生成影片。
+
+### 01　A01｜後腳拖地
+
+[![01　A01｜後腳拖地](Jail_Review/01_A01_Feet.png)](Jail_Review/01_A01_Feet.png)
+
+### 02　A01｜獄卒扶住右上臂
+
+[![02　A01｜獄卒扶住右上臂](Jail_Review/02_A01_Drag.png)](Jail_Review/02_A01_Drag.png)
+
+### 03　A03 尾接 A07 首｜腕銬承重、垂眼看地
+
+[![03　A03 尾接 A07 首｜腕銬承重、垂眼看地](Jail_Review/03_A03-E_A07-S.png)](Jail_Review/03_A03-E_A07-S.png)
+
+### 04　A07 尾接 A12 首｜低頭閉眼
+
+[![04　A07 尾接 A12 首｜低頭閉眼](Jail_Review/04_A07-E_A12-S.png)](Jail_Review/04_A07-E_A12-S.png)
+
+### 05　A12 約 3.2 秒｜閉眼吸氣
+
+[![05　A12 約 3.2 秒｜閉眼吸氣](Jail_Review/05_A12_Inhale_3200.png)](Jail_Review/05_A12_Inhale_3200.png)
+
+### 06　A12 約 3.5 秒｜突然睜眼
+
+[![06　A12 約 3.5 秒｜突然睜眼](Jail_Review/06_A12_Eyes_3500.png)](Jail_Review/06_A12_Eyes_3500.png)
+
+## 銀行倒地段 R2
+
+銀行段只替換原交付包的 `02_Fall`。請獨立解壓，保留原稿。兩支影片各自生成，不合成。請先讀 [PROMPT.txt](02_Fall/PROMPT.txt) 和 [Locks.csv](02_Fall/Locks.csv)。
 
 | 原片 | 原片時間 | 定位圖 | 表演 |
 | --- | ---: | --- | --- |
