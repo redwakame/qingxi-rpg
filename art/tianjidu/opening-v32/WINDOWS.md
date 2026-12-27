@@ -1,31 +1,37 @@
-# 本機 Codex 接手 · Windows
+# Windows 本機發布交接 · 五包即可
 
-將以下整段交給可讀取下載資料夾的本機 Codex。需要 Windows PowerShell 或 PowerShell 7、GitHub CLI，以及具有 redwakame/qingxi-rpg 寫入權限的現有 GitHub 登入。無需把密碼、金鑰或授權碼貼到對話裡。
+**請使用本頁最新腳本。只要有五個通過 SHA-256 的 Gaga ZIP，就可以交付全部九鏡的生成工作。** 不用找回 TJD-V32-Full.zip，不需要安裝 GitHub CLI。以下公開範圍限這五包的素材與說明。
 
-> 請接手《天機渡》V3.2 公開發布。本人已授權將本版完整動畫包與五個既有分組包公開下載。來源為 C:\Users\User\Downloads，僅處理本資料夾內符合校驗值的指定 ZIP。先讀同目錄的 Publish-V32.ps1，核對執行內容與六個 SHA-256。預設只檢查，通過後再用 -Publish 正式發布。使用現有 gh 的 GitHub 授權，建立獨立的 GitHub Release，名稱為 tjd-opening-v3.2。保留原檔，勿提交 ZIP 進 Git，勿覆蓋舊版，勿改遊戲。目標倉庫為 redwakame/qingxi-rpg。主檔唯一指定 TJD-V32-Full.zip，另有五個原有工作包，找到且符合校驗的才一併上傳。若有 Chrome 自動加上的 (1) 副檔名，先用 SHA-256 確認內容，再將匹配檔案以原名複製至獨立暫存資料夾並指定 -Downloads。不要改動下載資料夾的原件。完成後以未登入的請求驗證公開 Release 和完整包直接下載網址，核對檔案大小及 SHA-256。回報一個能直接貼給嘎嘎的網址和一個公開下載頁。遇到帳號、檔案或連線問題立即回報，不要反覆重試、不要自行關閉安全設定，也不要寄送任何訊息。
+## 給本機 Codex
 
-## 執行方式
+> 我已授權公開發布《天機渡》V3.2 五組動畫工作素材。請從本頁同目錄重新取得最新的 [Publish-V32.ps1](Publish-V32.ps1)，確認內容有 `tjd-opening-v32-gaga` 且沒有要求 Full。將新版另存到本機獨立工作資料夾，保留舊檔。來源為 `C:\Users\User\Downloads`，已經有五個通過校驗的 ZIP。先閱讀腳本與核對下表，執行預檢。預檢通過後，用既有 Git for Windows 與正常 GitHub 授權執行 -Publish。不要以登入紀錄當作已取得推送權，不要顯示或索取任何金鑰。資料發布在 redwakame/qingxi-rpg 專用新分支 tjd-opening-v32-gaga，不改 main、art 或原有遊戲。完成後回報驗證過的單一 ZIP 直連、瀏覽頁和提交 SHA。若已成功推送但下載驗證失敗，保留提交，用 -VerifyCommit 核對一次即可。遇到其他錯誤停止，提供原因和已完成的本機工作包位置，不循環重試。
 
-從 [發布腳本](Publish-V32.ps1) 選 Raw 或下載原始檔，先檢視內容。以下指令適用於腳本和 ZIP 都在下載資料夾時。
+## 步驟
+
+以下指令在新版腳本所在目錄執行。預檢不建立檔案、不上傳。發布會再核對五份來源。
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\User\Downloads'
-.\Publish-V32.ps1
-# 只有上一步驗證成功後，才執行發布
-.\Publish-V32.ps1 -Publish
+.\Publish-V32.ps1 -Downloads 'C:\Users\User\Downloads'
+# 確認全部通過後才執行下一行
+.\Publish-V32.ps1 -Downloads 'C:\Users\User\Downloads' -Publish
 ```
 
-預設只做本機驗證。發布使用獨立標籤，已存在同名檔案時不覆寫。若權限限制腳本執行，請本機 Codex 依腳本逐項執行檢查及 gh 操作，不要調低系統安全設定。只拿到五組 ZIP、缺少完整包時，不得假冒原始完整包。
+- 若只需建立本機單檔，使用 `-Build`。該模式不需要 Git。發布模式已包含建立本機檔案的步驟，無須先建兩次。
+- 下載目錄下會建立獨立的 `V32-隨機碼` 資料夾，原始五包保持不變。驗證過的外層壓縮檔名為 `TJD-V32-Gaga.zip`。五組內部目錄均保留，只合併內容完全相同的 START.txt，加入一份 README，解壓一次即可工作。
+- 僅將核對過的檔案逐一推送至一條獨立、無父提交的新分支，使用工作包專用的提交署名 TJD V32 Kit。不提交大型 ZIP，不需要建立 Release。匿名 ZIP 由 GitHub 依固定的提交 SHA 提供。下載核驗逐一檢查檔名和檔案雜湊，ZIP 外層封裝方式可不同。
+- 若本機沒有 Git 或無法使用既有推送權，保留已驗證的 `TJD-V32-Gaga.zip`，可將此單檔作為 GitHub Release 附件上傳。若原分支已存在，禁止覆寫。請確認分支內為本工作包後，用 `-VerifyCommit` 搭配該分支的 40 位提交 SHA 驗證。勿關閉安全設定。
+- [完整典藏包專用舊腳本](Publish-Full-V32.ps1) 只供持有原始完整包的情況。這次請勿執行它。
 
-## 原始檔案核對
+## 五個原始分組包
 
-| 文件 | 位元組 | SHA-256 |
+| 檔案 | 位元組 | SHA-256 |
 |---|---:|---|
-| TJD-V32-Full.zip | 370604761 | `881bf286b4858f1dd5175bdf7a5b77e7d80d74a3255e46ccfdc5b37fa358e36b` |
 | Gaga-01_Bank.zip | 30375760 | `f4de8858318c445e264b72068f2c1c08b5b42b8960b034cfd0bc321e7dd78c0b` |
 | Gaga-02_Fall.zip | 31888680 | `37d5cf2fba5cc623e9c60f8b5e95caaf287aa82ed88e8a1ce661762fed5149a6` |
 | Gaga-03_Jail.zip | 22397135 | `4381c3dfe805a9889f91018a2e2b40739e31aea364eadb713bd3ae786dbf7fa7` |
 | Gaga-04_Board.zip | 20677882 | `1547df823e9938c808f3e32b9c7b8afe853f5b960a81d58862b63d781c53f888` |
 | Gaga-05_White.zip | 9698937 | `f50340704a99e9a3e0fc35e0aee052bda7e6d65badcea5a162a74c5eb778a740` |
 
-ZIP 內的 48 張分鏡維持原封。後補的 R1 候選可從 [候選圖](candidates/) 另行檢視，不自動覆蓋已核准的對應圖。
+## 交付範圍
+
+Gaga 工作包提供九支無聲原片的原畫、動作提示詞、負面提示詞和組內參考。音樂、擬音、試剪、原片封存與後補的 R1 候選圖另行管理，不混入這版。若需要校對時間，參見 [Locks.csv](Locks.csv) 與 [75 秒分鏡](STORYBOARD.md)。
