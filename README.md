@@ -1,14 +1,18 @@
 # 《天機渡》｜開場原畫修訂 V3.2 R2
 
-本分支僅供素材交接與驗收。死牢段有 6 張候選圖，[請先看回片核對及動作說明](Jail_Review/README.md)。點圖可放大。死牢段暫不生成影片。
+本分支僅供素材交接與驗收。死牢段有 7 張候選圖，[請先看回片核對及動作說明](Jail_Review/README.md)。點圖可放大。死牢段暫不生成影片。
 
-### 01　A01｜後腳拖地
+### 01　A01｜腳鏈限制步幅，前腳踩實
 
-[![01　A01｜後腳拖地](Jail_Review/01_A01_Feet.png)](Jail_Review/01_A01_Feet.png)
+[![01　A01｜腳鏈限制步幅，前腳踩實](Jail_Review/01_A01_Feet.png)](Jail_Review/01_A01_Feet.png)
 
-### 02　A01｜獄卒扶住右上臂
+### 02　A01｜長風自行走，獄卒左手按右肩
 
-[![02　A01｜獄卒扶住右上臂](Jail_Review/02_A01_Drag.png)](Jail_Review/02_A01_Drag.png)
+[![02　A01｜長風自行走，獄卒左手按右肩](Jail_Review/02_A01_Escort.png)](Jail_Review/02_A01_Escort.png)
+
+### 02B　A01｜可選表演，牢門前嗆咳一次
+
+[![02B　A01｜可選表演，牢門前嗆咳一次](Jail_Review/02B_A01_Cough_Optional.png)](Jail_Review/02B_A01_Cough_Optional.png)
 
 ### 03　A03 尾接 A07 首｜腕銬承重、垂眼看地
 
