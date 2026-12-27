@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天機渡 ｜ 長風的視線</title>
+<style>
+*{box-sizing:border-box}body{background:#101518;color:#e7e6dc;max-width:1120px;padding:2vh 3vw 3vh;margin:auto;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}header,.bar{display:flex;align-items:center;gap:1em;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:1.28em;letter-spacing:.12em;font-weight:500}output{color:#eccb8b;font-variant-numeric:tabular-nums}canvas{width:100%;display:block;background:black;aspect-ratio:16/9}button{color:#181c1d;background:#ddc79f;border:none;padding:.6em 1em;border-radius:6px;font:inherit;cursor:pointer}button:disabled{opacity:.35}input{accent-color:#ebcb8f;flex:1;min-width:90px}p{color:#adb7bf}#note{color:#ead7ba}small{font-size:.85em;color:#a2aeb2}.bar{margin-top:16px}a{color:#edcc95}</style>
+<header><h1>天機渡　／　長風的視線</h1><output id="out">A05b · 4.50 秒</output></header>
+<canvas id="view" width="1280" height="720" aria-label="長風仰視銀行天花板與員警，兩次眨眼後視線收黑"></canvas>
+<div class="bar"><button id="play" disabled>播放</button><button id="back">−1 幀</button><button id="next">+1 幀</button><input aria-label="幀位" type="range" id="seek" min="0" max="107" value="0"></div>
+<p id="note">載入中</p>
+<small>這是三張原畫搭配眼瞼遮罩的節奏預覽。畫面只在全黑時換圖，員警動作需等回片。請把 ZIP 完整解壓，保留 Keys 資料夾。鍵盤空白鍵可播放或暫停，方向鍵可逐幀檢查。</small>
+<script>
+const $=id=>document.getElementById(id);
+const ctx=$('view').getContext('2d'),src=['09_CEILING','10_OFFICERS','11_CLOSE'].map(n=>'Keys/A05b/'+n+'.png');
+let imgs=[],frame=0,start=null,raf=0;
+function smooth(a,b,x){const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)}
+function eye(f){if(f<28)return 1-smooth(24,27,f);if(f<62)return smooth(27,31,f);if(f<69)return 1-smooth(61,66,f);return .5*smooth(68,74,f)*(1-smooth(81,100,f))}
+function draw(f){
+frame=Math.max(0,Math.min(107,Math.round(f)));f=frame;
+$('seek').value=f;const p=eye(f),i=f<27?0:f<66?1:2;
+$('out').textContent='F'+String(f).padStart(3,'0')+'　'+(f/24).toFixed(3)+' s ／ 4.50 s';
+$('note').textContent=f<25?'仰視天花板，光線慢慢聚焦':f<32?'短眨一次':f<62?'右側員警靠近，另一人在外側警戒':f<69?'第二次闔眼':f<82?'費力睜開一半':f<100?'視線漸暗，慢慢閉眼':'全黑，留給下一鏡';
+ctx.fillStyle='#000';ctx.fillRect(0,0,1280,720);
+if(!imgs[i]||p<=0)return;
+ctx.save();
+const blur=(1-p)*6+3*(1-smooth(0,16,f))+smooth(75,99,f)*7;
+ctx.filter='blur('+blur+'px)';ctx.drawImage(imgs[i],-12,-7,1304,734);ctx.restore();
+if(p>=1)return;
+const mid=360,top=mid-474*p,bot=mid+421*p;
+ctx.save();ctx.filter='blur(12px)';ctx.beginPath();
+ctx.moveTo(-64,-100);ctx.lineTo(1344,-100);ctx.lineTo(1344,top+92*p);ctx.quadraticCurveTo(640,top-92*p,-64,top+92*p);ctx.closePath();
+ctx.moveTo(-64,820);ctx.lineTo(1344,820);ctx.lineTo(1344,bot-51*p);ctx.quadraticCurveTo(640,bot+51*p,-64,bot-51*p);ctx.closePath();
+ctx.fill();ctx.restore();ctx.fillStyle='rgba(0,0,0,'+(1-p)*.52+')';ctx.fillRect(0,0,1280,720)
+}
+function stop(){cancelAnimationFrame(raf);start=null;$('play').textContent=frame==107?'重播':'播放'}
+function tick(time){if(start===null)return;const f=Math.floor((time-start)*.024);if(f!==frame)draw(f);if(f>=107)stop();else raf=requestAnimationFrame(tick)}
+function toggle(){if(!imgs.length)return;if(start!==null)return stop();if(frame===107)draw(0);start=performance.now()-frame*1000/24;$('play').textContent='暫停';raf=requestAnimationFrame(tick)}
+$('seek').oninput=e=>{stop();draw(+e.target.value)};
+$('back').onclick=()=>{stop();draw(frame-1)};$('next').onclick=()=>{stop();draw(frame+1)};$('play').onclick=toggle;
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}else if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();stop();draw(frame+(e.code==='ArrowLeft'?-1:1))}};
+Promise.all(src.map(url=>new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url}))).then(a=>{imgs=a;draw(0);$('play').disabled=false}).catch(()=>{$('note').textContent='未讀到圖片。請先解壓整個 ZIP，再開啟 POV.html。'})
+</script></html>
