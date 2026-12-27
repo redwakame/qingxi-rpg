@@ -1,4 +1,4 @@
-# 《天機渡》｜銀行倒地段 V3.2 修訂 R1
+# 《天機渡》｜銀行倒地段 V3.2 修訂 R2
 
 本包只替換原交付包的 `02_Fall`。請獨立解壓，保留原稿。兩支影片各自生成，不合成。請先讀 [PROMPT.txt](02_Fall/PROMPT.txt) 和 [Locks.csv](02_Fall/Locks.csv)。
 
@@ -15,4 +15,16 @@
 
 第 14 張只供核對前鏡。第 15a2 張為新增中間幀，請按表格秒位釘選。主線 15b 直接切 17，兩支原片共 9 秒，主線取用 7 秒。首批覆核以失重、腕肘接觸與警證慣性為先。
 
-原畫以 [V3.2](https://github.com/redwakame/qingxi-rpg/tree/1e2ef105855b93506de036e2a4dfc25e1a468988/02_Fall) 為底稿。先前原片的具體瑕疵秒位仍待對片。本包不包含影片或遊戲程式。
+原畫以 [V3.2](https://github.com/redwakame/qingxi-rpg/tree/1e2ef105855b93506de036e2a4dfc25e1a468988/02_Fall) 為底稿。原片 A05a 約 1.5 至 2.0 秒前臂撐得太穩，2.5 秒未完全落地便舉手。A05b 約 2.5 秒已握成拳。本次只要失力時的半收，不做第二次握放。本包不包含影片或遊戲程式。
+
+## 縮圖比對
+
+按圖可查看大圖。第三排是主線第三人稱切換至第一人稱的銜接點。第五排左側只用於 A10。
+
+| 第三人稱 | 接觸與第一人稱 |
+| --- | --- |
+| [![15](02_Fall/Keys/15_A05a-S.png)](02_Fall/Keys/15_A05a-S.png) · 15_A05a-S.png  |  |
+| [![15ar](02_Fall/Keys/15a_A05a-K.png)](02_Fall/Keys/15a_A05a-K.png) · 15a_A05a-K.png  | [![15land](02_Fall/Keys/15a2_A05a-K1900.png)](02_Fall/Keys/15a2_A05a-K1900.png) · 15a2_A05a-K1900.png  |
+| [![15b](02_Fall/Keys/15b_A05a-K3000.png)](02_Fall/Keys/15b_A05a-K3000.png) · 15b_A05a-K3000.png  | [![17](02_Fall/Keys/17_A05b-S.png)](02_Fall/Keys/17_A05b-S.png) · 17_A05b-S.png  |
+|  | [![18](02_Fall/Keys/18_A05b-K.png)](02_Fall/Keys/18_A05b-K.png) · 18_A05b-K.png  |
+| [![16](02_Fall/Keys/16_A05a-E.png)](02_Fall/Keys/16_A05a-E.png) · 16_A05a-E.png  | [![19](02_Fall/Keys/19_A05b-E.png)](02_Fall/Keys/19_A05b-E.png) · 19_A05b-E.png  |
