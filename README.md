@@ -1,36 +1,53 @@
-# 天機渡　｜　原畫與動作校稿 R3
+# 天機渡　｜　押送至失力　V3.2 R4
 
-[下載完整 ZIP](https://github.com/redwakame/qingxi-rpg/archive/refs/heads/tjd-v32r3-cuts.zip)　·　[交件說明](START_HERE.txt)　·　[秒位表](Locks.csv)　·　[驗收標準](QA.txt)
+[完整 ZIP](https://github.com/redwakame/qingxi-rpg/archive/refs/heads/tjd-v32r4-prison.zip)　·　[先讀交件說明](START_HERE.txt)　·　[三支原片秒位](Locks.csv)　·　[驗收項目](QA.txt)　·　[A12 選 A 的修正表](R3_A12_Timing/A12_Locks.csv)
 
-解壓後開啟 `REVIEW.html`，可並排放大比對。三支原片各六個定位，A07 尾圖與 A12 首圖共用第 23 張。以下每列依左至右排列，點圖放大。A05a、A05b 仍用 [R2 另一包](https://github.com/redwakame/qingxi-rpg/tree/tjd-v32r2-bank)。
+本輪請做 **A01、A03C、A03**，共 13 張定位圖。A03C 是穿插在銀行對峙與牢內中景之間的扣銬特寫。A07 僅供比對，已在跑的片段不用重送。A12 若仍卡在格距，使用獨立資料夾內的 6 張原圖與新秒位。
 
-## A04b　跨步護人　/　6 秒　[提示詞](Prompts/A04b.txt)
+解壓後開啟 `REVIEW.html` 可離線並排放大。這裡每列由左到右，點圖開原檔。
 
-| +0.0 s　離盾起步 | +1.8 s　左掌初觸右肩 | +2.2 s　左掌引導，右手在空中 |
+## A01　押入死牢　/　5 秒　[提示詞](Prompts/A01.txt)
+
+| +0.0s　左腳承重，後腳跟抬起 | +1.0s　右腳跟上，鏈節擦地 | +2.0s　右膝在前，重心換腳 |
 |---|---|---|
-| [![11](Keys/A04b/01_11_S.png)](Keys/A04b/01_11_S.png) | [![12](Keys/A04b/02_12_K1800.png)](Keys/A04b/02_12_K1800.png) | [![12T](Keys/A04b/03_12T_K2200.png)](Keys/A04b/03_12T_K2200.png) |
+| [![A01 0.0s](Keys/A01/01_S.png)](Keys/A01/01_S.png) | [![A01 1.0s](Keys/A01/02_K1000.png)](Keys/A01/02_K1000.png) | [![A01 2.0s](Keys/A01/03_K2000.png)](Keys/A01/03_K2000.png) |
 
-| +2.9 s　右掌接上背，左手穩上臂 | +4.4 s　右膝落地，路人左掌撐地 | +6.0 s　右掌承重，左膝外落 |
+| +3.0s　獄卒左掌仍扣長風右肩 | +5.0s　越過門框，低頭緩步 |
+|---|---|
+| [![A01 3.0s](Keys/A01/04_K3000.png)](Keys/A01/04_K3000.png) | [![A01 5.0s](Keys/A01/05_E.png)](Keys/A01/05_E.png) |
+
+## A03C　右腕扣合　/　3 秒　[提示詞](Prompts/A03C.txt)
+
+| +0.0s　一側扣口留縫 | +1.0s　上半環扣合，手仍按住 | +3.0s　獄卒撤手，五指垂下 |
 |---|---|---|
-| [![12X](Keys/A04b/04_12X_K2900.png)](Keys/A04b/04_12X_K2900.png) | [![13a](Keys/A04b/05_13a_K4400.png)](Keys/A04b/05_13a_K4400.png) | [![14E](Keys/A04b/06_14E_E.png)](Keys/A04b/06_14E_E.png) |
+| [![A03C 0.0s](Keys/A03C/01_S.png)](Keys/A03C/01_S.png) | [![A03C 1.0s](Keys/A03C/02_K1000.png)](Keys/A03C/02_K1000.png) | [![A03C 3.0s](Keys/A03C/03_E.png)](Keys/A03C/03_E.png) |
 
-## A07　最後一眼　/　9 秒　[提示詞](Prompts/A07.txt)
+## A03　上銬後失力　/　6 秒　[提示詞](Prompts/A03.txt)
 
-| +0.0 s　承接 A03，望地面 | +2.0 s　視線收回 | +4.8 s　失焦，眼瞼仍有縫 |
+| +0.0s　雙肘仍彎，低眼看地 | +1.35s　雙肩半沉，腰帶降至下緣 | +3.0s　上身垂重，雙臂斜張 |
 |---|---|---|
-| [![10](Keys/A07/01_10_S.png)](Keys/A07/01_10_S.png) | [![22](Keys/A07/02_22_K2000.png)](Keys/A07/02_22_K2000.png) | [![22t](Keys/A07/03_22t_K4800.png)](Keys/A07/03_22t_K4800.png) |
+| [![A03 0.0s](Keys/A03/01_07_S.png)](Keys/A03/01_07_S.png) | [![A03 1.35s](Keys/A03/02_K1350.png)](Keys/A03/02_K1350.png) | [![A03 3.0s](Keys/A03/03_08_K3000.png)](Keys/A03/03_08_K3000.png) |
 
-| +6.6 s　雙眼合攏，眉間鬆開 | +7.3 s　頸部卸力，頭再低一點 | +9.0 s　垂首沉定，接 A12 |
+| +4.70s　門光收窄，頸部漸鬆 | +6.0s　仍望地面，接 A07 首圖 |
+|---|---|
+| [![A03 4.70s](Keys/A03/04_K4700.png)](Keys/A03/04_K4700.png) | [![A03 6.0s](Keys/A03/05_10_E.png)](Keys/A03/05_10_E.png) |
+
+## A07　原身最後一眼 · 僅比對　/　9 秒
+
+| +0.0s　與 A03 尾圖共用 | +2.0s　視線稍收，仍向下 | +4.8s　焦點散開 |
 |---|---|---|
-| [![22s](Keys/A07/04_22s_K6600.png)](Keys/A07/04_22s_K6600.png) | [![22a](Keys/A07/05_22a_K7300.png)](Keys/A07/05_22a_K7300.png) | [![23](Keys/Shared/23_A07-E_A12-S.png)](Keys/Shared/23_A07-E_A12-S.png) |
+| [![A07 0.0s](Keys/A03/05_10_E.png)](Keys/A03/05_10_E.png) | [![A07 2.0s](Review/A07/22.png)](Review/A07/22.png) | [![A07 4.8s](Review/A07/22t.png)](Review/A07/22t.png) |
 
-## A12　引渡後初醒　/　5 秒　[提示詞](Prompts/A12.txt)
-
-| +0.0 s　沿用 A07 尾圖 | +2.0 s　淺吸，眼仍閉 | +3.0 s　深吸，頸部開始支撐 |
+| +6.6s　闔眼，眉間放鬆 | +7.3s　頸部卸力 | +9.0s　垂首沉定，與 A12 共用 |
 |---|---|---|
-| [![23](Keys/Shared/23_A07-E_A12-S.png)](Keys/Shared/23_A07-E_A12-S.png) | [![30](Keys/A12/02_30_K2000.png)](Keys/A12/02_30_K2000.png) | [![30a](Keys/A12/03_30a_K3000.png)](Keys/A12/03_30a_K3000.png) |
+| [![A07 6.6s](Review/A07/22s.png)](Review/A07/22s.png) | [![A07 7.3s](Review/A07/22a.png)](Review/A07/22a.png) | [![A07 9.0s](R3_A12_Timing/Keys/A12/01_23_S.png)](R3_A12_Timing/Keys/A12/01_23_S.png) |
 
-| +3.3 s　抬頭到位，雙眼仍閉 | +3.5 s　驟然睜眼一次 | +5.0 s　警覺地望向本人右腕 |
+## A12　引渡後初醒 · R3 秒位修訂　/　5 秒　[提示詞](R3_A12_Timing/A12.txt)
+
+| +0.0s　承接 A07 尾圖 | +2.0s　淺吸，眼仍閉 | +3.0s　深吸，頸部開始支撐 |
 |---|---|---|
-| [![30b](Keys/A12/04_30b_K3300.png)](Keys/A12/04_30b_K3300.png) | [![31](Keys/A12/05_31_K3500.png)](Keys/A12/05_31_K3500.png) | [![32](Keys/A12/06_32_E.png)](Keys/A12/06_32_E.png) |
+| [![A12 0.0s](R3_A12_Timing/Keys/A12/01_23_S.png)](R3_A12_Timing/Keys/A12/01_23_S.png) | [![A12 2.0s](R3_A12_Timing/Keys/A12/02_30_K2000.png)](R3_A12_Timing/Keys/A12/02_30_K2000.png) | [![A12 3.0s](R3_A12_Timing/Keys/A12/03_30a_K3000.png)](R3_A12_Timing/Keys/A12/03_30a_K3000.png) |
 
+| +3.35s　面向正前，雙眼仍閉 | +3.70s　驟然睜眼一次 | +5.0s　望向本人右腕 |
+|---|---|---|
+| [![A12 3.35s](R3_A12_Timing/Keys/A12/04_30b_K3350.png)](R3_A12_Timing/Keys/A12/04_30b_K3350.png) | [![A12 3.70s](R3_A12_Timing/Keys/A12/05_31_K3700.png)](R3_A12_Timing/Keys/A12/05_31_K3700.png) | [![A12 5.0s](R3_A12_Timing/Keys/A12/06_32_E.png)](R3_A12_Timing/Keys/A12/06_32_E.png) |
