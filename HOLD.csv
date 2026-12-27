@@ -1,0 +1,7 @@
+﻿output,raw_duration_s,slot,grid_thirds,raw_second,frame_at_24fps,path
+V32R52_A04b2.mp4,3,start,0,0.000000,0,Keys/A04b2/04_PUSH.png
+V32R52_A04b2.mp4,3,key1,3,1.000000,24,Keys/A04b2/05_HIT.png
+V32R52_A04b2.mp4,3,end,9,3.000000,72,Keys/A04b2/05a_BUCKLE.png
+V32R52_A05a.mp4,4,start,0,0.000000,0,Keys/A05a/06_DROP.png
+V32R52_A05a.mp4,4,key1,3,1.000000,24,Keys/A05a/07_LAND.png
+V32R52_A05a.mp4,4,end,12,4.000000,96,Keys/A05a/08_UP.png

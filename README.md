@@ -1,4 +1,8 @@
-# 天機渡　銀行段 R5 校稿
+# 天機渡　開場 R5.2｜銀行校稿與黑白子分鏡
+
+**[先看黑子、白子及長風醒來的 9 張回片截圖與時間表](BOARD.md)**
+
+給嘎嘎先做 **A04b1 護人 3 秒、A05b 銀行主觀鏡 5 秒**，只讀 [Locks.csv](Locks.csv)。05a 是新的失衡構圖，雙肘及膝蓋已內收。含 05a 的 A04b2 和接續落地的 A05a 放在 [HOLD.csv](HOLD.csv) 等待確認。05a 是圖號，A05a 是下一支影片。ReviewOnly 的截圖不可綁幀。
 
 這是原畫驗收包。收錄 12 張關鍵圖、2 張參考圖及四支無聲影片的製作說明。人物動作仍需影片生成與回片驗收。請先看 05a 的頭肩比、前臂和髖膝距離，再看 06 至 08 的頭頸軸線與手指方向。點圖可開啟原圖。
 
@@ -8,7 +12,7 @@
 
 |06　肩背尚未著地|07　仰倒著地|
 |:---|:---|
-|[![06　肩背尚未著地](Keys/A04b2/06_DROP.png)](Keys/A04b2/06_DROP.png)|[![07　仰倒著地](Keys/Shared/07_LAND.png)](Keys/Shared/07_LAND.png)|
+|[![06　肩背尚未著地](Keys/A05a/06_DROP.png)](Keys/A05a/06_DROP.png)|[![07　仰倒著地](Keys/A05a/07_LAND.png)](Keys/A05a/07_LAND.png)|
 
 |08　視線朝上|09　天花板|
 |:---|:---|
@@ -34,6 +38,6 @@
 
 ## 使用
 
-- [下載整包 ZIP](https://github.com/redwakame/qingxi-rpg/archive/refs/heads/tjd-v32r5-impact.zip) 後完整解壓，雙擊 **POV.html** 檢查 4.5 秒眨眼與收黑節奏。這是原畫和遮罩預覽，尚未合成影片。
-- 給嘎嘎的 [正向及負面提示詞](PROMPT.txt) 和 [原片釘幀表](Locks.csv)。先看失衡落地的 A04b2。07 是兩鏡共用圖。Reference 內兩張都不釘幀。
+- [下載整包 ZIP](https://github.com/redwakame/qingxi-rpg/archive/refs/heads/tjd-v32r52-review.zip) 後完整解壓，雙擊 **POV.html** 檢查 4.5 秒眨眼與收黑節奏。這是原畫和遮罩預覽，尚未合成影片。
+- 給嘎嘎的 [正向及負面提示詞](PROMPT.txt) 和 [原片釘幀表](Locks.csv)。A04b2 以 05a 結束，下一鏡 A05a 從 06 近景開始。Reference 內兩張都不釘幀。
 - [剪輯、火光和眨眼時間](EDIT.md) 屬於後製安排。不要讓影片模型加字幕、音樂或黑場。
