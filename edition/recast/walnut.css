@@ -1,0 +1,56 @@
+/* 青溪 · 胡桃木與鎏金回紋。共用於探索、對話、門內近景與輿圖。 */
+@font-face{font-family:QingSong;font-style:normal;font-weight:400 900;src:url("art/song.woff") format("woff");font-display:swap}
+:root{
+ --song:"QingSong","Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+ --wood:rgba(38,26,18,.87);
+ --line:#c9a05b;
+ --rice:#f4e8d1;
+ --red:#a8382b;
+ --carving:inset 0 0 0 2px #28170e,inset 0 0 0 3px #be924d99,inset 0 0 16px #1d100753,0 3px 8px #180b0940;
+ --grain:repeating-linear-gradient(178deg,#ad704308 0 1px,#2109040a 1px 3px,transparent 3px 6px),linear-gradient(103deg,#9a562526,#311c0b00 44%,#c4803520);
+ --corners:url("art/corners.svg");
+}
+body{background:#190f0a;color:var(--rice);font-family:var(--song)}
+#game{--gold:#f5cf83;--ink:var(--wood);--rim:1px solid var(--line);--e:0 3px 10px #230d0966}
+button{font-family:inherit}
+#veil{background:#2a190e;color:#f4e8d1}#shade{background:#24120877}
+.title,#quest,#bubble,#tips,#advance,#answers button,#panel,#inside .choice,#mapBox,.spot b{
+ background:var(--grain),var(--wood);color:var(--rice);border:1px solid var(--line);border-radius:3px;
+ box-shadow:var(--carving);text-shadow:0 1px 2px #231006;letter-spacing:.06em;
+}
+.title,#quest,#advance,#answers button,#mapBox,#inside .choice,.spot b{position:relative}
+#mapBox{position:absolute;padding:.42cqw;border:2px groove #c2985b;background-color:#4a2d18}
+.title:after,#advance:after,#answers button:after,#panel:after,#mapBox:after,#bubble:after{
+ content:"";position:absolute;inset:1px;pointer-events:none;border:1cqw solid transparent;
+ border-image:var(--corners) 21 / 1.2cqw;
+}
+.title{gap:.82cqw;padding:.65cqw 1.42cqw .77cqw 1.19cqw;min-width:15.4cqw;box-shadow:var(--carving),0 0 0 2px #311c14}
+.title .seal{font-size:1.07cqw;letter-spacing:0;line-height:1.12;color:#ffe8ba;background:var(--red);border:1px solid #f0c585;padding:.34cqw .25cqw;box-shadow:0 0 0 2px var(--red);border-radius:2px;transform:rotate(-3deg)}
+h1,h2,#speaker{font-family:var(--song);font-weight:700;letter-spacing:.13em;color:#ffe0a4;text-shadow:1px 2px 3px #30180e}
+h1{font-size:1.86cqw;line-height:1.4}
+.title small{font-size:.89cqw;letter-spacing:.26em;color:#e6c79c}
+#quest{padding:.6cqw 1cqw .76cqw 1cqw;font-size:1.04cqw}#quest b{font-size:1.13cqw}
+#quest b:before{color:#cf5137;text-shadow:0 0 0 #f8e0ac,0 0 5px #e8904766;-webkit-text-stroke:1px #ffd88c}
+.spot b{border-radius:2px;font-weight:500;padding:.24cqw .76cqw;box-shadow:inset 0 0 0 1px #3b1c0b,inset 0 0 0 2px #ca965566,0 2px 6px #25120455}
+.spot.goal b,.spot:hover b,#inside .choice:hover{background:var(--grain),linear-gradient(#993425,#702015);color:#ffe7ac}
+.spot.exit b{background:var(--grain),#58341ded}
+#mini{border-radius:0;outline:1px solid #845b32}
+#tips{border-radius:2px;bottom:1.8cqw;padding:.55cqw 1.12cqw;font-size:1cqw}
+#bubble{font-size:1.3cqw;line-height:1.8;padding:1cqw 2.15cqw;letter-spacing:.04em}
+#controls button,#close{
+ color:#f5d292;border:1px solid #d3ad67;
+ background:radial-gradient(ellipse at 48% 15%,#6e452b,#302016 80%);
+ box-shadow:0 0 0 2px #351c0e,inset 0 0 0 .18cqw #3a2418,inset 0 0 0 .25cqw #d2a768ae,0 3px 10px #30130580;
+}
+#controls button:hover,#close:hover{background:#7f3421}
+#advance{width:54cqw;min-height:10cqw;padding:1.37cqw 2cqw;box-shadow:var(--carving),0 0 0 2px #341e0d}
+#face{border-color:#cf9c53;box-shadow:0 0 0 2px #381904,0 0 0 3px #d6ad62}
+#speaker{display:inline-block;font-size:1.5cqw;padding-bottom:.25cqw;border-bottom:1px solid #d6a55670}
+#speaker:empty{display:none}#speaker:not(:empty):after{content:"";display:inline-block;vertical-align:middle;border:1px solid #ebb88c;background:#a8382b;width:.42em;height:.42em;transform:rotate(45deg);margin-left:.7em}
+#words,#inside p{color:var(--rice);letter-spacing:.05em}
+#words{font-size:1.44cqw;line-height:1.8}#more{color:#e5be80}
+#answers button,#inside .choice{padding:.79cqw 1.45cqw;color:#ffe3ab}
+#answers button:hover{background:var(--grain),#762e20ed}
+#panel{background:var(--grain),#2a1a11f5;padding:2.25cqw}#inside p{line-height:1.95}
+#panel h2{border-color:#d8af6770}
+

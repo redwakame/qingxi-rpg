@@ -14,3 +14,12 @@
     python3 -m http.server 8765 --bind 127.0.0.1
 
 請保留各版旁邊的 willow 資料夾。聲音署名見 [音效說明](web/journey/sounds/CREDITS.md) 與 [路書音效說明](maps-53/journey/sounds/CREDITS.md)。第三方程式授權隨原檔提供。
+
+## 製作資料
+
+- [地圖清單](guides/Qingxi-Maps-53.csv) 與 [事件清單](guides/Qingxi-Story-324.csv) 供查找章節。路書的檢查程式在 maps-53 目錄。
+- [設計與劇本](guides/output/) 收錄地圖、人物、移動和製作稿。[河道、劇情、結局](guides/rpg00-review/) 及 [燈話](guides/lantern-edit/) 是不同階段的文稿。
+- [角色與分鏡](studio/) 收錄《青溪渡》歷次造型、姿勢、劇情和校樣。部分畫面是比較用的舊版。
+- [舊版場景與程式](edition/) 供對照。各版有不同的資源路徑與依賴，玩遊戲請從 web 開始。
+
+本分支供接手《青溪渡》使用。請勿用本分支的舊造型、原型程式或測試圖覆蓋其他作品。

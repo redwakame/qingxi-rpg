@@ -1,0 +1,14 @@
+#duo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#190c09cf,transparent 68%),linear-gradient(90deg,#22100b65,transparent 40% 60%,#22100b65)}
+#duo>div{position:absolute;bottom:5cqw;left:-1cqw;width:36cqw;height:36cqw;transform:scaleX(var(--face));background-repeat:no-repeat;mask-image:linear-gradient(transparent,#000 3%,#000 75%,transparent 99%);filter:brightness(.72) saturate(.78);transition:filter .16s}
+#duo>div+div{right:-1cqw;left:auto}
+#duo>div.lit{filter:drop-shadow(0 .35cqw .85cqw #27130760)}
+#duo>div.fieldPose{height:37cqw;width:30cqw}
+#duo>div[data-art=king]{height:27cqw;bottom:10cqw}
+#duo>div[data-art=cat]{height:19cqw;width:25cqw;bottom:12cqw}
+#game #face{display:none}
+#game #talk{bottom:1.55cqw;gap:.9cqw}
+#game #talk #advance{width:58cqw;background:var(--grain),rgba(38,26,18,.93);min-height:10.4cqw}
+#game #duo:not([hidden])~#talk #advance{width:68cqw}
+#game #duo:not([hidden])~#talk:has(#answers button) #advance{width:51cqw}
+#game #answers button{background:var(--grain),#311e13ed;max-width:30cqw;white-space:normal}
+#game #answers button:hover{background:var(--grain),var(--red)}

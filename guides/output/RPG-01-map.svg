@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" lang="zh-Hant">
+<title>RPG-01 兩國與青溪水路</title>
+<desc>架空地理規劃。由青溪救人，東下湖港，轉南嶺後循西驛北上雁門，經青丘和舊橋入京，再由北渡返青溪。虛線為回訪道路。</desc>
+<style>
+text{font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;fill:#173e40;font-size:21px} .cap{font-size:17px;letter-spacing:2px;font-weight:600}.big{font-family:"Noto Serif CJK TC","Microsoft JhengHei",serif;font-size:40px;font-weight:700}.region{font-size:32px;letter-spacing:13px;font-weight:600;fill:#63827c}.detail{fill:#53665a;font-size:18px}.town{font-weight:700;paint-order:stroke;stroke:#faf6eb;stroke-width:7;stroke-linejoin:round}.key{font-size:18px;fill:#f6f2df}.road{fill:none;stroke:#9a422b;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#tip)}.back{fill:none;stroke:#486c62;stroke-width:4;stroke-dasharray:9 8}.water{fill:none;stroke:#78b8c2;stroke-linecap:round}.river{font-size:17px;fill:#1e6976;letter-spacing:2px}
+</style>
+<defs>
+<marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 1L11 6 0 11 3 6Z" fill="#9a422b"/></marker>
+<g id="node"><circle r="14" fill="#fffbef" stroke="#173e40" stroke-width="4"/><circle r="6" fill="#173e40"/></g>
+<g id="mount" stroke="#b9b08e" stroke-width="3" fill="none" stroke-linejoin="round"><path d="M0 45L32 2 63 45M43 17L58 0 92 42M21 17L34 23 42 16"/></g>
+</defs>
+<rect width="1600" height="1080" fill="#faf6eb"/><rect width="1600" height="102" fill="#153e3c"/>
+<text x="48" y="64" class="big" style="fill:#fff9e8">兩國與青溪水路</text><text x="455" y="60" class="key">世界地圖規劃　／　由春汛至秋分</text><text x="1548" y="60" text-anchor="end" class="key">RPG-01　　v0.1　　方位示意・未按比例</text>
+<path d="M0 102H1600V223L1390 194 1150 212 894 160 604 185 423 154 253 186 0 165Z" fill="#e4e6da"/>
+<path d="M0 165L253 186 423 154 604 185 894 160 1150 212 1390 194 1600 223" stroke="#6d7770" stroke-width="3.5" fill="none" stroke-dasharray="13 5 2 5"/>
+<text x="65" y="144" class="region">北梁</text><text x="508" y="143" class="detail">邊界以北保留遠景　　本線經雁門關，不入北梁腹地</text>
+<path d="M1502 211Q1412 372 1505 469T1464 674Q1486 813 1339 987L1600 987V215Z" fill="#d4e9ea"/>
+<path d="M0 691Q230 624 425 720T886 788Q1153 720 1330 984H0Z" fill="#e5ebd9"/>
+<path d="M420 241Q640 174 906 238L669 379 485 385Z" fill="#e5ebd9"/>
+<g><use href="#mount" x="100" y="255"/><use href="#mount" x="360" y="258"/><use href="#mount" x="511" y="207"/><use href="#mount" x="880" y="261"/><use href="#mount" x="81" y="779"/><use href="#mount" x="182" y="801"/><use href="#mount" x="270" y="863"/><use href="#mount" x="543" y="892"/><use href="#mount" x="949" y="866"/></g>
+<text x="81" y="544" class="region">大雍</text><text x="81" y="578" class="detail">關內西境</text>
+<text x="453" y="350" class="detail">兩界山道</text><text x="1247" y="353" class="detail">東岸林地</text>
+<text x="91" y="937" class="region">南嶺山地</text><text x="1473" y="908" class="river">東海</text>
+<path class="water" d="M537 212Q661 263 819 328T1070 355Q1117 416 1030 550Q975 663 1222 643T1393 745Q1510 783 1560 696" stroke-width="17"/>
+<path class="water" d="M417 748Q660 738 788 594T1030 550M613 491L794 590M777 901Q802 782 1042 699L1120 643" stroke-width="10"/>
+<ellipse cx="1373" cy="732" rx="120" ry="84" fill="#d4e9ea"/>
+<text x="864" y="376" class="river">上游</text><text x="819" y="806" class="river">支流</text><text x="1326" y="722" class="river">鏡月湖</text><text x="1451" y="689" class="river">河口</text>
+<path class="back" d="M792 590Q470 445 592 285M792 590Q605 720 768 883M1030 550Q1275 502 1110 876"/>
+<path class="road" d="M1046 537L1170 455" marker-start="url(#tip)"/><path class="road" d="M1050 552L1344 564"/><path class="road" d="M1378 586Q1441 696 1416 765"/><path class="road" d="M1390 795L1133 870"/><path class="road" d="M1090 876L793 882"/><path class="road" d="M748 878L486 798"/><path class="road" d="M452 773L289 262"/><path class="road" d="M303 239L568 282"/><path class="road" d="M613 282L817 241"/><path class="road" d="M863 246L1048 344"/><path class="road" d="M1048 362L694 458"/><path class="road" d="M682 479L773 571"/><path class="road" d="M813 586L1007 554"/><path class="road" d="M1027 572L1014 674"/>
+<g class="town">
+<use href="#node" x="1030" y="550"/><text x="985" y="518">01　青溪鎮</text>
+<use href="#node" x="1190" y="442"/><text x="1213" y="449">02　霧林山神祠</text>
+<use href="#node" x="1370" y="566"/><text x="1288" y="529">03　山驛與紅燭村</text>
+<use href="#node" x="1410" y="788"/><text x="1320" y="848">04　湖港海市</text>
+<use href="#node" x="1110" y="876"/><text x="1054" y="921">05　石灣</text>
+<use href="#node" x="768" y="883"/><text x="703" y="929">06　青蘿谷</text>
+<use href="#node" x="464" y="792"/><text x="391" y="839">07　南嶺山寨</text>
+<use href="#node" x="282" y="237"/><text x="229" y="209">08　雁門關</text>
+<use href="#node" x="592" y="285"/><text x="530" y="326">09　青丘</text>
+<use href="#node" x="842" y="238"/><text x="763" y="211">10　鑄劍山莊</text>
+<use href="#node" x="1070" y="355"/><text x="1096" y="362">11　舊橋</text>
+<use href="#node" x="668" y="465"/><text x="706" y="490">12　長安</text>
+<use href="#node" x="792" y="590"/><text x="738" y="642">13　北渡驛舍</text>
+<circle cx="1010" cy="700" r="24" fill="#d6a846" stroke="#fff" stroke-width="4"/><use href="#node" x="1010" y="700"/><text x="960" y="747">14　青溪渡與交界</text>
+</g>
+<text x="406" y="534" class="detail">西驛道</text><text x="408" y="563" class="detail">換馱・夜宿・過關</text>
+<path d="M1503 262l-14 46 14-10 14 10Z" fill="#20433f"/><text x="1493" y="338">北</text>
+<path d="M0 980H1600" stroke="#b7afa0" stroke-width="2"/>
+<path class="road" d="M60 1028H124"/><text x="146" y="1036">主線先後</text><path class="back" d="M327 1028H390"/><text x="409" y="1036">後段回訪</text><path class="water" d="M593 1028H656" stroke-width="11"/><text x="676" y="1036">河道</text>
+<text x="1545" y="1036" text-anchor="end" class="detail">編號為地區索引，非章次　　／　　青丘屬兩界交接地，與北梁國境分列</text>
+</svg>

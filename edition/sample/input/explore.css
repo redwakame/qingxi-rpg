@@ -1,0 +1,97 @@
+/* Permanent, clickable nameplates. Never put an invisible button over the floor. */
+#marks .spot {font:500 1.04cqw/1.58 var(--song)}
+#marks .scenery {padding:0;translate:-50% -50%;pointer-events:auto}
+#marks .scenery b,#marks .detail b {display:block;padding:.15cqw .62cqw;opacity:1}
+#marks .scenery:after,#marks .detail:after,.scenery.goal b:before {display:none}
+#marks .spot b {color:var(--rice);background:var(--grain),var(--wood);border-color:var(--line)}
+#marks .spot:is(.goal,.hot,:hover,:focus-visible) b {background:var(--grain),var(--red);color:#ffedc6;border-color:#f5ce84}
+#marks .detail {width:8cqw;height:7cqw;translate:-50% -50%}
+#marks .detail b {position:absolute;left:50%;bottom:100%;translate:-50%;white-space:nowrap}
+#marks [data-id="shrine-9"] b {bottom:auto;top:100%}
+#marks [data-id="observe"].detail b:before {display:none}
+#hud>#header,#mapBox span{pointer-events:none}
+#header #quest{pointer-events:auto}
+#inside canvas {touch-action:manipulation}
+#mapBox span{background:#44230ebd;padding:0 .2em}
+/* Allow close reading without hiding the return sign or a lower shelf. */
+#game:has(.detail) #bubble{bottom:1.8cqw;max-width:56cqw;line-height:1.7;font-family:var(--song);color:var(--rice)}
+#marks [data-id="ferryman-81"]{width:11cqw;height:12cqw}
+#marks [data-id="ferryman-19"]{width:12cqw;height:13cqw;top:31%!important}
+#marks [data-id="ferryman-6"]{width:10cqw}
+/* Inspection text shares the conversation panel's wood, carving, name seal and type. */
+#game #bubble.reading {
+ width:54cqw;max-width:54cqw;min-height:9.2cqw;bottom:1.65cqw;text-align:left;pointer-events:auto;
+ padding:1.15cqw 2cqw 1cqw;box-shadow:var(--carving),0 0 0 2px #341e0d;
+ font:500 1.44cqw/1.8 var(--song);letter-spacing:.05em;text-shadow:0 1px 2px #231006
+}
+#bubble.reading b {display:inline-block;color:#ffe0a4;font-size:1.5cqw;line-height:1.44;letter-spacing:.13em;
+ padding-bottom:.25cqw;border-bottom:1px solid #d6a55670;text-shadow:1px 2px 3px #30180e}
+#bubble.reading b:after {content:"";display:inline-block;vertical-align:middle;border:1px solid #ebb88c;background:var(--red);width:.42em;height:.42em;transform:rotate(45deg);margin-left:.7em}
+#bubble.reading span {display:block;margin-top:.2em}
+#bubble.reading small {display:block;font-size:1.08cqw;text-align:right;color:#e5be80}
+#bubble.reading:focus-visible {outline:2px solid var(--line)}
+#game #inside .choice,#game #answers button,#game #duel :is(.foeRow,.recap,.status,button,.rewards),#game .basin {
+ background:var(--grain),var(--wood);box-shadow:var(--carving);border:1px solid var(--line);
+ font-family:var(--song);color:var(--rice);letter-spacing:.06em;text-shadow:0 1px 2px #231006
+}
+#game #inside .choice:hover,#game #answers button:hover,#game #duel button:enabled:hover {background:var(--grain),var(--red)}
+#duel .commands button,.rewards,.basin {position:relative}
+#quest:after,#tips:after,#inside .choice:after,#duel :is(.foeRow,.recap,.status,button,.rewards):after,.basin:after,#marks .spot b:before{
+ content:"";position:absolute;inset:1px;pointer-events:none;border:1px solid transparent;
+ border-image:url(../art/corners.svg) 21 / .8cqw;
+}
+#marks .spot b:before{display:block!important;margin:0;border-image-width:.45cqw}
+#game #duel .foeRow{color:#ffe0a4}
+#game #panel{background:var(--grain),var(--wood);scrollbar-color:var(--line) #321e12}
+#marks [data-id="barn-72"]{top:75%!important}
+#game:has(#bubble.reading) #tips {display:none}
+#game #bubble.reading {display:flex;flex-direction:column;align-items:start;justify-content:center;bottom:3cqw;min-height:10cqw;padding:1.37cqw 2cqw;box-shadow:var(--carving),0 0 0 2px #341e0d}
+#game #bubble.reading small{align-self:end}
+#game:has(.detail) #bubble.reading {bottom:1.65cqw}
+/* Keep each quire's details and buttons on the same line. */
+#inside .saveRow{display:flex;gap:.6cqw;align-items:center;padding:.84cqw 0;min-width:43cqw;border-top:1px solid #c9a05b73}
+#inside .saveRow div{flex:1;max-width:29cqw}
+#inside .saveRow b{font-weight:500;color:var(--rice);letter-spacing:.05em}
+#inside .saveRow small{display:block;font-size:1cqw;color:#e6c38a}
+#inside .saveRow .choice{margin:0;flex:none}
+/* A raised objective belongs to the scene, never above an open book. */
+#marks {isolation:isolate}
+#game:has(#panel:not([hidden]),#duel) :is(#marks,#hud) {visibility:hidden}
+/* Street guide. The same walnut, ink and seal palette as the dialogue box. */
+#header #trailBar {pointer-events:auto;display:flex;gap:.44cqw}
+#trailBar button,.trailTabs button,#inside .trailReturn{
+ color:var(--rice);background:var(--grain),var(--wood);border:1px solid var(--line);
+ padding:.46cqw .78cqw;box-shadow:var(--carving);letter-spacing:.07em;
+ font:500 1.02cqw/1.52 var(--song);border-radius:3px;position:relative
+}
+#trailBar button {display:flex;align-items:center;gap:.37cqw}
+#trailBar button span,.lightStrip span{color:#ffdc92;letter-spacing:.01em}
+#trailBar button:hover,.trailTabs [aria-pressed=true],.trailTabs button:hover,#inside .trailReturn:hover{
+ background:var(--grain),linear-gradient(#a8382b,#702015);color:#ffebca
+}
+#quest b[data-type]:before {content:attr(data-type);font:500 .95cqw/1.1 var(--song);
+ color:#fff3d4;background:#982c20;border:1px solid #cf9d5c;padding:.04em .15em;
+ text-shadow:none;-webkit-text-stroke:0;vertical-align:.05em}
+.trailList{width:44cqw;letter-spacing:.04em}
+.trailTabs{display:flex;gap:.5cqw;margin:.75cqw 0 .9cqw}
+.trailTabs button{flex:1;letter-spacing:.14em;font-size:1.13cqw}
+#inside .trailNote{color:#ead4ac;max-width:none;font-size:1.03cqw;line-height:1.6;margin:.7cqw 0 1.05cqw}
+.trailRow{display:grid;width:100%;align-items:center;grid-template-columns:3.3cqw 1fr 2.3cqw;
+ gap:0 .65cqw;text-align:left;border:0;border-top:1px solid #c9a05b62;
+ color:var(--rice);background:none;font:500 1.03cqw/1.48 var(--song);
+ padding:.56cqw .38cqw;letter-spacing:.04em}
+.trailRow b{font-size:1.18cqw;color:#ffdda2;font-weight:600}
+.trailRow small{grid-row:1/3;color:#f1ca82;text-align:center;border:1px solid #c49b56a8;padding:.18cqw .12cqw;border-radius:2px}
+.trailRow span{grid-column:2;grid-row:2}
+.trailRow i{grid-column:3;grid-row:1/3;font:1.9cqw var(--song);color:var(--gold);text-align:center}
+button.trailRow:is(:hover,:focus-visible){background:linear-gradient(90deg,#a8382b8c,#a8382b2b)}
+#inside .trailReturn{margin-top:.75cqw;width:100%}
+.lightStrip{display:flex;align-items:center;gap:1.06cqw;margin:1.1cqw .25cqw 1.22cqw;color:var(--gold)}
+#lights i,.lightStrip i{position:relative;display:inline-block;width:.9cqw;height:1.02cqw;
+ border:1px solid #eac786;box-shadow:0 -.24cqw 0 -.15cqw #d8af67,0 .24cqw 0 -.15cqw #d8af67;
+ border-radius:44%;background:#6e4c36}
+#lights i,.lightStrip .lit{background:radial-gradient(ellipse,#fff5b0,#e87830 46%,#a8382b 68%);box-shadow:0 -.24cqw 0 -.15cqw #f5bc65,0 .24cqw 0 -.15cqw #d8af67,0 0 .54cqw #f98a2ba6}
+.lightStrip i:after,#lights i:after{content:"";position:absolute;top:110%;left:43%;width:14%;height:.32cqw;background:#dbac65}
+#header :is(#depart,#thread,#practice,#journey) {pointer-events:auto;color:var(--rice);background:var(--grain),var(--wood);font:600 1.12cqw/1.6 var(--song);letter-spacing:.1em;padding:.4cqw .9cqw;border:1px solid var(--gold);box-shadow:var(--carving)}
+#header :is(#depart,#thread,#practice,#journey):hover {background:var(--grain),var(--red)}
+#marks .scenery:hover {z-index:5!important}

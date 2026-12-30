@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山川圖錄 · 勘景</title>
+<link rel="icon" href="art/kitten.png">
+<link rel="preload" as="image" href="art/town.png">
+<link rel="stylesheet" href="lantern.css">
+<link rel="stylesheet" href="walnut.css">
+<link rel="stylesheet" href="input/pointer.css">
+<link rel="stylesheet" href="input/explore.css">
+</head>
+<body>
+<main id="game">
+ <canvas id="land" aria-label="青溪鎮，點地行走"></canvas>
+ <div id="vignette"></div><div id="marks"></div>
+ <div id="hud">
+ <section id="header">
+  <div class="title"><span class="seal">青<br>溪</span><div><small id="area">春汛 · 午時</small><h1 id="place"></h1></div></div>
+  <button id="quest"><b id="goalTitle">糯米今天睡誰家</b><span id="hint"></span></button>
+ </section>
+ <div id="mapBox"><canvas id="mini" width="500" height="281" title="點圖沿路行走，按 M 展開地圖"></canvas><span>北</span></div>
+ <aside id="controls">
+ <button id="book" title="見聞與足跡（J）"></button><button id="atlas" title="青溪輿圖（M）"></button><button id="mute" title="音效"></button><button id="help" title="操作說明"></button>
+ </aside>
+ <div id="tips">點地行走　·　點物察看　·　M 輿圖</div>
+ </div>
+ <div id="bubble" role="status" hidden></div>
+ <div id="shade" hidden></div>
+ <section id="talk" hidden><button id="advance"><img id="face" alt=""><div><b id="speaker"></b><p id="words"></p><small id="more"></small></div></button><nav id="answers"></nav></section>
+ <section id="panel" hidden><button id="close" aria-label="關閉">×</button><h2></h2><div id="inside"></div></section>
+ <div id="veil">青溪鎮</div>
+</main>
+<script src="paths.js"></script><script src="zones.js"></script><script src="audio.js"></script><script src="events.js"></script><script src="world/light/scenes.js"></script><script src="figures.js"></script><script src="world/worldData.js"></script><script src="world/people/people.js"></script><script src="world/ambience/particles.js"></script><script src="world/expedition.js"></script><script src="input/terrain.js"></script>
+<script src="quests/home.js"></script>
+<script src="quests/guide.js"></script>
+<script src="sidequests/errands.js"></script>
+<script src="sidequests/rooms.js"></script>
+<script src="living/street.js"></script>
+<script src="living/wind.js"></script>
+<script src="motion/stride.js"></script><script src="motion/gait.js"></script>
+<script src="footing/surfaces.js"></script>
+<script src="storage/checkpoints.js"></script>
+<script src="residents/local.js"></script>
+<script src="residents/voices.js"></script>
+<script src="residents/stage.js"></script>
+<script src="pilot/court.js"></script>
+<script src="game.js"></script>
+
+</body></html>

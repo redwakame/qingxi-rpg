@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>青溪渡・第一章｜行路試走</title>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header><div class="brand"><i>青溪</i><h1>少了一個姓</h1><small>第一章　行路試走</small></div><div class="nav"><button id="whole">全境</button><button id="focus">跟隨長風</button><button id="home">回起點</button></div></header>
+<main>
+<section class="view">
+<canvas id="plane" aria-label="青溪道路試走，點淺色路面可行走" tabindex="0"></canvas>
+<div class="where"><strong id="zone">周家客棧</strong><span id="scale">5 公尺</span></div>
+<output id="toast" hidden></output>
+<div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="縮小">−</button></div>
+</section>
+<aside>
+<nav id="tabs"><button aria-pressed="true">試走</button><button>任務</button><button>練功</button></nav>
+<div id="toursPage" class="pane">
+<div class="space">
+<small class="section">選擇試走行程</small>
+<div class="tours"></div>
+<h2 id="title"></h2>
+<p id="about"></p>
+</div>
+<div id="list"></div>
+<div class="space bottom">
+<button id="start">開始試走</button>
+<div class="live"><label>腳程<select id="pace"><option value="1.5">慢步</option><option value="3" selected>快步</option><option value="5">疾行</option></select></label><label><input type="checkbox" id="crowd" checked> 行人</label><strong id="walked">0 公尺</strong></div>
+</div>
+</div>
+<div id="quests" class="pane" hidden>
+ <div class="space qtitle"><select id="story" aria-label="選擇故事"></select><p id="ratio"></p></div>
+ <div id="beats" class="scroll"></div>
+ <div class="space bottom"><div id="bag"></div><button class="primary" id="event"></button></div>
+</div>
+<div id="practice" class="pane" hidden>
+ <div class="space qtitle"><h2>山野歷練</h2><p id="stats"></p><p>每戰前回滿氣血與靈力。石室高臺四公尺內安全。</p></div>
+ <div id="foes" class="scroll"></div>
+ <div class="space bottom"><p id="materials"></p><button class="primary" id="grind"></button></div>
+</div>
+</aside>
+</main>
+<footer><span>點路面或使用方向鍵移動　·　拖曳平移　·　滾輪縮放</span><span>行路與劇情試演　／　回合試戰，重新整理即重置</span></footer>
+<script src="plan.js"></script><script src="path.js"></script><script src="walk.js"></script><script src="sheet.js"></script>
+<script src="quest-rules.js"></script><script src="jobs.js"></script><script src="dialogue.js"></script><script src="field.js"></script>
+<dialog id="reader"><div id="lines"></div><div id="answers"></div></dialog>
+<dialog id="battle"><div id="round"></div><div id="roster"></div><p id="intent"></p><div id="history"></div><div id="moves"></div><button class="primary" id="claim" hidden>收下戰果</button></dialog>
+<script src="combat.js"></script><script src="battle.js"></script>
+<script src="actions.js"></script>
+</body>
+</html>

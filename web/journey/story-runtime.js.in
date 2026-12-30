@@ -1,0 +1,312 @@
+// Source template for compile-stories.cjs. The release contains only stories.js.
+// Keep all original manuscripts in the offline build. Never consult old game saves.
+(function(window,module){
+'use strict';
+const D=/* MANUSCRIPT */;
+/* LATE */
+const origin=D.first, mains=Array.from({length:13},(_,ch)=>ch===0?null:ch===1?origin[0]:{
+ ch,id:'main'+ch,kind:'主線',name:['','少了一個姓','喜帖背面的半枚印','一號三船','信封上的兩道印','紙船入夢','早了兩個時辰','雁門的粥碗','一隻紅靴','軍報上的十二盞燈','誰改了渡川契','回燈閘','接班的號子'][ch],steps:[]
+});
+const lines=text=>text.split('\n').filter(Boolean).map(t=>{
+ const m=t.match(/^([^「」：。！？]{1,8})：「(.+)」$/);
+ return m?[m[1],m[2]]:['旁白',t]
+});
+const unpack=l=>l.map(t=>{const [n,...s]=t.split('|');return [n||'旁白',s.join('|')]});
+function st(at,target,text,dialogue,action='talk',choices){
+ return {at,target,action,text,lines:typeof dialogue==='string'?lines(dialogue):dialogue,...(choices?.length?{choices}:{})}
+}
+function lamp({lines:full,...event}){
+ const n=Number(event.id.slice(4));
+ // Lamp 42's child lives in the ward, not the child in the candy story.
+ if(n===42)full=full.map(([role,line])=>[role==='孩子'?'病舍的孩子':role,line]);
+ const path=D.route[n].split('|').map((key,i)=>{const fields=key.split(' ');return [i?Number(fields.shift()):0,...fields]});
+ const steps=path.map(([start,at,target,hint,action],i)=>st(at,target,hint,full.slice(start,path[i+1]?.[0]),action));
+ const minMain=n<=33?1:n<=42?5:n===48||n===52?3:n===80?3:n===85?7:n===90?1:0;
+ return {...event,minMain,steps};
+}
+const aux=[...origin.slice(1),...D.red,...D.lamps.map(lamp),...D.extra];
+const timing={"lamp5":11,"lamp6":11,"lamp43":1,"lamp44":1,"lamp45":1,"lamp46":1,"lamp47":1,"lamp49":1,"lamp50":1,"lamp51":1,"lamp53":2,"lamp54":2,"lamp55":2,"lamp56":2,"lamp57":2,"lamp58":2,"lamp59":2,"lamp60":2,"lamp61":2,"lamp62":2,"lamp66":2,"lamp72":2,"lamp73":2,"lamp74":2,"lamp75":2,"lamp76":2,"lamp77":2,"lamp78":2,"lamp79":2,"lamp80":7,"lamp81":7,"lamp82":7,"lamp83":7,"lamp84":4,"lamp86":7,"lamp87":7,"lamp88":7,"lamp89":7,"lamp91":1,"lamp92":1,"lamp93":1,"lamp94":1,"lamp95":1,"lamp96":10};
+for(const q of aux)if(q.id in timing)q.minMain=timing[q.id];
+const STORIES=[...mains.slice(1),...aux].sort((a,b)=>a.ch-b.ch);
+const FOLK=[...D.folk,...D.folkExtra].sort((a,b)=>a.ch-b.ch);
+function earlyRoutes(pick,done){
+ let page;
+ const s={story:{pack:{level:1},decisions:{'main@11':{index:pick('main1',11)}}},red:{phase:0,port:0,clues:[],found:{},done:{}},bag:{}},r=s.red;
+ const speak=(lines,choices,next)=>page={lines,choices,next};
+ const tell=t=>{if(t)page={lines:['|'+t]}};
+ const makeSpots=()=>{},Red={target:()=>({hint:''})};
+ // Battle nodes are played before these success pages. The game never calls
+ // the success callback on a defeat, escape, save or encounter preview.
+ const Growth={get:()=>({})},Progression={gain:()=>''},Duel={wolf:{}};
+ const Chapter={match:(_,result)=>result(true)};
+ /* SECOND */
+ const ch2=[],ch3=[];
+ while(r.phase<9){
+   const [key,title]=RedStory.goal(r);
+   RedStory.play(key,r,s.story,d=>Object.assign(r,d));
+   const q=page, at={78:'山道驛站',register:'驛站樓房',65:'紅燭村街',bellGirl:'紅燭村街',wind:'喜紙庫房'}[key]||'紅燭喜堂';
+   const target=({78:'關鳴',register:'收紙簿',65:'樊紙娘',bellGirl:r.phase===3?'攔轎姑娘':'唐紫鈴',wind:'西邊風窗',64:'族老',blank:'婚書',effigy:'紙轎夫的袖口',kin:'樊家舊譜',63:'新娘'})[key];
+   const options=q.choices?.map(([label,run])=>{run();return {label,lines:unpack(page.lines)}});
+   if(options)q.choices[pick('main2',ch2.length,options.length)][1]();
+   page.next();
+   ch2.push(st(at,target,title,unpack(q.lines),['register','wind','blank','effigy','kin'].includes(key)?'find':'talk',options));
+   if(key==='register')ch2.push(st('紙鳶谷','銜印紙鷂','過谷時小心。紙鷂叼走了關鳴交給你的印樣，別讓牠沾到山火！',
+     '紙鷂斷了牽線，一頭栽進水溝。長風拾起喙裡那張紙，印心的白點還在。\n長風：「上頭一滴墨也沒沾，這張能用。咦？翅膀裡還有東西。」\n他把翅骨的竹銷一拔，裡頭抖出一把細碎的紅紙。有人把喜帖的裁邊拿來糊風箏。\n樵夫：「你若是來送這堆紅邊的，別往紙庫去。樊家紙娘去村口給人糊轎簾了。」\n長風：「大叔，怎麼一眼就看出來是她的紙？」\n樵夫：「還用瞧？手上這股子花椒味！她說蟲子一聞就跑。要我說，這法子拿來防人倒管用。」','boss'));
+ }
+ ch2.push(st('紅燭後坡','舊紙車','沿村後的車轍看看，找運紙到湖港的車夫問路。',
+  '天還沒亮，山坡上傳來「咕噠、咕噠」的聲響。一個老車夫把車推下坡，拖上來，再推下去。\n紫鈴：「老人家，您掉了東西呀？」\n車夫：「我這隻耳朵聽不響，換一頭才分得出是哪個輪子鬆了。」\n長風：「右邊。您看，輪銷的木楔只剩半截了。」\n長風從路旁削了根新楔。車夫往車上拍了一拍。\n車夫：「上來！我去湖港拉紙，這趟空車不收錢。」\n紫鈴：「那到了埠頭，總得讓我們請您吃早飯。」\n等他們趕到埠頭，貨棧外已經排了三行人。車夫朝粥攤指了指，獨自進了人堆。','find'));
+ r.done[15]=done(15);
+ r.echoWon=done('rubbing');
+ for(const [id,hint] of Lake.goals){
+   Lake.act({id});
+   const at={packs:'湖港碼頭',cable:'湖心追船',slip:'湖心追船',inscription:'鏡月湖碑廊',doctor:'棧房樓上',partner:'湖港棧房'}[id];
+   const target={packs:'腳夫',cable:'持槌船工',slip:'艙口的濕紙',inscription:'雙魚石刻',doctor:'女大夫',partner:'金掌櫃'}[id];
+   ch3.push(st(at,target,hint,unpack(page.lines),id==='cable'?'fight':['slip','inscription'].includes(id)?'find':'talk'));
+   page.next?.()
+ }
+ return {ch2,ch3,care:r.promise};
+}
+const contact={
+ shore:'糧船底艙 夾板縫 找到擱淺的雁字十七號，拆開船肋的暗格。 find',
+ paper:'石灣村灶 阿槐 找阿槐核對小船印，查出誰扣住了家書。',
+ handover:'青蘿谷診房 黎舟 將原封未動的家書交到黎舟手上。',
+ dream:'病夢迷宮 船艙的燈芯 陪晚晴入夢，查清黎舟在誰的名字上按了手印。 find',
+ mules:'煎藥廊 蘇晚晴 從藥櫃的第二個抽屜找出一對完整的藥封。',
+ pass:'南嶺關口 守關女將 先把堵在關口的孩子送去哨房。',
+ orders:'南嶺關口 值哨老兵 取出放行的令紙，對照藥車過關的時辰。',
+ rescue:'雁門軍倉 舊糧倉的鎖 砸開反鎖的倉門，救出被困的押運兵。 find',
+ witness:'雁門牢房 裴朔 將一碗粥分給牢門裡的人，聽他說完。',
+ ledger:'雁門關內 雁門廚子 對照兩年的軍糧去向，找出真領過米的人。',
+ envoy:'青丘燈市 唐紫鈴 去祠堂告訴唐家夫婦雁門的消息。',
+ bridge:'斷橋遺址 白夜 拾起白夜找回的半截槳，共看當年的舊橋。',
+ wolf:'舊橋水市 葉秋霜 聽秋霜說說白夜肩上的傷。',
+ channel:'長安外城工地 會響的石板 找到半夜從床底敲響的石板。 find',
+ papers:'軍庫 老庫吏 在軍庫核對同一天的兩份軍報。',
+ west:'長安西驛 周遠 西驛蔥油香起，去見趕了三天路的周家人。',
+ priority:'長安花燈街 馬韁 三人都有要事，怎麼安排這一匹快馬？ find',
+ mail:'長安西驛 余鴿娘 借余鴿娘的筆，送別先行的同伴。',
+ farewell:'長安西驛 馬棚 送同伴到馬棚，記下再見的地方。 find',
+ delivery:'御廊 驛差 在堂前檢查當事人准許交出的證詞。',
+ trial:'金殿公堂 問官 先把雁門急令交給問官，聽堂上如何分案。',
+ family:'金殿公堂 周掌櫃 請周家父子當面指認，問陸衡為何剪姓、扣信。',
+ winch:'收燈絞盤房 收燈索 護住木槽，救出井下的人。 find',
+ separate:'金殿公堂 無塵 將原契和改契並排交給無塵，問改字的時辰。',
+ culvert:'宮城暗渠 顧玄策 沿黑油印進燈室，查誰出銀子收燈，又是替誰延壽。',
+ wash:'梨花巷 蘭姨 在北上的路口向蘭姨討教，怎樣給遠行的人回話。',
+ meet:'北渡驛舍 門邊的桌子 三碗麵才上桌，聽聽門外的馬蹄。 find',
+ table:'北渡驛舍 蔡連枝 問問蔡姨那把落滿灰的椅子要留給誰。',
+ stop:'回燈閘 船戶 請船戶分守四條水槽，把刻了斷桅小船的燈送回黎家。',
+ seal:'故渡 白夜 接回一段忘了十二年的記憶。',
+};
+const places=[['南嶺棧道','南嶺銀匠街','南嶺關口'],['雁門關內','雁門關內','雁門關內'],['青丘燈市','舊橋水市','舊橋水市'],['長安花燈街','長安西驛','長安花燈街'],['北渡驛舍','返鄉河堤','北渡驛舍'],['返鄉河堤','北渡驛舍','北渡驛舍']];
+const people=['tang','su','ye'], names=ReturnJourney.names;
+const themes=[
+ ['幫紫鈴找一個畫得進去的地方。','和晚晴共一把傘。','風停了，秋霜的手指還在打更。'],
+ ['家書末尾多了六個勾，問紫鈴是什麼意思。','晚晴今晚還守著藥碗。','有個傷兵在營門口坐下了，陪秋霜過去。'],
+ ['紫鈴已經走出祠門，卻又折回去了。','晚晴的手札停在同一頁。','看看藏在秋霜護腕裡的舊結。'],
+ ['陪紫鈴去糖人攤找個愛問問題的孩子。','替晚晴找一份宵夜。','幫秋霜將軍眷的信分開。'],
+ ['紫鈴正領著孩子們進屋。','晚晴把回谷的路抄了下來。','秋霜帶來了證人的家眷。'],
+ ['陪紫鈴走到學堂門口。','看看病舍新添的那張床。','秋霜把護腕擺在飯桌上。']
+];
+for(const [i,p] of people.entries()){
+ for(let j=0;j<6;j++)contact['bond'+j+p]=places[j][i]+' '+names[p]+' '+themes[j][i];
+ contact['release'+p]='長安西驛 '+names[p]+' 問清'+names[p]+'願意交到堂前的文件有哪些。';
+ contact['wish'+p]='返鄉河堤 '+names[p]+' 去赴和'+names[p]+'的約，聽聽她自己的打算。'
+}
+const extraBefore={
+ shore:[
+  st('石灣水寨','黎小川','退潮以前，請岸邊的孩子指認雁字十七號。','紫鈴：「小弟弟，你這條船賣不賣？」\n孩子把木船藏進衣襟：「不賣。等我爹回來安桅杆。妳要坐船，我領妳去找崔叔。」\n長風：「我們找的船叫雁字十七號，聽說擱在石灣了。那是你家人做的嗎？」\n黎小川：「我爹給它換過底板。妳瞧那堵半截土牆。等牆腳露出第三排磚，就能走著過去了。」\n紫鈴：「你一早就坐這兒等水退呀？」\n黎小川：「等送信的。捎給我爹的信一直沒回音。阿槐哥說，再等三天還沒回信，就替我催一回。今天……」\n他掰了掰手指，在沙上畫了一個又一個圈。潮頭湧上來，沖掉了第一個。'),
+  st('糧船底艙','食墨蠹','掀開船尾燈罩，趕走沿墨線啃食的蠹蟲，保住甲板下的船號。','長風用劍背挑開一團蜷曲的蟲殼。木板上的「雁」字被吃掉小半邊，後頭的「十七」還在。\n紫鈴：「都說書蠹吃紙，這裡的偏挑有字的地方下嘴。」\n長風：「我倒情願牠也肯吃點別的。你看，新補的這塊底板，正好從船號旁邊鋸開。」\n紫鈴：「先別硬撬，等我把船邊的泥洗一洗。」','boss')
+ ],
+ paper:[
+  st('石灣水寨','紫鈴','先去背風處晾乾家書，保住封面印記，別拆信。','一根細繩從左牆牽到右牆，將大大小小的信封挨個兒晾開。灶頭煮熟的粥香一路飄了過來。\n長風：「岸邊那孩子在等他爹回信。你說，他爹到底有沒有收到孩子寄出去的那封？」\n紫鈴：「信都沒拆封，咱們又不知道他爹叫什麼。你看，這封只剩『舟』的，紙背像是壓過什麼。」\n長風：「我去灶前找那位送信人。你守一會兒？這趟我記得買兩碗粥。」\n紫鈴：「三碗。岸邊那一個，算著日子，怕是又沒吃早飯。」')
+ ],
+ dream:[
+   st('青蘿谷診房','蘇晚晴','等黎舟讀完，再聽晚晴說她為什麼備了兩份方子。','晚晴掀開手札，正面寫著「黎舟，右手腕舊傷」，背面卻畫著一隻倒扣的碗。\n長風：「這是什麼方？」\n晚晴：「我自己的。有一回從病人的夢裡出來，記得他的脈，倒想不起自己的藥碗放在哪兒了。」\n黎舟：「蘇姑娘，那就別進。我還會刻船，餓不著。」\n晚晴：「進不進去由您決定。先讓我把怎麼回來寫清楚。」\n黎舟把那張信紙往桌上挪了挪，食指壓在最末兩行，請他們坐近些。')
+ ],
+ mules:[
+   st('病夢迷宮','剪紙魘','剪下來的字追上了夢裡的燈。循著紙船的影子斬斷魘線。','一條極細的黑線從燈芯裡縮了回去。紙船翻了面，底下竟是藥櫃的把手。\n長風：「我方才也聽見妳說話。妳一直念『左推』。」\n晚晴：「我以為自己只想了想。……方才妳們說的話，我有沒有少聽哪一段？」\n紫鈴：「少了一句。我說妳纏在藥杖上的帶子鬆了。喏，給妳繫了個活扣。」\n晚晴捏了捏杖柄，連聲道謝。她右手裡握著的紙上，兩個「左」字挨得極近。','boss')
+ ],
+ orders:[
+   st('南嶺換馱水車','換馱人','到水車旁問早班騾夫。關口分明只派過一張通行牌。','換馱人：「我下工了，車賬也交了。你試著吆喝一嗓子，看看坡底下的還聽不聽得見？」\n長風：「兄弟！查一查早上那車藥！」\n谷底立刻回了一聲。紫鈴忍著笑，等迴音散了才指向水車背後。\n換馱人：「今早來的是輛重車，坡上停了三回。那騾子我養的，聞見藥味就打噴嚏，上山一路安安靜靜。」\n晚晴：「我這擔黃芩挪過去，牠肯不肯作證？」\n一粒噴嚏打在長風袖上。換馱人從水桶底摸出一塊木牌，正面寫著「辰」。\n換馱人：「牌子上午就收回來了，傍晚又有人來問，催我改成午時。你們猜我為什麼早早收了工？」')
+ ],
+ bond0tang:[
+   st('南嶺棧道','劫車刀客','保住換馱人的時牌，攔下在棧道上割繩截車的刀客。',
+   '刀背撞斷一根麻索。秋霜壓住刀客的手腕，先伸手去扶旁邊搖搖欲墜的藥筐。\n刀客：「我只要那塊牌子！有人花錢買破木頭，我哪曉得上頭有軍印！」\n秋霜：「誰說是軍印？這面刻了個時辰，背面還沾著騾毛。你見過哪個衙門拿它調兵？」\n長風：「有人告訴他，搶了咱們的時牌就能拿去交差。」\n刀客把一張紙團推了過來。賞錢寫得清清楚楚，名字卻只有一個「陸」。\n秋霜：「這張也收著。等雁門開倉時，再請那位書手解釋解釋。」','fight')
+ ],
+ rescue:[st('雁門軍倉','伏倉弩手','弩箭釘死了窗紙。救人以前先壓住屋脊上的弩手。','秋霜用盾背撥開最後一支弩箭。弩手棄弓滑下坡，藏在雪裡的火繩還在冒煙。\n長風：「窗下有兩雙靴子，全朝裡。門怎麼從外頭鎖上了？」\n倉內傳出急促的拍門聲。','fight')],
+ bridge:[st('橋腹側洞','吞聲魈','橋下只見人影，聽不見回音。救出繫在橋墩上的渡工。','長風割斷繫繩。渡工攤開手掌，用指甲在他手裡畫了兩尾魚。\n渡工：「白……咳！白狼，牠把我的船拖回來，自己又跳下去了。」\n晚晴：「含半口水，慢慢說。」\n渡工搖了搖頭。洞外響起一聲長嘯。','boss')],
+ channel:[st('長安外城工地','掘渠傀','移開攔在外城井口的銅傀。','齒輪空轉了兩圈。秋霜拾起一隻銅耳，貼在石板上，愣了愣，又把它交給長風。\n長風：「底下有個人在敲。沿著巷子往前，敲聲越來越近。」\n晚晴：「帶我過去，沿途請街坊把燈都點起來。」','boss')],
+ culvert:[st('宮城暗渠','牽燈偶','放倒牽燈的木偶，跟著斷索追到持燈人身後。','木偶伏地，腹中滾出一串浸過黑油的銅環。每個環上都拴著一把鎖，鎖眼朝著水底。\n長風：「有人把出口開在井下。先把最後一個人拉上來！」','boss')],
+ stop:[st('回燈閘','逆流蛟','閘口的逆流蛟纏住了分水木槽。先把四條槽都救下來。','蛟尾鬆開，木槽浮起。第一隻紙燈貼著石壁原地打了半個轉。\n秋霜：「沿下游再站幾個人！後頭的收一收，別全擠在同一處。」\n長風：「得先看清要往哪兒送。大哥，借我那根短篙！」','boss')]
+};
+const fallback={
+ priority:st('長安花燈街','馬韁','去馬棚安排先行的同伴。','馬夫把韁繩解開，又牽著馬在街邊來回走了兩圈。「這一路要緊的信多，快馬怎麼就剩這麼一匹！」','find'),
+ delivery:st('御廊','驛差','請驛差確認，私信由本人收回，不能交給問官。','驛差：「您帶來的那份，我方才看了封口。上頭沒有當事人准許呈堂的簽字。」\n長風：「那就煩您當著我的面，把這一欄劃掉。稍後問官要看，請他來找我。」\n書吏點過印泥，在空格裡畫了一道斜線。')
+};
+function oldChapters(seed,pick,plan,done){
+ const log=[], replay=()=>ReturnJourney.replay(seed,log);
+ const stateGetter=()=>replay().state;
+ let future=replay();
+ const disposition={};
+ function insert(ch,key,ev){plan[ch].push({...ev,key})}
+ while(future.scene&&future.scene.ch<12){
+   const {scene:q,state:s}=future,{ch,id}=q, chapter=plan[ch];
+   if(id==='reply'||id==='dinner'){
+     const prior=chapter.at(-1);
+     if(id==='reply')prior.lines.push(...lines(q.text));
+     log.push([id,q.options[0][0]]);future=replay();continue;
+   }
+   if(id==='mail'&&!chapter.some(step=>step.key==='priority')){
+     const row={...fallback.priority,lines:fallback.priority.lines.slice()};
+     row.lines.push(['長風','那就請'+names[s.depart]+'先行一步。剩下的事，我們來辦。']);
+     insert(ch,'priority',row);
+   }
+   if(id==='trial'&&!chapter.length)insert(ch,'delivery',fallback.delivery);
+   if(extraBefore[id])chapter.push(...extraBefore[id]);
+   const [at,target,hint,action]=contact[id].split(' ');
+   let words=q.text;
+   if(id==='culvert'){
+     // The courier has already left for 北渡. Only the two who stayed can help here.
+     const stop=s.depart==='tang'
+       ? '又是兩短一長。晚晴一把扣住長風的手腕。\n晚晴：「別出聲。你聽，這三下敲得分毫不差，每一回的停頓都一樣。要是你應了呢？」'
+       : '紫鈴按住長風的手。\n紫鈴：「長風，別應！我把鈴塞進袖子裡都聽得見回音，偏偏這聲敲門，半點回音也沒有。要是你答了呢？」';
+     words=words.replace('紫鈴按住長風的手。「聽見它叫你，你要是答了呢？」',stop);
+   }
+   // Three shared episodes are full optional lamps. Main decisions remain
+   // independent and never mark a lamp complete on behalf of the player.
+   if(id==='mail')words=done(72)?
+     '余鴿娘：「那隻燕子飛走啦。你那位要走的朋友呢？我這兒剛好還有一隻空信封。」\n長風：「船走得慢，快馬趕在前頭，信怕是要比人晚到。」\n余鴿娘：「有個人記得追著你寄一封信，遲幾天又怎麼樣？」':
+     '西驛的信桌旁，有人把一封畫著燕子的信交到了代筆人手中。\n余鴿娘：「你們要送行？從這兒到北渡，我倒是有個熟識的船腳。」\n長風：「有些話總當著一屋子的人，說也說不清。」\n余鴿娘：「桌上還有墨。寫下一句想叫人知道的，餘下的，留到下次見面再說。」';
+   if(id==='wash')words=done(85)?
+     '蘭姨：「你照方才教的，一長一短。想告訴人家聽見了，就拉兩回。」\n長風：「我也能拿它給出遠門的朋友回個話嗎？」':
+     '巡衛押走顧玄策。北渡的馬車停在梨花巷口，車夫正在替一位大嬸結上包袱。\n蘭姨：「你瞧，這一長一短兩根線，打在衣角上。有人在外頭拉一下，裡頭的就回兩下。」\n長風：「隔著一道門，倒省得喊話了。」\n蘭姨：「隔著好幾百里也行。你有趕不上說話的人嗎？」';
+   if(id==='table')words=done(90)?
+     '蔡連枝：「別站著啦！那把矮椅給我妹妹留著，這頭才是你們四個的座兒。」\n飯堂裡幾面門板拼了一張長桌。站在門檻外的客人還在往裡張望。':
+     '北渡驛舍只剩下一張方桌。蔡連枝一手端著滾熱的魚湯，一手還在拖兩張長凳。\n蔡連枝：「那頭來了好些躲水的。你們吃過了，介不介意讓我把桌子接起來？」\n紫鈴：「要接成多長？」\n蔡連枝：「從飯堂接到庭院。要是位置不夠，就一直排到牆根下。」';
+   if(/^wish|^release/.test(id)&&!words.includes('：'))words=names[id.replace(/^(wish|release)/,'')]+'：「'+words.replace(/^「(.*)」$/,'$1')+'」';
+   const exposure=q.options.length>1 || q.options[0]?.[0]==='cut';
+   let opts=exposure?q.options.map(([code,label])=>{
+     const r=ReturnJourney.replay(seed,[...log,[id,code]]).scene;
+     const answer=r?.reply;
+     let reply=answer?lines(answer):[];
+     if(id==='table'){
+       label=code==='join'?'一起把門板架好，請客人進屋。':'先騰出桌子，去灶邊吃完這頓飯。';
+       reply=lines(code==='join'?'長風使勁一抬，晚晴立刻托住了桌下的一盆炭。\n晚晴：「還好。方才我還說，都坐下了怎麼腳底發燙。」\n蔡連枝：「年紀大的人坐久了最怕冷。你把這頭留給他們，年輕人挨著我坐。」':'秋霜從灶邊拎起兩個矮凳。「這裡暖和。那一盆留給客人，鍋底最香的那層飯，可要留給我。」');
+     }
+     if(id==='winch')reply=[['旁白','劍刃切斷黑索。絞盤鬆開，露出藏在底下的回燈水道。']];
+     if(id==='priority')reply=[['馬夫','這匹馬就交給'+names[code]+'。進了山口，韁繩鬆些。']];
+     if(/^release/.test(id))reply=[['長風',({public:'只呈上這一頁，把人名遮好。其餘的還給妳。',private:'我自己收著。妳沒點頭，誰都不能拆。',none:'好，這疊妳帶走。我們只說自己看見的。'})[code]]];
+     return {code,label,lines:reply.length?reply:[['長風',label]]}
+   }):undefined;
+   const ev=st(at,target,hint,lines(words),action,opts);
+   const pos=chapter.length;
+   insert(ch,id,ev);
+   const answer=q.options[pick('main'+ch,pos,q.options.length)][0];
+   disposition[id]=answer;
+   log.push([id,answer]);future=replay();
+ }
+ return {log,state:stateGetter(),disposition};
+}
+// The original rehearsal stops dead if nobody accepts a proposal. In the game
+// the same journey can be finished with friends. Keep the two checkpoints for
+// choosing and withdrawing consent separate; never force a death on a default.
+function finalChapter(plan,old,pick){
+ const chapter=plan[12], {state:s}=old;
+ const select=(at,target,text,spoken,options,key,action='talk')=>{
+    const choices=options.map(([code,label,reply])=>({code,label,lines:lines(reply)}));
+    const ans=choices[pick('main12',chapter.length,choices.length)];
+    chapter.push({...st(at,target,text,spoken,action,choices),key});
+    return ans.code;
+ };
+ const options=[
+   ['tang','去找唐紫鈴','長風：「妳在學堂教畫，我替妳磨墨。等我們老了，還能不能在同一張紙上畫兩個人？」\n紫鈴把筆塞進他手裡。「先學會畫我吧。耳朵歪了也不許換紙。我願意，沈長風。」'],
+   ['su','去找蘇晚晴','晚晴看著攤開的手札。「今天那一頁，你想寫什麼？」\n長風：「沈長風今日求親。後半句，我等妳寫。」\n她把筆尖在硯沿輕輕刮了兩下，寫下「我願意」。'],
+   ['ye','去找葉秋霜','秋霜：「你真要來替我養馬？」\n長風：「我想在妳身邊安家。春天陪妳挑馬，冬天替妳捂熱那雙靴子。」\n她牽過他的手。「一言為定。家裡的事，咱們兩個一起做主。」']
+ ].filter(([id])=>s.invites.includes(id));
+ options.push(['friends','照約定，和朋友們一起回去。','長風：「我跟他們約好回去吃一頓飯。四副碗筷，一副都不能少。」\n白夜：「還有我呢？」\n長風：「門邊那張矮凳，專給你放碗。」']);
+ const partner=select('背風灘','白夜','船還在岸邊，和白夜說說水退以後想做的事。','水尺上只剩兩格空白，岸上的人都忙著搬沙袋。白夜一口叼住長風的衣角。\n白夜：「等水退了，你想和誰一起過日子？有些話，別留到拿命做決定的時候才問。」',options,'ask');
+ const willing=[];
+ for(const k of people){
+   const t=names[k];
+   if(s.bonds[k].trust<8){
+     chapter.push(st('秋分渡臺',t,'聽'+t+'決定自己願意接手的事。',t+'：「'+({tang:'我還有一群孩子要送去學堂。那枚印，我不接。',su:'我想活著回去接診。我留在這兒看著上岸的人。',ye:'盾給你。這回我守岸，不上船。'})[k]+'」\n長風：「好。過了渡臺，我留一盞燈給妳報信。」'));continue;
+   }
+   const answer=select('秋分渡臺',t,'聽'+t+'決定是否願意作執印人。','白夜：「照無塵的改契，接第二枚印的人一定會死，連家人也會把她忘掉。船離岸前，誰都能改主意。」\n'+({tang:'紫鈴捲起畫。「我才替我爹娘討回名字。我不想從別人的畫裡消失。讓我自己想清楚。」',su:'晚晴闔上手札。「要是連人都記不得了，留下這些字，誰認得是我寫的？」',ye:'秋霜解下佩印。「這裡沒有人能下軍令。我想答應，或想回去，都由我。」'})[k]+(partner===k?'\n長風握住她的手。「答應和我過一輩子，跟這一趟是兩回事。」':''),[
+     ['decline','她把印留在桌上。',t+'：「我不接這枚印。沿岸的接手人還沒練過，我去教他們。」'],
+     ['willing','她願意執印，在船離岸前再決定。',t+'：「我願意。你答應我，要是臨時想回家，誰也不能替我說不。」\n長風：「我答應妳。」']
+   ],'offer'+k);
+   if(answer==='willing')willing.push(k);
+ }
+ const shifts=[['上游','老船戶','老船戶把竹篙橫在膝上。「我還想撐。可這胳膊頂多撐一炷香。」徒弟伸手去接，他卻沒放。「你先告訴我，哪聲號是叫你來換我的？」','竹篙拍在水上，兩下。老船戶往後一退，徒弟即刻補了上來。'],
+  ['支流','浣衣姊妹','支流有三個岔口。洗衣的兩姊妹把各家的燈分開，還沒轉身，水又沖散一半。「一個人得守著木槽，另一個人站到石階上，哪邊漏了就招手。」','小妹脫下圍裙，將兩角紮在長竿上。風過，白布一揚，姊姊立刻找著了她。'],
+  ['河口','老更夫','河口霧厚。老更夫先敲三長兩短，對岸原樣敲了回來。「這樣就算看不見人，也知道有誰接著。有人接班，我才敢鬆手。」','對岸敲慢了半拍，老人笑起來。「我那兒子，總算肯來接手啦！」'],
+  ['交界','水妖兄弟','交界處，兩隻水妖浮出水面。「人往岸上走，我們得往深水裡去。你們肯在我們交班的時候也等一等嗎？」白夜低頭貼住水面。「我在這兒，等你們回來。」','白夜抬起前腳，在淺水裡輕輕撥了兩下。水底冒起一大一小兩串氣泡。']];
+ const lacks=[];
+ for(const [i,[place,name,opening,reply]] of shifts.entries()){
+   const result=select(i<2?'背風灘':'青溪渡分水口',name,'請'+place+'的引路人試著交班，兩邊都要有人應聲。',opening,[
+     ['both','兩位都自願，與對岸合練。',reply],['one','先留一位，等岸上找來替手。','長風在'+place+'的燈上繫了一條白布。等有人補上，這條布才准解開。'],['none','先讓他們回家，換別人接班。','長風：「天冷，船棚裡有熱湯。等我們回來，記得給我也留一碗。」']
+   ],'train'+i);
+   if(result!=='both')lacks.push(place);
+ }
+ let together='聽見四處應聲，兩岸合燈。';
+ if(lacks.length)together='回岸補齊'+lacks.join('、')+'的替手，再合燈。';
+ const route=select('秋分渡臺','繫纜人','核對各處引路人，決定渡法。',lacks.length?'水尺只剩一格。'+lacks.join('、')+'還有人尚未換班。\n繫纜人：「後頭另有幾家肯接手，都在棚下等。我領他們順河走一趟？」':'四處已應，木槽也試過了水。白夜把繫船的纜繩往後拖了半尺。「說定了嗎？再往下，船可就不等人了。」',[
+   ['together',together,lacks.length?'幾家船戶踩著堤岸一路接力。白夜游到深水，領來一隊水妖。長風等到最後一條白布也解開，才朝船頭揮了揮手。':'長風：「再打一次號。岸上的人聽見了，咱們就走。」'],
+   ...willing.map(k=>[k,'聽'+names[k]+'說完，再考慮改契。',names[k]+'：「到了河心，還得再問我一次。」\n白夜：「我做見證。誰也不能替她落印。」']),
+   ['break','帶劍渡河，準備強破裂隙。','白夜：「你也看見了，一把劍封不住一道裂口。這一劍下去，四個人要各自漂到不同的地方。」']
+ ],'course');
+ chapter.push(st('兩界河床','無相','河心響起第二聲號，擊退披著裴朔面孔的無相。','水面映出裴朔端著粥碗的模樣。第一聲號過去，水裡又響起第二聲。\n裴朔的聲音：「聽見了吧？人走盡了我才點的火。」\n長風望著碗底，伸手要扶他上船。白夜忽然弓起背。\n白夜：「慢著。無相能拿走人的聲音。你見過裴朔寫字，看看他這隻手。」\n水裡的人左腕翻轉自如。長風把碗底的「朔」字看了又看。右邊的「月」，該有一道拖得老長的鉤，水裡那一筆卻直直地收住了。\n劍風掃過，水影碎開。那隻碗在船板上打了幾個滾，終究又穩穩立住。','boss'));
+ const final=(route==='together'?[
+   ['together','四處都願意，應聲合燈。','水面上第一盞燈向岸邊靠攏。'],
+   ['replace','有一位想回家。停船，等替手親自應允。','長風橫過竹篙，等到另一雙手掌按穩了引路燈，才把船頭轉回來。']
+ ]:route==='break'?[
+   ['back','收劍，請兩岸接力。','劍入鞘。長風划了回頭的第一槳。'],
+   ['confirm','已知眾人會失散，仍要強破。','這一劍落在所有倒影的正中。']
+ ]:[
+   ['withdraw',names[route]+'收回承諾。','她鬆開了手。這一次，沒有人再將空白當成允諾。'],
+   ['back','長風決定回岸。','長風把第二枚印放回岸邊。「我也可以改主意。咱們等接班的人到。」'],
+   ['accept','雙方再次答應，依改契落印。','第二枚渡印沉進她的掌心。']
+ ]);
+ const response=select('兩界河床','白夜','落印以前，白夜要聽見最後一次答覆。',route==='together'?'上游傳來停船的號子。長風放下篙，請兩岸逐一報平安。交班的人裡，還有人想回家嗎？':route==='break'?'白夜：「這一劍不能平息裂隙。你們四人會失散。還要出手嗎？」':'白夜：「'+names[route]+'會死，活下來的人會忘記她。還要照改契走嗎？」',final,'consent');
+ const forget=response==='accept'?route:null,shatter=response==='confirm';
+ const end=shatter?'長夜無明':forget?forget===partner?'相約者犧牲':'渡印之代':'萬家同渡';
+ const text=shatter?'水面亮了一瞬。再看時，船槳斷了，船也不見了。\n長風摸到背上的劍，對黑暗喊了三個名字。這一夜，四個聲音分別從不同的岸上傳來。誰也聽不見其餘三聲。':
+   forget?names[forget]+'把手從水裡抽出來。她抬頭想說一句話。斷橋上的燈影齊齊落進河心，船頭只剩一枚印。\n七年後，長風回到渡口。船家端來三碗麵，他卻另要了一副筷子。船家問給誰，他望著河水，一句話也答不上來。\n渡臺換了新的水尺。刻度最上頭留著一行字，十二年後，再尋執印人。':
+   (lacks.length&&route!=='together'?'長風把船撐回岸邊。船棚裡的年輕人領著幾戶人家補了空缺，兩名水妖自願去守交界。合練到最後一聲號都有人應了，船才再次離岸。\n':'')+'岸上先響了三長兩短。這回從支流、河口到交界，都有人應聲。人與妖一同接穩了船。第二枚印還沒落下，兩岸的燈已接成了一片。\n再沒有人須拿性命鎮住那道裂隙。燈一盞盞送回原主，空下的木槽還在分水。堤上有人喊：「吃飯去，我來替你！」\n七年後，'+({tang:'唐紫鈴在學堂教孩子們畫船。末排有個姓沈的大學生，還在畫先生的耳朵。',su:'蘇晚晴翻開手札，在「沈長風今日求親」下頭添了一行。「第七年，仍願意。」',ye:'葉秋霜倚在馬場的欄杆上，催長風收工。兩匹老馬已經比他們早一步回家了。',friends:'岸邊擺了四副碗筷。白夜推了推門邊的矮凳，長風笑著替牠盛了第五碗。'})[partner];
+ chapter.push({...st('秋分渡臺','渡臺的燈','到散席的渡臺，聽完這段渡口的故事。',text,'find'),ending:end});
+}
+const echoes=origin.flatMap(q=>q.steps.filter(t=>t.echo).map(node=>({node,lines:node.lines,job:q.id})));
+/* STAGING */
+function rememberStories(choices={},completed=[]){
+ const flags=new Set(completed);
+ const done=k=>flags.has(k)||flags.has('lamp'+k)||flags.has(String(k));
+ const pick=(id,i,max=2)=>{const v=choices[id+'@'+i], n=Number(v?.index??v);return Number.isInteger(n)&&n>=0&&n<max?n:0};
+ const plan=Array.from({length:13},()=>[]);
+ for(const {node,lines,job} of echoes){
+    const e=node.echo;
+    node.lines=lines.slice();
+    node.lines.splice(e.after??0,0,e.lines[pick(job,e.from)]);
+ }
+ const {ch2,ch3,care}=earlyRoutes(pick,done);
+ plan[2]=ch2;plan[3]=ch3;
+ const result=oldChapters({rubbing:done('rubbing'),care},pick,plan,done);
+ finalChapter(plan,result,pick);
+ stageScenes(plan);
+ editMain(plan,result,pick,done);
+ for(let ch=2;ch<=12;ch++){
+   const arr=mains[ch].steps;
+   plan[ch].forEach((value,i)=>{
+     const node=arr[i]??(arr[i]={});
+     for(const key of ['choices','key','ending'])if(!(key in value))delete node[key];
+     Object.assign(node,value);
+   });
+   arr.length=plan[ch].length;
+ }
+ return {depart:names[result.state.depart],ending:plan[12].at(-1).ending};
+}
+window.STORIES=STORIES;
+window.FOLK=FOLK;
+window.rememberStories=rememberStories;
+rememberStories();
+})(window);

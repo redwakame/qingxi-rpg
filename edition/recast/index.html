@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青溪鎮 · 糯米今天睡誰家</title>
+<link rel="icon" href="art/p-shen.webp">
+<link rel="preload" as="image" href="art/town.png">
+<link rel="stylesheet" href="lantern.css">
+<link rel="stylesheet" href="walnut.css">
+<link rel="stylesheet" href="input/explore.css">
+<link rel="stylesheet" href="chapter/scene.css">
+<link rel="stylesheet" href="input/pointer.css">
+<link rel="stylesheet" href="drama/recast.css">
+</head>
+<body>
+<main id="game">
+ <canvas id="land" aria-label="青溪鎮，點地行走"></canvas>
+ <div id="vignette"></div><div id="marks"></div>
+ <div id="hud">
+ <button id="party" aria-label="長風 · 人物與行囊"></button>
+ <section id="header">
+  <div class="title"><span class="seal">青<br>溪</span><div><small id="area">春汛 · 午時</small><h1 id="place"></h1></div></div>
+  <button id="quest"><b id="goalTitle">糯米今天睡誰家</b><span id="hint"></span></button>
+  <nav id="trailBar" hidden aria-label="引路">
+   <button id="lights"><i aria-hidden="true"></i>百家燈 <span id="lampCount"></span></button>
+   <button id="nearby">本區支線 <span id="localCount"></span></button>
+  </nav>
+  <button id="journey" hidden>入主線 ›</button>
+  <button id="practice" hidden>試劍 · 霧狼 ›</button>
+  <button id="thread" hidden>續走主線</button>
+  <button id="depart" hidden>第二章 · 往山驛 ›</button>
+ </section>
+ <div id="mapBox"><canvas id="mini" width="500" height="281" title="點圖沿路行走，按 M 展開地圖"></canvas><span>北</span></div>
+ <aside id="controls">
+ <button id="book" title="見聞與足跡（J）"></button><button id="atlas" title="青溪輿圖（M）"></button><button id="mute" title="音效"></button><button id="help" title="操作說明"></button>
+ </aside>
+ <div id="tips">點地行走　·　點物察看　·　M 輿圖</div>
+ </div>
+ <div id="bubble" role="status" hidden></div>
+ <div id="shade" hidden></div>
+ <div id="duo" hidden><div></div><div></div></div>
+ <section id="talk" hidden><button id="advance"><img id="face" alt=""><div><b id="speaker"></b><p id="words"></p><small id="more"></small></div></button><nav id="answers"></nav></section>
+ <section id="panel" hidden><button id="close" aria-label="關閉">×</button><h2></h2><div id="inside"></div></section>
+ <div id="veil">青溪鎮</div>
+</main>
+<script src="paths.js"></script><script src="zones.js"></script><script src="audio.js"></script><script src="events.js"></script><script src="world/light/scenes.js"></script><script src="figures.js"></script><script src="input/terrain.js"></script>
+<script src="quests/home.js"></script>
+<script src="quests/guide.js"></script>
+<script src="quests/trails.js"></script>
+<script src="sidequests/errands.js"></script>
+<script src="sidequests/rooms.js"></script>
+<script src="living/street.js"></script>
+<script src="living/wind.js"></script>
+<script src="motion/stride.js"></script><script src="motion/gait.js"></script>
+<script src="footing/surfaces.js"></script>
+<script src="storage/checkpoints.js"></script>
+<script src="storage/slots.js"></script>
+<script src="storage/ledger.js"></script>
+<script src="residents/local.js"></script>
+<script src="residents/voices.js"></script>
+<script src="residents/stage.js"></script>
+<script src="stats/growth.js"></script>
+<script src="residents/goods.js"></script>
+<script src="forage/trades.js"></script>
+<script src="chapter/mainstory.js"></script>
+<script src="chapter/lanterns.js"></script>
+<script src="chapter/echo.js"></script>
+<script src="chapter/story.js"></script>
+<script src="chapter/duel.js"></script>
+<script src="chapter/battle-view.js"></script>
+<script src="chapter/rest.js"></script>
+<script src="chapter/play.js"></script>
+<script src="pilot/court.js"></script>
+<script src="port/battle-zones.js"></script>
+<script src="port/places.js"></script>
+<script src="port/east.js"></script>
+<script src="port/west.js"></script>
+<script src="port/south.js"></script>
+<script src="port/jobs.js"></script>
+<script src="port/voices.js"></script>
+<script src="port/story.js"></script>
+<script src="red/painted.js"></script>
+<script src="red/places.js"></script>
+<script src="red/chatter.js"></script>
+<script src="red/post.js"></script>
+<script src="red/lamp-a.js"></script>
+<script src="red/lamp-b.js"></script>
+<script src="red/jobs.js"></script>
+<script src="red/story.js"></script>
+<script src="red/chapter.js"></script>
+<script src="red/kui.js"></script>
+<script src="chapter/growth.js"></script>
+<script src="chapter/encounters.js"></script>
+<script src="chapter/cavern.js"></script>
+<script src="score.js"></script>
+<script src="chapter/thread.js"></script>
+<script src="residents/harbour.js"></script>
+<script src="red/neighbours.js"></script>
+<script src="sound/route.js"></script>
+<script src="residents/poses.js"></script>
+<script src="drama/inn.js"></script>
+<script src="drama/stage.js"></script>
+<script src="drama/loadout.js"></script>
+<script src="drama/gear.js"></script>
+<script src="chapter/wild.js"></script>
+<script src="game.js"></script>
+
+</body></html>

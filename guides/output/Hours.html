@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>行旅時辰 · 遊玩時長試算</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*{box-sizing:border-box}body{background:#f6f1df;color:#223c38;margin:3vw auto;max-width:950px;padding:18px;font:17px/1.65 "Noto Serif CJK TC",serif}small{color:#83552a;letter-spacing:.12em}h1{margin:.3em 0}button,input{font:inherit;padding:6px 12px;color:inherit;border:1px solid #ad956d;border-radius:3px;background:#fffcf3}button{cursor:pointer}button:hover{background:#eee0c1}#arr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,256px),1fr));gap:10px}label{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c6b798;padding:6px 0}input{width:89px}article{padding:20px;background:#17463f;color:#fff4da;margin:17px 0}strong{font-size:30px;letter-spacing:.04em}#out{margin:7px 0}nav{display:flex;gap:6px;flex-wrap:wrap}em{color:#a44129;font-style:normal}footer{margin:2em 0;color:#594934}</style>
+<small>製作估算　／　十二章</small>
+<h1>從春汛走到秋分，要玩多久？</h1>
+<nav><button>趕主線</button><button>正常首輪</button><button>深入探索</button></nav>
+<article><strong id="hours"></strong><div id="out"></div><div id="share"></div></article>
+<section id="arr"></section>
+<footer>計算只含單一存檔的一次完整旅程。首領與重要遭遇包含交涉及解圍，沒有把每席都列作必殺。支線每戶的分鐘數已含該戶對話、往返和專屬戰鬥。地圖僅計自由走動，另列主線回訪。一般戰不含支線專用遭遇。演出不含停下閱讀的時間。先以每分鐘 240 字、主線 4.8 萬字估量，正式對白尚未全數完成。<p>校準時先記錄序章到霧林、第五章病夢、第十章公堂各三位新玩家的中位數。扣掉掛機時間。若實測與估算差逾兩成，分開改走路、閱讀、戰鬥參數，不靠強制刷怪補時間。下方情境採速度快慢約一成的估算，並非測量誤差或保證時數。</p></footer>
+<script>
+const names=['必經文字數','每分鐘字數','演出分鐘','探索場景數','每景分鐘','折返分鐘','一般戰次數','每戰分鐘','重要遭遇次數','每次分鐘','長篇戶數','每長篇分鐘','中篇戶數','每中篇分鐘','生活戶數','每生活篇分鐘','整備分鐘','重試分鐘'];
+const data=[[48000,260,55,55,3.2,25,48,1.6,11,6,0,22,0,9,0,3,65,35],[48000,240,55,72,3,45,68,1.6,14,6,5,22,8,9,12,3,75,54],[48000,230,55,96,3.6,90,140,1.6,23,6,21,22,35,9,44,3,120,70]];
+const box=names.map((n,i)=>{let lab=document.createElement('label'),x=document.createElement('input');lab.textContent=n;x.type='number';x.min=i===1?1:0;x.step=[4,7,9,11,13,15].includes(i)?0.1:1;x.max=({3:96,10:21,12:35,14:44})[i]||1000000;lab.append(x);document.getElementById('arr').append(lab);x.oninput=calc;return x});
+function calc(){
+ if(box.some(x=>x.value===''||!x.checkValidity())){document.getElementById('hours').textContent='請檢查數值與可完成的戶數';document.getElementById('out').textContent=document.getElementById('share').textContent='';return}
+ const v=box.map(x=>+x.value),m=i=>v[i]*v[i+1],tot=[v[0]/v[1]+v[2],m(3)+v[5],m(6)+m(8),m(10)+m(12)+m(14),v[16]+v[17]],h=tot.reduce((a,b)=>a+b)/60;
+ document.getElementById('hours').textContent=h.toFixed(1)+' 小時　·　'+(v[10]+v[12]+v[14])+' 戶';
+ document.getElementById('out').textContent=tot.map((t,i)=>['主線','探索','戰鬥','百家燈','整備與重試'][i]+' '+Math.round(t)+' 分').join('　');
+ document.getElementById('share').textContent='快慢各一成　'+(h*.9).toFixed(1)+' ～ '+(h*1.1).toFixed(1)+' 小時';
+}
+document.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{box.forEach((x,i)=>x.value=data[j][i]);calc()});document.querySelectorAll('button')[1].click();
+</script></html>

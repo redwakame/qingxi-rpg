@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青溪渡・第一章｜劇本校閱本</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#c9a05b;--wood:#261a12;--red:#a8382b;--paper:#f4e8d1;--ink:#392415;--rule:#c7a978;--height:76px;font:17px/1.8 "Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;color:var(--ink);background:#e7d4af}
+body,h1,h2,h3,p{margin:0}
+body{background:linear-gradient(100deg,#ead3ab,#faf0db 55%,#efdfbd);min-height:100vh}
+header{position:sticky;top:0;z-index:3;background:linear-gradient(120deg,#452b19,var(--wood));color:var(--paper);border-bottom:4px double var(--gold);box-shadow:0 2px 12px #2a1b122b}
+.bar,.shell{margin:auto;width:min(1160px,100%)}
+.bar{height:calc(var(--height) - 4px);padding:0 24px;display:flex;align-items:center;gap:16px}
+i{font-weight:bold;font-size:14px;line-height:1.15;font-style:normal;writing-mode:vertical-rl;letter-spacing:.12em;background:var(--red);padding:4px 1px;border:1px solid var(--gold);transform:rotate(-4deg)}
+header strong{letter-spacing:.14em;color:#ffdda0;font-size:1.2rem}
+header a{margin-left:auto;color:#f4d99e;border:1px solid var(--gold);padding:.22em .72em;white-space:nowrap;font-size:.9rem}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{background:#c9a05b38}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);align-items:start}
+nav{position:sticky;top:var(--height);max-height:calc(100dvh - var(--height));overflow:auto;padding:20px 14px 36px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+nav h2{margin:12px 9px 4px;color:#7a4824;font-size:.83rem;letter-spacing:.24em;display:flex;gap:9px;align-items:center}
+nav h2:after{content:"";flex:1;border-top:1px solid var(--rule)}
+nav a{display:block;padding:.26rem .65rem;border-left:3px solid transparent;font-size:.96rem}
+nav a[aria-current]{background:#a8382b14;border-color:var(--red);color:#8c2c20;font-weight:bold}
+main{min-height:calc(100vh - var(--height));padding:34px clamp(22px,5vw,80px) 58px;background:#fff9eb8c;border-inline:1px solid #c7a97880}
+.title{text-align:center;border-bottom:4px double var(--rule);padding-bottom:23px}
+small{color:#815126;letter-spacing:.08em;font-size:.83rem}
+h1{font-size:clamp(26px,3.6vw,40px);letter-spacing:.14em;line-height:1.45;margin:.3em auto;color:#452719}
+article+article{margin-top:72px;border-top:4px double var(--gold);padding-top:35px}
+section{padding:28px 0}
+section+section{border-top:1px solid var(--rule)}
+h3{font-size:1.2rem;display:flex;align-items:center;gap:.68em;letter-spacing:.06em}
+h3 span{display:inline-block;background:var(--red);font-size:.82rem;border:3px double #eac485;color:#fff2d7;line-height:1.5;padding:.14em .54em;letter-spacing:0}
+.hint{color:#795337;font-size:.92rem;margin:10px 0 20px}
+.line{display:grid;grid-template-columns:5.1em minmax(0,1fr);align-items:start;gap:.94em;margin:12px 0;letter-spacing:.015em;overflow-wrap:anywhere}
+.line b{text-align:right;color:#8b3525;font-weight:700}
+.hero b{color:#704615}
+.aside,.aside b{color:#72543a}
+.aside b{font-weight:400}
+.branch{margin:22px 0 0;border:3px double var(--rule);background:#ecdbb842;padding:.7rem 1.1rem}
+.branch>strong{font-size:.88rem;color:#925028;letter-spacing:.09em}
+.branch div{padding:10px 0}
+.branch div+div{border-top:1px dashed var(--rule)}
+.branch h4{font-size:1rem;color:#8b3525;margin:0}
+.branch .line{margin:6px 0 0}
+.echo{margin:0 0 20px;background:#dfbf8526}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:4px double var(--rule);padding-top:22px}
+footer a{color:#862f20;padding:6px}
+select{display:none}
+@media(max-width:800px){
+:root{--height:98px;font-size:16px}
+.shell{display:block}
+nav{display:none}
+.bar{padding:7px 15px;gap:6px 10px;display:grid;grid-template-columns:24px 1fr auto}
+i{font-size:11px;line-height:1.6}
+header strong{font-size:1rem}
+select{grid-column:1/-1;display:block;width:100%;min-width:0;font:inherit;background:#3d2618;color:var(--paper);border:1px solid #b98d55;padding:5px 8px}
+main{padding:22px 5vw 34px}
+.line{grid-template-columns:4.1em minmax(0,1fr);gap:.72em}
+.branch{padding:.6em .75em}
+h1{letter-spacing:.07em}
+}
+@media print{
+header,nav,footer{display:none}
+.shell{display:block}
+main{padding:0;border:0}
+body,main{background:white}
+article+article{break-before:page;margin-top:0}
+h3,.hint{break-after:avoid}
+.line,.branch{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><i>青溪</i><strong>第一章・劇本校閱本</strong><a href="./?story=1">返回試玩</a><select id="picker" aria-label="選閱篇章"></select></div></header>
+<div class="shell"><nav aria-label="篇目"></nav><main><noscript>請開啟 JavaScript 以讀取各篇對話。</noscript></main></div>
+<script src="plan.js"></script>
+<script src="jobs.js"></script><script src="dialogue.js"></script>
+<script>
+'use strict';
+const nav=document.querySelector('nav'),main=document.querySelector('main'),picker=document.querySelector('select');
+function put(node,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text)el.textContent=text;
+ if(cls)el.className=cls;
+ node.append(el);return el;
+}
+function indexEntry(id,name){
+ const a=put(nav,'a',name);a.href='#'+id;
+ put(picker,'option',name).value=id;
+}
+indexEntry('all','通讀全卷');
+for(const kind of new Set(Jobs.map(j=>j.kind))){
+ put(nav,'h2',kind);
+ for(const j of Jobs.filter(j=>j.kind===kind))indexEntry(j.id,j.name);
+}
+picker.onchange=()=>{location.hash=picker.value};
+function line(node,[who,text]){
+ const p=put(node,'p','','line '+(who==='旁白'?'aside':who==='長風'?'hero':''));
+ put(p,'b',who);put(p,'span',text);
+}
+function branch(node,label,choices,echo){
+ const box=put(node,'aside','','branch'+(echo?' echo':''));
+ put(box,'strong',label);
+ choices.forEach(([option,who,text],i)=>{
+  const d=put(box,'div');
+  put(d,'h4','甲乙丙丁'[i]+'　'+option);
+  line(d,echo?echo.lines[i]:[who,text]);
+ });
+}
+function render(j){
+ const article=put(main,'article'),title=put(article,'div','','title');
+ put(title,'small',[j.kind,j.period,j.steps.length+' 幕'].filter(Boolean).join('　·　'));
+ put(title,'h1',j.name);
+ put(title,'small','含完整劇情及各種選擇結果，校閱不影響遊戲存檔。');
+ j.steps.forEach((s,i)=>{
+  const section=put(article,'section'),h=put(section,'h3');
+  put(h,'span',String(i+1).padStart(2,'0'));
+  put(h,'b',Plan.stops[s.at].name+' · '+s.target);
+  put(section,'p',s.text,'hint');
+  Dialogue.render(j,i,l=>line(section,l),(echo,options)=>
+    branch(section,'承接第 '+(echo.from+1)+' 幕的選擇',options,echo));
+  if(s.options)branch(section,'可選回應',s.options);
+ });
+}
+function openPage(){
+ const id=location.hash.slice(1),j=Jobs.find(j=>j.id===id)||(id==='all'?null:Jobs[0]);
+ const key=j?j.id:'all';
+ picker.value=key;
+ for(const link of nav.querySelectorAll('a')){
+  if(link.hash==='#'+key)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
+ main.replaceChildren();
+ document.title=(j?j.name:'第一章全卷')+'｜青溪渡劇本校閱本';
+ if(j)render(j);else Jobs.forEach(render);
+ const foot=put(main,'footer'),n=Jobs.indexOf(j);
+ if(n>0)put(foot,'a','‹ '+Jobs[n-1].name).href='#'+Jobs[n-1].id;
+ const back=put(foot,'a','回卷首');back.href='#'+key;back.onclick=event=>{event.preventDefault();window.scrollTo(0,0)};
+ if(j&&n+1<Jobs.length)put(foot,'a',Jobs[n+1].name+' ›').href='#'+Jobs[n+1].id;
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',openPage);
+openPage();
+</script>
+</body>
+</html>
