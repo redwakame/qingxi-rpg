@@ -1,0 +1,139 @@
+/* 由戰鬥面板給定中間場地，所有比例與足點只依這塊場地換算。 */
+#qxRoll .qr-actors{container-type:size;isolation:isolate;pointer-events:none}
+#qxRoll .qr-actors .qr-fighter {
+  --side:1;
+  --depth:clamp(.56,var(--q-ground-depth,1),1);
+  --shift:clamp(-6,calc(var(--q-ground-angle,0)*var(--side)*.5 + var(--q-ground-level,0)),4);
+  --floor-y:calc(60 + (var(--ay) - 60)*var(--depth) + clamp(-5,var(--shift),calc(14 - 13 * var(--depth))));
+  --x:var(--ax); --width:var(--aw);
+  --height:var(--ah);
+  --step:1.15cqw;
+  --lift:0%;
+  --glow:drop-shadow(0 .12cqh .2cqh #24170c42);
+  --shade-color:var(--q-ambient,#201008);
+  --range:min(calc(var(--width)*1cqw),calc(var(--ar,1)*var(--height)*1.66667cqh));
+  --motion:calc(var(--side)*var(--step));
+  position:absolute;
+  width:var(--range);
+  left:calc(var(--x)*1%);
+  top:clamp(33%,calc((var(--floor-y) - 18)*1.66667%),94%);
+  z-index:var(--rank);
+  transform:translate(calc(0% - var(--pivot)),calc(0% - var(--floor)));
+  pointer-events:none;
+}
+#qxRoll .qr-actors .qr-opponent{--side:-1}
+#qxRoll .qr-actors .qa-front {--step:4.7cqw}
+#qxRoll .qr-actors .qa-solo {--step:8cqw}
+#qxRoll .qr-actors .qa-pair {
+  --height:min(var(--ah),calc(var(--depth) * 21 - 1.5));
+}
+#qxRoll .qr-actors .qr-air {--lift:-9%}
+#qxRoll .qr-actors .qr-figure{position:relative;isolation:isolate;pointer-events:none}
+#qxRoll .qr-actors .qr-figure img {
+  position:relative;width:100%;height:auto;display:block;
+  max-width:none;max-height:none;pointer-events:none;
+  -webkit-user-drag:none
+}
+#qxRoll .qr-actors .qr-figure>img {
+  transform-origin:50% var(--floor);transform:translateY(var(--lift)) scaleX(var(--face));
+  filter:var(--glow)
+}
+/* 陰影投射與接地暈沿用這一格的真實透明輪廓。 */
+#qxRoll .qr-actors .qr-shadow {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;
+}
+#qxRoll .qr-actors .qr-shadow img{
+  opacity:.32;transform-origin:50% var(--floor);
+  transform:skewX(var(--q-light,16deg)) scale(var(--face),-.13);
+  filter:brightness(0) blur(min(.35cqw,.82cqh))
+}
+#qxRoll .qr-actors .qr-shadow:before {
+  content:"";position:absolute;top:var(--floor);left:var(--pivot);
+  width:94%;height:14%;transform:translate(-50%,-44%);opacity:.75;
+  background:radial-gradient(ellipse closest-side,var(--shade-color),transparent)
+}
+#qxRoll .qr-actors .qr-air .qr-shadow {opacity:.52;filter:blur(.42cqh)}
+#qxRoll .qr-actors .qr-air .qr-shadow img {opacity:.16}
+#qxRoll .qr-actors .qr-fallen {--glow:grayscale(.85) brightness(.67);opacity:.8}
+#qxRoll .qr-actors .qr-opponent.qr-fallen {animation:qaDefeat .32s ease-in both}
+#qxRoll .qr-actors .qa-rage {--glow:saturate(1.25) drop-shadow(0 0 .7cqh #bc320e) drop-shadow(0 .4cqh 1cqh #861700ad)}
+#qxRoll .qr-actors .qa-turn {--glow:drop-shadow(0 .1cqh .2cqh #3b1d0b) drop-shadow(0 0 .83cqh #ffe490)}
+#qxRoll .qr-actors .qa-selected {--glow:drop-shadow(0 0 .26cqh #fff6ac) drop-shadow(0 0 1.2cqh #ffaf32)}
+#qxRoll .qr-actors .qa-pick:is(:hover,:focus-within) {--glow:brightness(1.13) drop-shadow(0 0 .45cqh #fff4b0) drop-shadow(0 0 1.8cqh #ff8400)}
+#qxRoll .qr-actors button.qa-aim:is(:enabled,:hover,:focus-visible) {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + var(--lift)));
+  z-index:2;display:block;min-width:34px;min-height:34px;width:100%;height:100%;
+  padding:0;margin:0;background:transparent;border:none;outline:none;box-shadow:none;
+  pointer-events:auto;touch-action:manipulation
+}
+#qxRoll .qr-actors button.qa-aim:is(:enabled,:hover,:focus-visible):before {display:none}
+#qxRoll .qr-actors .qr-fighter:is(.qr-strike,.qa-cast,.qa-dodge,.qr-hit){z-index:101}
+#qxRoll .qr-actors .qr-strike .qr-figure{animation:qaStrike .31s ease-in-out both}
+#qxRoll .qr-actors .qa-cast .qr-figure{animation:qaCast .34s ease-out both}
+#qxRoll .qr-actors .qr-hit .qr-figure{animation:qaHurt .3s .03s ease-out both}
+#qxRoll .qr-actors .qa-dodge .qr-figure{animation:qaAvoid .34s ease-in-out both}
+#qxRoll .qr-actors .qa-heal .qr-figure{animation:qaRemedy .32s ease-in-out both}
+#qxRoll .qr-actors .qr-hittext{
+  position:absolute;left:var(--pivot);top:4%;white-space:nowrap;
+  color:#ffe5be;font-size:clamp(13px,min(2.2cqw,6.8cqh),46px);
+  font-weight:900;line-height:1.1;pointer-events:none;
+  text-shadow:0 2px 2px #32170a,0 0 4px #530900,0 0 8px #901203;
+  transform:translate(-50%,-45%);animation:qaText .32s ease-out both
+}
+#qxRoll .qr-actors .qr-plus{color:#d4ffea;text-shadow:0 2px 2px #062414,0 0 5px #03351e}
+@keyframes qaStrike {
+  0%,100%{transform:translateX(0)}
+  21%{transform:translateX(calc(var(--motion)*-.11))}
+  55%{transform:translateX(var(--motion))}
+}
+@keyframes qaHurt {
+  0%,100%{transform:translateX(0)}
+  35%{transform:translateX(calc(-1.3cqw*var(--side)));filter:brightness(1.24) drop-shadow(0 0 1cqh #a4180c)}
+}
+@keyframes qaDefeat {50%{opacity:.85}100%{opacity:0}}
+@keyframes qaAvoid {
+  0%,100%{transform:translate(0)}
+  47%{transform:translate(calc(-3cqw*var(--side)),-7%);filter:drop-shadow(1.4cqw 0 .65cqh #ccf6ff)}
+}
+@keyframes qaCast {45%{filter:brightness(1.2) drop-shadow(0 0 1.8cqh #ffe38d)}}
+@keyframes qaRemedy {50%{filter:brightness(1.18) drop-shadow(0 0 1.5cqh #91f3c0)}}
+@keyframes qaText {from{transform:translate(-50%,10%)}to{transform:translate(-50%,-70%)}}
+
+@container (aspect-ratio < 2/1) {
+  #qxRoll .qr-actors .qr-fighter{--depth:max(.8,var(--q-ground-depth,1))}
+}
+@container (aspect-ratio < 1.55) {
+  #qxRoll .qr-actors .qr-fighter{--depth:max(.76,var(--q-ground-depth,1));--shift:0;--width:var(--ap);--x:var(--nx)}
+  #qxRoll .qr-actors .qa-front{--step:2.5cqw}
+  #qxRoll .qr-actors .qa-solo{--step:4cqw}
+  #qxRoll .qr-actors .qr-air:not(.qa-solo){--lift:-4%}
+}
+@media(prefers-reduced-motion:reduce){
+  #qxRoll .qr-actors .qr-fighter .qr-figure,#qxRoll .qr-actors .qr-fighter .qr-hittext{animation:none}
+}
+
+/* 只標記當輪可選的角色。標記使用選單順序，敵人退場後原站位不變。 */
+#qxRoll .qr-actors .qa-aim .qa-number {
+  display:grid;place-items:center;position:absolute;
+  right:91%;top:39%;width:1.8em;height:1.8em;
+  font:700 clamp(11px,min(1.1cqw,3.5cqh),19px)/1 Georgia,serif;
+  letter-spacing:0;color:#fff6cc;border-radius:50%;border:1px solid #ffdfa5;
+  background:linear-gradient(#96422c,#5a1b16);pointer-events:none;
+  box-shadow:0 0 0 2px #31150b,0 0 0 3px #f2c56aaf,0 2px 8px #190d08a3
+}
+#qxRoll .qr-actors .qr-hero .qa-number{right:auto;left:91%;background:linear-gradient(#246457,#0d3835)}
+#qxRoll .qr-actors .qa-pick:is(.qr-sight,:hover,:focus-within) .qa-number{
+  color:#471803;background:#ffe086;box-shadow:0 0 0 2px #391609,0 0 10px 3px #ffd966
+}
+#qxRoll .qr-actors .qa-turn .qr-shadow::before{opacity:.95}
+#qxRoll .qr-actors .qa-turn .qr-figure::before{
+  content:"";position:absolute;pointer-events:none;left:var(--pivot);top:var(--floor);
+  width:135%;height:15%;transform:translate(-50%,-52%);
+  border-radius:50%;box-shadow:0 0 .66cqh #ffbe42,inset 0 0 .6cqh #ffcd42;
+  border:clamp(1px,.32cqh,3px) solid #ffeca7;opacity:.9;
+  background:radial-gradient(ellipse,#fff09a00 20%,#ffb63644 60%,transparent 72%)
+}
+@container (aspect-ratio < 1.55) {
+  #qxRoll .qr-actors .qa-aim .qa-number{right:70%;top:3%;width:1.5em;height:1.5em}
+  #qxRoll .qr-actors .qr-hero .qa-number{right:auto;left:70%}
+}

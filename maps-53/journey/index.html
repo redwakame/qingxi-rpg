@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a1813">
+<title>青溪渡 · 百家燈</title><link rel="preload" href="portraits/hero0.webp" as="image"><link rel="icon" href="art/lantern.webp"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="world.css"><link rel="stylesheet" href="scroll.css"><link rel="stylesheet" href="arena.css"><link rel="stylesheet" href="battle-actors.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="combat-ui.css">
+<link rel="stylesheet" href="folio.css?r=5"><link rel="stylesheet" href="furnace.css"><link rel="stylesheet" href="drama.css?r=5">
+</head>
+<body>
+<canvas id="scene" aria-label="點選路面行走，方向鍵或 WASD 移動，按住 Shift 跑步"></canvas>
+<div id="things"></div>
+<main id="hud">
+ <section id="north">
+ <button id="plaque" class="wood" aria-label="章節與輿圖"><span id="seal">青溪</span><span><small id="day">第一章</small><strong id="land">柳岸長街</strong></span></button>
+ <button id="focus" class="wood"><b id="quest"></b><span id="next"></span></button>
+ <div class="bar"><button id="lights"><img src="art/lantern.webp" alt="">百家燈 <b></b></button><button id="side">支線 <b></b></button></div>
+ </section>
+ <button id="map" aria-label="開啟輿圖"><img alt=""><i></i><span>輿圖</span></button>
+ <button id="hero" class="wood" aria-label="展開行旅卷"><span class="head"></span><span class="bars"><strong>沈長風 <em></em></strong><span id="life"></span><span id="aura"></span></span><span class="roll">行旅卷</span></button>
+ <nav><button id="run">跑步</button><button id="journal">任務</button><button id="more">選單</button></nav>
+ <button id="stop" hidden>停步</button>
+</main>
+<dialog id="book"></dialog><dialog id="talk" aria-label="交談"></dialog>
+<output id="toast" hidden aria-live="polite"></output>
+<div id="load"><div><small>青溪渡</small><span>春水初生</span></div></div>
+<script src="../willow/three.min.js"></script>
+<script src="../willow/scale.js"></script><script src="../willow/geometry.js"></script>
+<script src="../willow/nav.js"></script><script src="../willow/changfeng.js"></script>
+<script src="../willow/scroll.js"></script><script src="../willow/courtyard.js"></script>
+<script src="atlas.js"></script><script src="survey.js"></script><script src="widths.js"></script><script src="roads.js"></script><script src="world.js"></script>
+<script src="stories.js"></script><script src="trade.js"></script><script src="placements.js"></script><script src="patrols.js"></script>
+<script src="alias.js"></script><script src="art-list.js"></script><script src="arena.js"></script><script src="encounters.js"></script><script src="battle-actors.js"></script><script src="portraits/registry.js?r=5"></script><script src="catalog.js"></script><script src="furnace.js"></script><script src="scroll.js?r=5"></script><script src="weather.js"></script><script src="footing.js"></script><script src="scenery.js"></script><script src="stage.js"></script><script src="soundscape.js"></script><script src="west.js"></script><script src="north.js"></script><script src="east.js"></script><script src="paths-v11.js"></script><script src="game.js?r=11"></script>
+</body></html>

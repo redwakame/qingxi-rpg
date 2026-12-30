@@ -1,0 +1,87 @@
+/* 藥譜、火候、藥秤各用一欄。在小螢幕上把配藥與開爐依序排開。 */
+#qxRoll.qr-menu [data-page="煉丹"] .qr-page {padding:.4em .85em .36em .3em;scrollbar-gutter:auto}
+#qxRoll .kf {height:100%;min-height:29em;display:grid;grid-template-columns:minmax(12em,24%) minmax(15em,1fr) minmax(17.4em,36%);gap:1em;color:#213631}
+#qxRoll .kf>*{min-width:0}
+#qxRoll .kf :is(header,.kf-title,.kf-tools,.kf-mat,.kf-switch,nav){display:flex;align-items:center;gap:.48em}
+#qxRoll .kf header{min-height:2.6em;line-height:1.46}
+#qxRoll .kf header strong{font-size:1.38em;font-weight:800;letter-spacing:.12em}
+#qxRoll .kf button{padding:.3em .55em;min-height:2.35em;color:#354039;letter-spacing:.03em;background:#fbf5e580;border:1px solid #99744575;text-shadow:none;box-shadow:none}
+#qxRoll .kf button:before{display:none}
+#qxRoll .kf button:disabled{opacity:.55}
+#qxRoll .kf button.picked{color:#fff3cb;background:linear-gradient(94deg,#17342f,#23584c);border-color:#9c8664;box-shadow:inset 0 0 0 2px #17342f,inset 0 0 0 3px #c6a36880}
+#qxRoll .kf button:is(:hover,:focus-visible):enabled{outline:1px solid #bf8537;outline-offset:-2px;filter:brightness(1.09);box-shadow:inset 0 0 1em #eaad5330}
+#qxRoll .kf-lib{display:flex;flex-direction:column;min-height:0;padding-left:.33em}
+#qxRoll .kf-lib header{justify-content:space-between;padding:.24em .2em}
+#qxRoll .kf-lib header span{color:#90482a}
+#qxRoll .kf nav{position:static;gap:.2em;padding:.4em 0 .72em}
+#qxRoll .kf nav button{flex:1;height:auto;width:auto;font-size:.89em;outline:none}
+#qxRoll .kf .kf-tag{background:#823620;color:#fff1c4;margin:0 0 .4em}
+#qxRoll .kf-recipes{position:relative;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;border-block:1px solid #9372456b;flex:1;scrollbar-color:#7a5e3f88 transparent}
+#qxRoll .kf-recipes button{display:flex;width:100%;text-align:left;justify-content:start;gap:.54em;background:transparent;border:0;border-bottom:1px solid #60472931;padding:.55em .55em;white-space:normal}
+#qxRoll .kf-recipes small{color:#765536;font-size:.86em;margin-top:.16em}
+#qxRoll .kf-recipes .picked small{color:#e8d2a6}
+#qxRoll .kf-recipes .jade-art{width:2.5em;height:2.5em}
+#qxRoll .kf-vessel{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:radial-gradient(ellipse at 50% 38%,#cb8d4457,transparent 60%),linear-gradient(#061d27bc,#172a27db 59%,#091f20 85%),url(portraits/realm2.webp) center/cover;color:#fce6b8;border:1px solid #796344;outline:1px solid #d8b46a9c;outline-offset:-7px;box-shadow:inset 0 0 4em #061410;isolation:isolate;padding:.65em 1em .88em}
+#qxRoll .kf-vessel header{justify-content:space-between;border-bottom:1px solid #f4d49655;font-size:.96em}
+#qxRoll .kf-vessel header b{color:#ffcc79;letter-spacing:.36em}
+#qxRoll .kf-image{position:relative;flex:1;min-height:7em}
+#qxRoll .kf-image img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 1em .7em #0e1210bb)}
+#qxRoll .kf .finished .kf-image img{animation:kfGlow .9s ease-out}
+@keyframes kfGlow{30%{filter:drop-shadow(0 0 2em #ffbc47) brightness(1.35)}}
+#qxRoll .kf-fire{font-size:.98em;line-height:1.5;color:#ffe2ac}
+#qxRoll .kf-fire strong{color:#ffdb8a;font:700 1.52em Georgia,serif}
+#qxRoll .kf-fire small{margin-top:.45em;color:#e5d5b9}
+#qxRoll .kf .kf-switch{margin:.6em 0;justify-content:center}
+#qxRoll .kf-switch button{color:#fff0c6;background:#13272687;border-color:#ae965f;flex:1}
+#qxRoll .kf-switch button.picked{background:#eddbb4;color:#382116;box-shadow:inset 0 0 0 2px #eddbb4,inset 0 0 0 3px #85532887}
+#qxRoll .kf .kf-brew{width:100%;color:#ffe9b4;background:linear-gradient(174deg,#bf4a2d,#822918);border:1px solid #e4b669;box-shadow:inset 0 0 0 3px #7a2b17,inset 0 0 0 4px #e9ab6666;font-size:1.15em;letter-spacing:.28em;text-indent:.28em}
+#qxRoll .kf .kf-brew:disabled{background:#594635;color:#f4e4c9;opacity:.85;box-shadow:inset 0 0 0 2px #241d16}
+#qxRoll .kf-blend{align-self:center;padding:.36em .36em .36em 0}
+#qxRoll .kf-blend header .jade-art{width:3.85em;height:3.85em}
+#qxRoll .kf-blend p{margin:.66em 0 .92em;line-height:1.55;color:#584336}
+#qxRoll .kf .kf-title{justify-content:space-between;color:#8c3623;padding:.28em 0;border-bottom:1px solid #937651}
+#qxRoll .kf-title span{font-size:.86em;color:#624831}
+#qxRoll .kf-mat{border-bottom:1px solid #79512533;padding:.4em 0;line-height:1.45}
+#qxRoll .kf-mat .jade-art{width:2.15em;height:2.15em}
+#qxRoll .kf-mat span{flex:1}
+#qxRoll .kf-mat b{white-space:nowrap;text-align:center;min-width:2.35em}
+#qxRoll .kf-mat.full b{color:#187961}
+#qxRoll .kf-mat.short small{color:#ae351d}
+#qxRoll .kf button.kf-step{border-radius:50%;font:700 1.15em Georgia,serif;min-height:0;width:1.86em;height:1.86em;padding:0;color:#173d38}
+#qxRoll .kf .kf-tools{margin:.8em 0}
+#qxRoll .kf-tools button{flex:1}
+#qxRoll .kf-tools button.picked{flex:1.55}
+#qxRoll .kf-blend>small{line-height:1.56}
+@media(max-width:1020px){
+ #qxRoll .kf{gap:.55em;grid-template-columns:minmax(10.3em,23%) minmax(13.5em,1fr) minmax(16em,39%)}
+ #qxRoll .kf .kf-mat{gap:.24em}
+ #qxRoll .kf nav button{padding-inline:.1em}
+ #qxRoll .kf-vessel{padding-inline:.8em}
+}
+@media(max-width:800px),(max-height:510px){
+ #qxRoll .kf{height:auto;min-height:100%;grid-template-columns:minmax(12em,.88fr) minmax(16em,1fr);padding:.2em .28em;row-gap:.8em}
+ #qxRoll .kf-lib{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:.28em .6em}
+ #qxRoll .kf-lib header{gap:.55em}
+ #qxRoll .kf-lib nav{justify-self:end;min-width:12em;padding:.15em 0}
+ #qxRoll .kf-lib .kf-recipes{display:flex;grid-column:1/-1;max-width:100%;overflow-x:auto;touch-action:pan-x pan-y;scroll-snap-type:x proximity}
+ #qxRoll .kf-lib .kf-recipes button{width:9em;flex:none;padding:.42em;touch-action:pan-x pan-y;scroll-snap-align:start}
+ #qxRoll .kf-lib .kf-recipes button *{touch-action:pan-x pan-y}
+ #qxRoll .kf-lib .kf-tag{grid-column:1/-1}
+ #qxRoll .kf-vessel{min-height:25em}
+}
+@media(max-width:550px){
+ #qxRoll.qr-menu [data-page="煉丹"] .qr-page{padding:.3em .46em 1em}
+ #qxRoll .kf{display:flex;flex-direction:column}
+ #qxRoll .kf-blend{order:1;width:100%;padding:0 .46em}
+ #qxRoll .kf-vessel{order:2;display:grid;grid-template-columns:31% 1fr;min-height:auto;gap:.3em}
+ #qxRoll .kf-vessel header{grid-column:1/-1}
+ #qxRoll .kf-lib header strong{font-size:1.05em}
+ #qxRoll .kf-lib nav{min-width:10em}
+ #qxRoll .kf-image{min-height:9em}
+ #qxRoll .kf-mat{padding:.23em 0}
+ #qxRoll .kf-mat button.kf-step{width:2.3em;height:2.3em}
+ #qxRoll .kf-blend p{margin:.22em 0}
+ #qxRoll .kf-fire{font-size:.95em}
+}
+@media(prefers-reduced-motion:reduce){#qxRoll .kf .finished .kf-image img{animation:none}}
+#qxRoll .kf-dual{display:grid;gap:.25em;flex-shrink:0}

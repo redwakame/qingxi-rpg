@@ -1,0 +1,113 @@
+/* 探索原圖、場景近物、側光皆在隊伍後方，交鋒時不攔截點選。 */
+.qa-fresco {
+  position:absolute;inset:0;z-index:0;overflow:hidden;isolation:isolate;
+  container-type:size;pointer-events:none;user-select:none;background:var(--qa-shade);
+}
+.qa-fresco .qa-terrain {
+  position:absolute;left:50%;top:60%;display:block;
+  width:max(var(--qa-width),calc(var(--qa-height) * 1.5));
+  max-width:none;height:auto;transform:translate(calc(-1 * var(--qa-x)),calc(-1 * var(--qa-y)));
+}
+.qa-fresco .qa-bough {
+  position:absolute;bottom:-3cqh;right:0;
+  width:min(22cqw,41cqh);height:auto;transform:translateX(57%);
+  filter:brightness(.76) saturate(.9) blur(.9px);
+}
+.qa-fresco[data-shot=east] .qa-bough {left:0;right:auto;transform:translateX(-57%)}
+.qa-fresco .qa-bough:is([data-prop=light],[data-prop=flame],[data-prop=stone]) {width:min(16cqw,29cqh)}
+.qa-fresco .qa-bough:is([data-prop=pink],[data-prop=pine],[data-prop=snow],[data-prop=vow]) {width:min(28cqw,51cqh)}
+.qa-fresco::before,.qa-fresco::after {content:"";position:absolute;inset:0}
+.qa-fresco::before {
+  z-index:1;opacity:.22;
+  background:radial-gradient(ellipse 40% 63% at var(--qa-sun) 5%,var(--qa-glow),transparent);
+  mix-blend-mode:screen;
+  animation:qa-sun 7.6s ease-in-out infinite alternate;
+}
+.qa-fresco::after {
+  z-index:2;
+  background:linear-gradient(to bottom,#130f1191,transparent 26%,transparent 71%,#160e11b0),
+    radial-gradient(ellipse 77% 65% at 50% 53%,transparent 52%,color-mix(in srgb,var(--qa-shade) 54%,transparent));
+}
+@keyframes qa-sun {to {opacity:.1}}
+@media (prefers-reduced-motion:reduce) {.qa-fresco::before {animation:none}}
+@container (aspect-ratio < 6/5) {
+  .qa-fresco .qa-terrain {
+    width:max(var(--qa-near-width),calc(var(--qa-height) * 1.5));
+    transform:translate(calc(-1 * var(--qa-near-x)),calc(-1 * var(--qa-y)));
+  }
+  .qa-fresco .qa-bough {bottom:1cqh;filter:brightness(.75) saturate(.9) blur(.55px)}
+}
+/* 寬螢幕保留地標。極長螢幕僅稍微調高攝影機俯角。 */
+@container (aspect-ratio > 1.6) {
+ .qa-fresco .qa-terrain {
+   max-height:max(134cqh,calc(var(--qa-width) * .56),var(--qa-height));
+ }
+}
+@container (aspect-ratio < 6/5) {
+ .qa-fresco[data-area="6b"] .qa-terrain {
+   --qa-near-width:212cqh;--qa-y:65.5%;
+ }
+ .qa-fresco[data-area="11b"] .qa-terrain {
+   --qa-near-width:210cqh;
+ }
+}
+/* 木棧道遠處的水車與閘門門洞需要比普通平地再多一些上方視野。 */
+@container (aspect-ratio > 1.4) {
+ .qa-fresco:is([data-area="6b"],[data-area="11b"]) .qa-terrain {
+   max-height:max(121cqh,calc(var(--qa-width) * .49),var(--qa-height));
+ }
+}
+/* 花枝圖集 (1254 × 1254) 的獨立花瓣，左上角 (433,546)，保留 22 × 18 的透明緩衝。 */
+@media (prefers-reduced-motion:no-preference) {
+ .qa-petals i {
+   display:block;position:absolute;top:0;left:8%;
+   width:22px;height:18px;background:url(../willow/changfeng/botany.png) -431px -544px no-repeat;
+   filter:hue-rotate(var(--qa-hue));opacity:0;
+   animation:qa-leaf-fall 9s linear -4s infinite;
+ }
+ .qa-petals i:nth-child(2){left:31%;animation-duration:12s;animation-delay:-7s}
+ .qa-petals i:nth-child(3){left:58%;animation-duration:13s;animation-delay:-4s}
+ .qa-petals i:nth-child(4){left:71%;animation-duration:10s;animation-delay:-10s}
+ .qa-petals i:nth-child(5){left:43%;animation-duration:11s;animation-delay:-1s}
+ @keyframes qa-leaf-fall {
+   0% {transform:translate(-4cqw,-4cqh) rotate(5deg) scale(.4)}
+   23% {transform:translate(3cqw,16cqh) rotate(102deg) scale(.44,.22);opacity:.82}
+   47% {transform:translate(2cqw,37cqh) rotate(179deg) scale(.55);opacity:.7}
+   73% {transform:translate(9cqw,62cqh) rotate(242deg) scale(.62,.31);opacity:.68}
+   100% {transform:translate(11cqw,83cqh) rotate(380deg) scale(.65);opacity:0}
+ }
+}
+
+/* 狹徑依實際站位採高差。前後排以 55% 為中線，避開最下方的戰令與提示。 */
+.qa-fresco.qa-lane .qa-terrain {top:55%}
+#qxRoll .qa-lane + .qr-actors .qr-fighter {
+  --rise:clamp(-7,calc((var(--x) - 50)*var(--q-grade)),7);
+  --foot-row:calc((var(--ay) - 60)*var(--depth));
+  top:clamp(36%,calc((37 + var(--foot-row) + var(--rise))*1.66667%),84%);
+}
+@media (max-aspect-ratio:6/5) {
+  #qxRoll .qa-lane + .qr-actors .qr-fighter {
+    --rise:clamp(-6,calc((var(--x) - 50)*var(--q-grade)*.61),6);
+    top:clamp(34%,calc((31 + var(--foot-row) + var(--rise))*2%),83%);
+  }
+}
+@media (max-height:440px) and (min-aspect-ratio:6/5) {
+  #qxRoll .qa-lane + .qr-actors .qr-fighter {max-height:none;top:clamp(32%,calc((36 + var(--foot-row) + var(--rise))*1.724%),80%)}
+}
+@container (aspect-ratio < 6/5) {
+  .qa-fresco.qa-lane .qa-terrain {
+    width:max(var(--qa-near-width),calc(var(--qa-near-height)*1.5));
+    transform:translate(calc(-1 * var(--qa-near-x)),calc(-1 * var(--qa-near-y)));
+  }
+}
+/* 接近方形的畫面也使用直向上下兩列。壓低頭頂資訊的行距，保留出手空間。 */
+@media (min-aspect-ratio:7/10) and (max-aspect-ratio:6/5) {
+  #qxRoll.qr-combat .qr-field:has(.qa-lane) .qr-hud .qr-sides {
+    font-size:clamp(11px,2dvh,15px);
+    gap:.18em;
+  }
+}
+/* 紙船的第二段橋右欄靠近路中，碑影在欄前半步。 */
+@media (min-aspect-ratio:6/5) {
+  #qxRoll .qa-lane[data-area="5d"][data-shot="east"] + .qr-actors .qr-opponent[data-unit="1"] {--rise:11}
+}

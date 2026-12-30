@@ -1,0 +1,16 @@
+# 青溪渡 · 網頁遊戲與接手資料
+
+這個分支獨立保存網頁遊戲和製作資料。沒有改動既有發布分支或線上網站。
+
+## 先開哪一版
+
+- [百家燈](web/journey/index.html) 是十二章遊戲，使用第五版立繪。同目錄還有 [演武](web/journey/battle.html)。[長風過橋](web/index.html) 是另一個可獨立試玩的場景。
+- [五十三圖路書](maps-53/index.html) 是探索校樣，與百家燈分開保留。進入 [地圖試走](maps-53/journey/index.html?inspect=1d) 可看路線、地標和互動事件。試走進度與正篇分開。
+
+## 在本機遊玩
+
+在分支根目錄執行以下指令，瀏覽器開啟 http://127.0.0.1:8765/web/journey/ 或 http://127.0.0.1:8765/maps-53/ 。存檔跟隨瀏覽器和網址，切換前先匯出進度。
+
+    python3 -m http.server 8765 --bind 127.0.0.1
+
+請保留各版旁邊的 willow 資料夾。聲音署名見 [音效說明](web/journey/sounds/CREDITS.md) 與 [路書音效說明](maps-53/journey/sounds/CREDITS.md)。第三方程式授權隨原檔提供。

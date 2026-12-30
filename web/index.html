@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preload" href="changfeng/axis.png" as="image">
+<link rel="preload" href="changfeng/diagonal.png" as="image">
+<link rel="preload" href="changfeng/feeling.png" as="image">
+<link rel="preload" href="changfeng/profile.png" as="image">
+<title>青溪渡 ‧ 長風過橋</title>
+<style>
+:root{--paper:#f4e8d1;--gold:#c9a05b;--light:#ffe1a0;--red:#a8382b;--wood:#261a12e0;--u:clamp(12px,1.28vw,19px)}
+*{box-sizing:border-box;cursor:inherit;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#28201a;color:var(--paper);font:600 var(--u)/1.55 'Noto Serif CJK TC','Noto Serif TC','Songti TC',PMingLiU,serif;letter-spacing:.06em;user-select:none;touch-action:none}
+body{cursor:var(--arrow,auto)}
+canvas#world{display:block;position:fixed;inset:0;outline:none}
+main{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 51%,#321e100d 75%,#321e1038);text-shadow:0 1px 3px #231408}
+.box,button{background:linear-gradient(120deg,#92644521,transparent 67%),var(--wood);box-shadow:0 3px 14px #200f0633,inset 0 0 0 2px #281506,inset 0 0 0 3px #c9a05b77;border:1px solid var(--gold);border-radius:3px;color:var(--paper)}
+.box{position:relative;padding:.76em 1.07em}
+.corner{position:absolute;left:2px;top:2px;width:14px;height:14px;border:2px solid var(--gold);border-right:none;border-bottom:none;clip-path:polygon(0 0,100% 0,100% 60%,60% 60%,60% 100%,0 100%);background:linear-gradient(90deg,transparent 29%,var(--gold) 29% 40%,transparent 40%),linear-gradient(transparent 29%,var(--gold) 29% 40%,transparent 40%)}
+.corner:nth-last-child(3){left:auto;right:2px;transform:scaleX(-1)}
+.corner:nth-last-child(2){top:auto;bottom:2px;transform:scaleY(-1)}
+.corner:last-child{left:auto;top:auto;bottom:2px;right:2px;transform:scale(-1)}
+header{position:absolute;top:max(2.7%,env(safe-area-inset-top));left:2%;max-width:62vw}
+#plaque{display:inline-flex;align-items:center;gap:.72em;min-width:12em}
+.seal{background:var(--red);writing-mode:vertical-rl;color:#ffe4bb;letter-spacing:.12em;padding:.2em .03em;transform:rotate(-3deg);border:1px solid #db8d59;box-shadow:inset 0 0 0 2px #6d291b99}
+small{font-size:.77em;color:#e1bf8a;letter-spacing:.17em;display:block}
+h1{font-size:1.45em;line-height:1.5;margin:0;color:var(--light);letter-spacing:.1em}
+button{margin:0;font:inherit;padding:.5em .95em;position:relative;pointer-events:auto;letter-spacing:inherit;white-space:nowrap;transition:background .13s,color .13s}
+button:hover,button:focus-visible,button.on{outline:none;box-shadow:0 0 10px #ffc67d5c,inset 0 0 0 2px #492d17,inset 0 0 0 3px var(--gold);border-color:var(--light);color:#ffe5a7;background:#53331eef}
+button:hover:before,button:focus-visible:before{content:"";position:absolute;width:.3em;height:.3em;top:calc(50% - .15em);left:.39em;background:#ec6241;transform:rotate(45deg)}
+button.action{background:linear-gradient(#a63b29,#772417);color:#fff0cf}
+button.action:hover{background:#ab4224}
+aside{position:absolute;right:2%;top:2.7%;display:flex;gap:.35em;align-items:end}
+#bottom{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));right:2%;left:2%;display:flex;justify-content:space-between;align-items:end;gap:1em}
+#controls,#stances{display:flex;gap:.4em}
+#hint{font-size:.88em;padding:.46em .95em;background:#25140ac4;border-radius:2px;border-left:2px solid var(--gold);line-height:1.8}
+#places{position:absolute;bottom:calc(100% + .6em);right:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.34em;pointer-events:auto}
+#places button{background-color:#27160fef}
+#stats{margin-top:.54em;font-size:.93em;width:max-content;max-width:54vw;font-variant-numeric:tabular-nums}
+#stats b{color:var(--light);font-weight:inherit}
+#note{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.54em 1.2em;text-align:center}
+[hidden]{display:none!important}
+#scales{width:100%;height:100%;position:absolute;inset:0;overflow:hidden}
+.ruler{position:absolute;width:8px;border-left:2px solid #ffe393;border-top:2px solid #ffe393;border-bottom:2px solid #ffe393;filter:drop-shadow(0 1px 2px #331604)}
+.ruler span{position:absolute;left:6px;top:48%;transform:translateY(-50%);white-space:nowrap;font-size:.85em;background:#29160cea;padding:.18em .51em;color:#ffe6b1}
+#wait{position:fixed;top:40%;left:50%;transform:translateX(-50%);text-align:center;color:var(--light)}
+#wait small{margin-top:.9em}
+@media(max-width:760px),(max-height:490px){
+ #hint{display:none} #controls,#stances{margin-left:auto}button{font-size:14px;padding:.45em .8em}#plaque{padding:.46em .82em;min-width:0} h1{font-size:1.23em}#note{bottom:17%;max-width:94vw;white-space:normal}#stats{font-size:.88em;padding:.5em .8em}
+}
+@media(max-width:570px){aside{flex-direction:column}#controls,#stances{margin:auto}#stances{gap:2px}#stances button{padding:.48em .55em}#places{right:50%;transform:translateX(50%)}#note{width:max-content}}
+
+#sizePanel{position:absolute;top:calc(100% + .7em);right:0;display:grid;grid-template-columns:auto auto 3em auto;align-items:center;gap:.55em;pointer-events:auto}
+#sizePanel span{white-space:nowrap}#sizePanel output{text-align:center;color:var(--light);font-variant-numeric:tabular-nums}
+#sizePanel button{padding:.18em .7em}
+#posebar{position:absolute;bottom:3.4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.65em;pointer-events:auto;max-width:97vw;padding:.5em .75em;white-space:nowrap}
+#posebar button{padding:.32em .76em}
+#posebar .on,#poses .on{background:#842d20;color:#ffe7aa}
+#tabs,#poses{display:flex;gap:.24em}
+#tabs{border-right:1px solid #a47648;padding-right:.65em}
+#portrait{position:absolute;inset:auto 9% 18% auto;width:min(35vw,46vh);aspect-ratio:3/4;background-size:400% 200%;background-repeat:no-repeat;pointer-events:none;mask-image:linear-gradient(black 87%,transparent)}
+#portrait:before{content:'對話立繪';writing-mode:vertical-rl;display:block;margin:.8em 0 0 auto;background:#a8382b;padding:.6em .2em;color:#fff1c6;border:1px solid #c9a05b;font-size:.9em;letter-spacing:.22em}
+body.acting #bottom,body.studio #bottom{display:none}
+@media(max-width:880px){#posebar{font-size:13px;gap:.25em;flex-wrap:wrap;justify-content:center;width:max-content}#posebar button{padding:.35em .64em}#portrait:before{display:none}aside{max-width:58%;flex-wrap:wrap;justify-content:end;flex-direction:row}#sizePanel{font-size:13px}#model,#reset,#expression,#measure,#sizes{font-size:12px}}
+@media(max-width:570px){#posebar{width:92vw}#tabs{border:0;padding-right:0}#portrait{right:1.5%;bottom:32%;width:43vw}#posebar button{padding:.36em .54em}#plaque{font-size:11px}aside{max-width:52%;gap:.2em}#sizePanel{right:0;padding:.5em}#stats{font-size:10px}#controls{flex-wrap:wrap;justify-content:center}}
+@media(max-aspect-ratio:4/5){
+ body.studio #portrait{width:min(40vw,29vh);bottom:30%;right:3.5%}
+ body.studio #posebar{width:98vw;max-width:98vw;padding:.4em .2em}
+ #posebar button{padding:.32em .44em}
+}
+</style>
+<body>
+<canvas id="world" tabindex="0" aria-label="青溪渡，點地面行走或使用方向鍵"></canvas>
+<main>
+<div id="scales" hidden></div>
+<header>
+ <div id="plaque" class="box"><span class="seal">青溪</span><div><small id="scene">春日　·　南岸</small><h1 id="location">柳岸石橋</h1></div></div>
+ <div id="stats" class="box" hidden></div>
+</header>
+<aside><button id="measure">量尺</button><button id="sizes" aria-expanded="false">比例</button><button id="expression">動作</button>
+<div class="box" id="sizePanel" hidden>
+  <span>鏡頭</span><button aria-label="拉遠鏡頭" data-zoom="-1">−</button><output id="viewSize">100%</output><button aria-label="拉近鏡頭" data-zoom="1">＋</button>
+  <span>人物</span><button aria-label="縮小地圖人物" data-hero="-1">−</button><output id="heroSize">100%</output><button aria-label="放大地圖人物" data-hero="1">＋</button>
+</div><button id="model">近看長風</button><button id="reset">回起點</button></aside>
+<div id="note" class="box" role="status" hidden></div>
+<div id="portrait" hidden></div>
+<div id="posebar" hidden class="box">
+<div id="tabs"><button data-tab="0">步態</button><button data-tab="1">身段</button><button data-tab="2">神情</button></div>
+<button data-turn="-1" aria-label="上一個朝向">左轉</button>
+<div id="poses"></div>
+<button data-turn="1" aria-label="下一個朝向">右轉</button>
+<button id="finish">收起</button></div>
+<div id="bottom"><div id="hint">點地面行走　·　方向鍵移動　·　Shift 跑步　·　滾輪縮放</div>
+<div id="controls"><button id="fast">跑步</button><button id="pick" aria-expanded="false">選地點</button><button id="auto" class="action">全程試走</button></div>
+<div id="places" hidden></div></div>
+</main>
+<div id="wait">青溪渡<small>春水初生，長風過橋</small></div>
+<script>const plates={"axis": "changfeng/axis.png", "diagonal": "changfeng/diagonal.png", "feeling": "changfeng/feeling.png", "profile": "changfeng/profile.png"};</script>
+<script src="three.min.js"></script>
+<script src="scale.js"></script>
+<script src="geometry.js"></script>
+<script src="changfeng.js"></script>
+<script src="nav.js"></script>
+<script src="bridge.js"></script>
+<script src="inn.js"></script>
+<script src="garden.js"></script>
+<script src="walk.js"></script>
+</body></html>

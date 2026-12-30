@@ -1,0 +1,127 @@
+/* Dialog is a top-layer document. Keep every selector out of the game HUD. */
+#qxWorld {
+ --bronze:#c99d60;
+ --rice:#f8ebc9;
+ --rust:#993826;
+ position:fixed;
+ inset:0;
+ width:100vw;
+ max-width:100vw;
+ height:100vh;
+ height:100dvh;
+ max-height:100dvh;
+ color:var(--rice);
+ margin:auto;
+ padding:max(env(safe-area-inset-top),1.6vh) max(env(safe-area-inset-right),2vw) max(env(safe-area-inset-bottom),1.6vh) max(env(safe-area-inset-left),2vw);
+ border:0;
+ background:radial-gradient(ellipse at 25% 45%,#384e46cc,transparent 75%),#122326;
+ overflow:auto;
+ overscroll-behavior:contain;
+ font:500 clamp(14px,1.15vw,22px)/1.6 "Noto Serif CJK TC","Noto Serif TC","Songti TC",PMingLiU,serif;
+ text-align:left;
+ letter-spacing:.06em;
+ user-select:none;
+}
+#qxWorld::backdrop{background:#101f20ed}
+#qxWorld,#qxWorld *{box-sizing:border-box;touch-action:pan-y}
+#qxWorld:not([open]),#qxWorld [hidden]{display:none!important}
+#qxWorld[open]{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(1.7vh,1.5vw)}
+#qxWorld .qw-bar,#qxWorld .qw-body{width:min(100%,calc((91dvh - 3.5em)*1.5 + min(26vw,23em)),calc(1540px + 24em))}
+#qxWorld .qw-bar{display:flex;gap:.8em;align-items:center;padding-bottom:.58em;border-bottom:1px solid #c99d60a0}
+#qxWorld .qw-bar strong{font-size:1.46em;letter-spacing:.23em;color:#ffdf99}
+#qxWorld .qw-here{flex:1;min-width:0}
+#qxWorld button{
+ background:#213132;
+ color:var(--rice);
+ border:1px solid var(--bronze);
+ min-height:2.32em;
+ padding:.25em .8em;
+ border-radius:2px;
+ font:inherit;
+ line-height:1.3;
+ letter-spacing:.05em;
+ appearance:none;
+ cursor:inherit;
+ white-space:nowrap;
+}
+#qxWorld button:hover,#qxWorld button:focus-visible{
+ background:#76402b;
+ color:#fff0c2;
+ border-color:#ffeaad;
+ outline:1px solid #ffe2ab;
+ outline-offset:2px;
+}
+#qxWorld button[data-qw="close"]{background:var(--rust);box-shadow:inset 0 0 0 2px #632419,inset 0 0 0 3px #ebba784d}
+#qxWorld .qw-body{display:grid;grid-template-columns:minmax(0,1fr) min(24vw,22em);gap:1.55vw;align-items:stretch;min-height:0}
+#qxWorld .qw-land{
+ aspect-ratio:3/2;
+ position:relative;
+ align-self:center;
+ width:100%;
+ container-type:inline-size;
+ box-shadow:0 0 0 2px #271c15,0 0 0 3px #d4ac72,0 8px 24px #0b161a99;
+}
+#qxWorld .qw-land img,#qxWorld .qw-tags{position:absolute;inset:0;width:100%;height:100%}
+#qxWorld .qw-land img{display:block;pointer-events:none}
+#qxWorld .qw-pin{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ background:#f4e0baf2;color:#35221a;
+ font:700 clamp(10px,1.62cqw,27px)/1.35 "Noto Serif CJK TC","Noto Serif TC","Songti TC",PMingLiU,serif;
+ letter-spacing:.08em;
+ box-shadow:0 2px 5px #2a100d55;
+ padding:.18em .46em;
+ min-height:0;
+ border:.16em double #765337;
+ border-radius:.08em
+}
+#qxWorld .qw-pin[aria-current=location],#qxWorld .qw-pin:hover,#qxWorld .qw-pin:focus-visible{color:#fff5cd;background:#862f1f;border-color:#ffe1a8}
+#qxWorld .qw-pin[aria-current=location]::before{content:'◆';font-size:.69em;vertical-align:middle;margin-right:.35em}
+#qxWorld .qw-pin[aria-pressed=true]:not([aria-current]){outline:2px solid #fff3c9;outline-offset:2px;color:#fff1d6;background:#24403c;border-color:#ead9aa}
+#qxWorld .qw-notes{
+ overflow:auto;
+ min-height:0;
+ max-height:100%;
+ display:flex;flex-direction:column;justify-content:safe center;
+ padding:.5em .5em .5em .25em;
+ gap:1.1em;
+ scrollbar-color:var(--bronze) transparent;
+ scrollbar-width:thin;
+}
+#qxWorld .qw-road{border-bottom:1px solid #c99d6099;padding-bottom:1.2em}
+#qxWorld .qw-notes strong{font-weight:700;font-size:1.18em;letter-spacing:.08em;color:#ffe2a4}
+#qxWorld .qw-notes p{margin:.65em 0 .2em;font:inherit;line-height:1.84;color:#ece6cd}
+#qxWorld .qw-seal{display:inline-block;padding:.18em .32em .18em .46em;border:1px solid #e99565;background:#963621;line-height:1.3;color:#fff5d6;letter-spacing:.17em;margin:0 .65em .35em 0;font-size:.85em}
+#qxWorld .qw-legend,#qxWorld .qw-next{margin-top:.45em;color:#e1bd81;font-size:.94em}
+#qxWorld .qw-controls{display:flex;gap:.5em;margin-top:.1em}
+#qxWorld .qw-controls button[data-qw=locate]{flex:1}
+#qxWorld .qw-controls button:not([data-qw=locate]){min-width:2.45em}
+@media (max-aspect-ratio:6/5){
+ #qxWorld[open]{justify-content:safe center;gap:1em;padding:2vh 3.3vw}
+ #qxWorld .qw-bar,#qxWorld .qw-body{width:100%}
+ #qxWorld .qw-body{display:flex;flex-direction:column;min-height:0;gap:1em}
+ #qxWorld .qw-land{max-width:93dvh;flex-shrink:0}
+ #qxWorld .qw-notes{gap:.8em;max-height:none;align-self:center;width:min(100%,42em)}
+ #qxWorld .qw-road{padding-bottom:.65em}
+ #qxWorld .qw-notes p{margin:.28em 0;line-height:1.62}
+}
+@media (max-width:590px){
+ #qxWorld .qw-bar{gap:.4em;font-size:13px}
+ #qxWorld .qw-bar strong{font-size:1.24em;letter-spacing:.1em}
+ #qxWorld .qw-here{visibility:hidden;font-size:0}
+ #qxWorld .qw-pin{font-size:clamp(10px,2.9cqw,12px);padding:.2em .34em}
+}
+@media (min-aspect-ratio:6/5) and (max-height:660px){
+ #qxWorld{font-size:clamp(12px,2.8vh,15px)}
+ #qxWorld .qw-body{grid-template-columns:minmax(0,1fr) min(34vw,24em)}
+ #qxWorld .qw-body,#qxWorld .qw-bar{width:min(100%,calc((90dvh - 3.5em)*1.5 + min(34vw,24em)))}
+ #qxWorld .qw-notes{gap:.48em;max-height:calc(90dvh - 3.5em);padding:.28em}
+ #qxWorld .qw-road{padding-bottom:.5em}
+ #qxWorld .qw-notes p{margin:.2em 0;line-height:1.5}
+ #qxWorld .qw-notes strong{font-size:1.12em}
+ #qxWorld .qw-next,#qxWorld .qw-legend{margin:.2em 0 0}
+}
+@media(max-width:590px){
+ #qxWorld .qw-pin[aria-current=location]::before{content:none}
+ #qxWorld .qw-pin:nth-child(3){font-size:clamp(9px,2.55cqw,11px);padding-inline:.18em;letter-spacing:0}
+}
