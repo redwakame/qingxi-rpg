@@ -11,7 +11,7 @@ assert.equal(lamps.length,100);
 for(let n=1;n<=100;n++)assert(lamps.some(q=>q.id==='lamp'+n));
 // Compare each source line, allowing just the explicitly reviewed edits.
 const revisions = new Map(require('./journey-revisions.json'));
-for(let {id,lines} of require('../sample/campaign/lamps.json'))assert.deepEqual(lamps.find(q=>q.id==='lamp'+(+id.slice(1))).steps.flatMap(s=>s.lines),lines.map(([name,t])=>[(+id.slice(1)===42&&name==='孩子')?'病舍的孩子':name,revisions.get(t)??t]));
+for(let {id,lines} of require('../../edition/sample/campaign/lamps.json'))assert.deepEqual(lamps.find(q=>q.id==='lamp'+(+id.slice(1))).steps.flatMap(s=>s.lines),lines.map(([name,t])=>[(+id.slice(1)===42&&name==='孩子')?'病舍的孩子':name,revisions.get(t)??t]));
 const row=x=>x.map(a=>'"'+String(a).replaceAll('"','""')+'"').join(',');
 function csv(file,rows){fs.writeFileSync(path.join(__dirname,'audit',file),'\uFEFF'+rows.map(row).join('\r\n')+'\r\n')}
 const cast=new Map(), routes=[['章','類別','編號','名稱','序','可接主線進度','圖','地區','目標','互動','提示','句數','選項數']];

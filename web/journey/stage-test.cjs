@@ -4,7 +4,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 process.chdir(__dirname);
 const read=f=>fs.readFileSync(f+'.js','utf8');
 const [A,R,S,W,assets,P]=vm.runInNewContext(
- ['../scale-walk/scale','../scale-walk/nav','atlas','survey','widths','roads','trade','placements','patrols','alias','art-list','stories'].map(read).join('\n;\n')+'\n;[Atlas,Roads,Sites,window,Assets,Patrols]',{window:{}}
+ ['../../edition/scale-walk/scale','../../edition/scale-walk/nav','atlas','survey','widths','roads','trade','placements','patrols','alias','art-list','stories'].map(read).join('\n;\n')+'\n;[Atlas,Roads,Sites,window,Assets,Patrols]',{window:{}}
 );
 const steps=[...W.STORIES,...W.FOLK.map(f=>({ch:f.ch,id:'閒談',kind:'街坊',steps:[{...f,target:f.name,action:'talk'}]}))];
 const mast=ch=>steps.find(q=>q.id==='main'+ch);

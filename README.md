@@ -23,3 +23,13 @@
 - [舊版場景與程式](edition/) 供對照。各版有不同的資源路徑與依賴，玩遊戲請從 web 開始。
 
 本分支供接手《青溪渡》使用。請勿用本分支的舊造型、原型程式或測試圖覆蓋其他作品。
+
+## 驗證接手版本
+
+請在獨立工作副本執行。地圖工具會更新 checked.json 和 results 目錄，劇情測試輸出在 audit。重新編譯會更新該副本的 stories.js。
+
+    (cd maps-53 && node check.cjs && node chain.cjs)
+    (cd web/journey && node story-continuity-test.cjs && node story-test.cjs && node stage-test.cjs && node evidence-test.cjs)
+    (cd web/journey && node compile-stories.cjs)
+
+測試工具使用 Node.js，物證檢查另用 ImageMagick。兩份地圖檢查表可逐一與 guides 的同名 CSV 比對。

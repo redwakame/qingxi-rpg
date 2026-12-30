@@ -2,10 +2,10 @@
 // directly. It does not scrape the old game's HTML or load its save handlers.
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const filename = x => path.resolve(__dirname,'..',x);
+const filename = x => path.resolve(__dirname, x.startsWith('journey/') ? '..' : '../../edition',x);
 const read = x => fs.readFileSync(filename(x),'utf8');
 const evalFile = (file, exp) => vm.runInNewContext(read('sample/'+file+'.js')+'\n'+exp);
-const rows = require('../tools/anthology.cjs').collect();
+const rows = require('../../edition/tools/anthology.cjs').collect();
 const roster = read('design/NPC.csv').trim().split(/\r?\n/).map(x=>x.split(','));
 const names=roster.map(x=>x[2]);
 const together=(line)=>{let [name,...text]=line.split('|');return [name||'旁白',text.join('|')]};
@@ -15,7 +15,7 @@ const earlyAt={
  road:'柳岸石橋',bridge:'柳岸石橋',wood:'霧林野道',pine:'霧林野道',fern:'霧林野道',wolf:'霧林野道',ambush:'霧林野道',cart:'霧林野道',
  rescue:'祠後石洞',cache:'祠後石洞',hidden:'回音石室',keeper:'回音石室',spring:'回音石室'
 };
-const first=require('../routes-first/jobs.js').map(({id,name,kind,steps})=>({
+const first=require('../../edition/routes-first/jobs.js').map(({id,name,kind,steps})=>({
  ch:1,id:id==='main'?'main1':id,name,kind,minMain:({lamp1:11,lamp2:11,lamp4:11,lamp5:9,lamp6:8})[id]||0,
  steps:steps.map(({at,options,action,...q})=>({
   at:earlyAt[at],place:at,action:action==='defeat'?'boss':action==='drop'?'fight':action==='search'?'find':'talk',...q,
@@ -57,7 +57,7 @@ const folk=rows.filter(row=>row.kind==='人物').map(row=>{
  return {ch:row.ch,name:name||id,at:secondAt(n),npcId:name?id:undefined,lines:row.blocks[0][1].map(together),
     revisit:row.blocks[1]?.[1].map(together),movement:roster[n]?.[7]||'事件',activity:roster[n]?.[8]||''};
 });
-const lamps=require('../sample/campaign/lamps.json').map(({chapter,id,title,lines,revisit,condition})=>({
+const lamps=require('../../edition/sample/campaign/lamps.json').map(({chapter,id,title,lines,revisit,condition})=>({
    id:'lamp'+Number(id.slice(1)),ch:chapter,name:title,kind:'百家燈',lines,condition,revisit
 }));
 const additions=require('./story-extras.cjs');
