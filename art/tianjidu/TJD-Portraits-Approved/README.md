@@ -5,7 +5,7 @@
 | 人物與原圖 | 版本 | 款式 | PNG 尺寸 |
 | --- | --- | --- | --- |
 | [唐紫鈴](full/Ziling-02-Scarlet.png) | 02 | 亮櫻紅 | 1152 × 1792 |
-| [葉秋霜](full/Qiushuang-12B-SoftVermilion.png) | 12B | 柔朱紅 | 992 × 1586 |
+| [葉秋霜](full/Qiushuang-12B-SoftVermilion.png) | 12B | 柔朱紅，眉眼參照第 35 版 | 992 × 1586 |
 | [蘇晚晴](full/Wanqing-06B.png) | 06B | 微側 | 1024 × 1792 |
 | [沈長風](full/Changfeng-21C.png) | 21C | 持劍 | 1024 × 1792 |
 

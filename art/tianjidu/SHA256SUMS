@@ -1,12 +1,12 @@
 8e29ac735e5d75514384b543e98a06a8ea6624db7dc6b94bb51fb1d6116d6224  ./ARCHIVE.md
 e3c7f06db982c2aca64584ac6287982bc62dcf94c195cbf217238691992399d2  ./HANDOFF.md
-186182c172c1adf6967db716ee19a43056863214c8eedc162bc8e3fb5ed3f584  ./README.md
-61d82a8aff230cecbd505decdf0ed02b3d95288819e4a630fe1f61d34a45eba0  ./TJD-Portraits-Approved/Four-Lineup.jpg
-09b4fb0fe8a612ce27645535cb19abc2f4738be6a8e75745adbfea3c3d847fd7  ./TJD-Portraits-Approved/README.md
-ce6149d05d3ab249436f728c2e683ee2d5261111da1ef7397b03ffa40ac6c8f1  ./TJD-Portraits-Approved/SHA256SUMS
-a6349f8ee622c6be3505e0e198068feb4708356885e215734f9c8292c031ac17  ./TJD-Portraits-Approved/approved.json
+7c43710fed4af2120ee2380324513a6925dce68c25e48a53b6bc0e254b0ad519  ./README.md
+524b66e19c7afef1f46c12631d057333286d51653c474501395acb0292d1c055  ./TJD-Portraits-Approved/Four-Lineup.jpg
+4ff3fc035396b164f3692bb9dd56cd2ef5890ff4e9aea2fad867acf89aef4fd4  ./TJD-Portraits-Approved/README.md
+6549b54b34732e33187466d78a089165b02aa3edce49bc397c78465983541d45  ./TJD-Portraits-Approved/SHA256SUMS
+a0e0bafdc4c093a2514cf02e0813357e32b6106f943289152bd83b00c577f94c  ./TJD-Portraits-Approved/approved.json
 4f75cc22e20a870570894fee97064c8215b9deebb27528a23ee060df8bd56976  ./TJD-Portraits-Approved/full/Changfeng-21C.png
-8691af224b661c419859e23fe943e729752ff2b7c26544e2660a7499fda8152d  ./TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png
+cecbb27186ca52bceaa44fa74e4f197830ff40785bcc8b050c0a8d91588890df  ./TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png
 1e23dafdae853b03611bad977927171fd6bb3c223fc1951a3d9cd9403621df16  ./TJD-Portraits-Approved/full/Wanqing-06B.png
 6f4e24148598fc24c64d2043a4924a3b50dd724d9fea010132fe3378ca46036c  ./TJD-Portraits-Approved/full/Ziling-02-Scarlet.png
 28d72bcde0850bdfd35df7b1248178a8b464ec1ebf2d045cd772942e59fca705  ./Tianjidu-Cast-01/art/01-zhixia.png
@@ -328,4 +328,4 @@ deffbd762458be24b7d9b0ad118c11984ee50d3b4d73a462acac9f4f9a606bfb  ./archive/rest
 c7d24ae52b0c33ea05523b2d8c89cb3dcadb106574d9e10469276caec9a59f8a  ./linhai-cells.csv
 baf78a789e6a7a06125b2e7d13ebaf8f7043b9071b795c70d48cd481b9dd82cf  ./opening-audio-plan/SHA256SUMS
 503e5252e22b1a283d8a80988108544143038fa9fe02c2cefcbbe6c152d70e60  ./opening-study/SHA256SUMS
-d561a419046ba7b64984648390a880a7551c80769b241d6caabdeaec7ef96c70  ./portraits.json
+f3873195359771e0d2407d088b9d0482e06d4e552b48ebdd25bbc15cf089b0ff  ./portraits.json

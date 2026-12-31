@@ -15,11 +15,11 @@
     {
       "name": "葉秋霜",
       "version": "12B",
-      "variant": "柔朱紅",
+      "variant": "柔朱紅，眉眼參照第 35 版",
       "full": "full/Qiushuang-12B-SoftVermilion.png",
       "width": 992,
       "height": 1586,
-      "sha256": "8691af224b661c419859e23fe943e729752ff2b7c26544e2660a7499fda8152d"
+      "sha256": "cecbb27186ca52bceaa44fa74e4f197830ff40785bcc8b050c0a8d91588890df"
     },
     {
       "name": "蘇晚晴",

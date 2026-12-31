@@ -24,7 +24,7 @@
 | 沈長風 | [對話 PNG](Tianjidu-Changfeng-20/art/D00.png) | [全身 PNG](TJD-Portraits-Approved/full/Changfeng-21C.png) | 21C · 持劍全身定案 |
 | 唐紫鈴 | [對話 PNG](Tianjidu-Trio-35/dialogue/ziling.png) | [全身 PNG](TJD-Portraits-Approved/full/Ziling-02-Scarlet.png) | 02 · 亮櫻紅全身定案 |
 | 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](TJD-Portraits-Approved/full/Wanqing-06B.png) | 06B · 微側全身定案 |
-| 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png) | 12B · 柔朱紅全身定案 |
+| 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png) | 12B · 柔朱紅全身定案（眉眼參照第 35 版） |
 | 沈知夏 | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | 十九 · 暫定 |
 | 沈雲舒 | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | 十九 · 暫定 |
 | 監正 | [對話 PNG](opening-study/reference/jianzheng-dialogue.png) | [全身 PNG](opening-study/reference/jianzheng-approved.png) | 懸子站姿 · 定案 |
