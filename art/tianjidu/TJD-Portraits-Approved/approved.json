@@ -1,0 +1,43 @@
+{
+  "project": "天機渡",
+  "lineup": "Four-Lineup.jpg",
+  "scaleNote": "三位女主從髮頂至鞋底等高。長風按三位女主的平均頭高排版，比例只供立繪比對。",
+  "people": [
+    {
+      "name": "唐紫鈴",
+      "version": "02",
+      "variant": "亮櫻紅",
+      "full": "full/Ziling-02-Scarlet.png",
+      "width": 1152,
+      "height": 1792,
+      "sha256": "6f4e24148598fc24c64d2043a4924a3b50dd724d9fea010132fe3378ca46036c"
+    },
+    {
+      "name": "葉秋霜",
+      "version": "12B",
+      "variant": "柔朱紅",
+      "full": "full/Qiushuang-12B-SoftVermilion.png",
+      "width": 992,
+      "height": 1586,
+      "sha256": "8691af224b661c419859e23fe943e729752ff2b7c26544e2660a7499fda8152d"
+    },
+    {
+      "name": "蘇晚晴",
+      "version": "06B",
+      "variant": "微側",
+      "full": "full/Wanqing-06B.png",
+      "width": 1024,
+      "height": 1792,
+      "sha256": "1e23dafdae853b03611bad977927171fd6bb3c223fc1951a3d9cd9403621df16"
+    },
+    {
+      "name": "沈長風",
+      "version": "21C",
+      "variant": "持劍",
+      "full": "full/Changfeng-21C.png",
+      "width": 1024,
+      "height": 1792,
+      "sha256": "4f75cc22e20a870570894fee97064c8215b9deebb27528a23ee060df8bd56976"
+    }
+  ]
+}

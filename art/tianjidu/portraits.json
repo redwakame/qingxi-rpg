@@ -4,26 +4,30 @@
     {
       "name": "沈長風",
       "dialogue": "Tianjidu-Changfeng-20/art/D00.png",
-      "full": "Tianjidu-Changfeng-20/art/F01.png",
-      "status": "二十 · 動作通過"
+      "full": "TJD-Portraits-Approved/full/Changfeng-21C.png",
+      "status": "21C · 持劍全身定案",
+      "previousFull": "Tianjidu-Changfeng-20/art/F01.png"
     },
     {
       "name": "唐紫鈴",
       "dialogue": "Tianjidu-Trio-35/dialogue/ziling.png",
-      "full": "Tianjidu-Trio-35/full/ziling.png",
-      "status": "三十五 · 定案"
+      "full": "TJD-Portraits-Approved/full/Ziling-02-Scarlet.png",
+      "status": "02 · 亮櫻紅全身定案",
+      "previousFull": "Tianjidu-Trio-35/full/ziling.png"
     },
     {
       "name": "蘇晚晴",
       "dialogue": "Tianjidu-Trio-35/dialogue/wanqing.png",
-      "full": "Tianjidu-Trio-35/full/wanqing.png",
-      "status": "三十五 · 定案"
+      "full": "TJD-Portraits-Approved/full/Wanqing-06B.png",
+      "status": "06B · 微側全身定案",
+      "previousFull": "Tianjidu-Trio-35/full/wanqing.png"
     },
     {
       "name": "葉秋霜",
       "dialogue": "Tianjidu-Trio-35/dialogue/qiushuang.png",
-      "full": "Tianjidu-Trio-35/full/qiushuang.png",
-      "status": "三十五 · 定案"
+      "full": "TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png",
+      "status": "12B · 柔朱紅全身定案",
+      "previousFull": "Tianjidu-Trio-35/full/qiushuang.png"
     },
     {
       "name": "沈知夏",
@@ -77,5 +81,6 @@
   ],
   "approved": "Tianjidu-Changfeng-20/approved-v20.json",
   "baseline": "Tianjidu-Cast-19/sources.json",
-  "approvedTrio": "Tianjidu-Trio-35/approved-v35.json"
+  "approvedTrio": "Tianjidu-Trio-35/approved-v35.json",
+  "approvedFullBodies": "TJD-Portraits-Approved/approved.json"
 }

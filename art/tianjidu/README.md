@@ -1,6 +1,6 @@
 # 《天機渡》人物美術
 
-唐紫鈴、蘇晚晴、葉秋霜的全身及對話立繪以[第 35 版定案稿](Tianjidu-Trio-35/)為準。沈長風沿用第 20 版核准動作，監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。保留歷次歸檔的圖檔與審閱記錄。
+[四人全身立繪](TJD-Portraits-Approved/)採用唐紫鈴 02 亮櫻紅、葉秋霜 12B 柔朱紅、蘇晚晴 06B 微側、沈長風 21C 持劍。三位女主對話稿仍用[第 35 版](Tianjidu-Trio-35/)，長風原有動作與對話保留第 20 版。監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。
 
 ## 開場試映
 
@@ -8,6 +8,7 @@
 
 ## 立繪取用順序
 
+- [四人新版全身合圖](TJD-Portraits-Approved/Four-Lineup.jpg) · [原圖與尺寸](TJD-Portraits-Approved/approved.json)
 - [第 35 版三位女主定案稿](Tianjidu-Trio-35/) · [白底總覽](Tianjidu-Trio-35/overview.png) · [原檔清單與取景座標](Tianjidu-Trio-35/approved-v35.json)
 - [監正全身](opening-study/reference/jianzheng-approved.png) · [對話](opening-study/reference/jianzheng-dialogue.png) · [觀星臺](opening-study/reference/01-moonlight.png) · [懸子四格](opening-study/keys/07-unplayed-stone.png)。以監正本人為準，右手橫握微斜的白子，左手執酒。
 - [第二十版核准清單](Tianjidu-Changfeng-20/approved-v20.md) · [精確檔名及取景座標](Tianjidu-Changfeng-20/approved-v20.json) · [長風總覽](Tianjidu-Changfeng-20-both.jpg) · [秋霜舊版髮型](Tianjidu-Qiushuang-20-hair.jpg)
@@ -20,10 +21,10 @@
 
 | 人物 | 對話來源 | 全身來源 | 版本 |
 | --- | --- | --- | --- |
-| 沈長風 | [D00.png](Tianjidu-Changfeng-20/art/D00.png) | [F01.png](Tianjidu-Changfeng-20/art/F01.png) | 二十 · 動作通過 |
-| 唐紫鈴 | [對話 PNG](Tianjidu-Trio-35/dialogue/ziling.png) | [全身 PNG](Tianjidu-Trio-35/full/ziling.png) | 三十五 · 定案 |
-| 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](Tianjidu-Trio-35/full/wanqing.png) | 三十五 · 定案 |
-| 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](Tianjidu-Trio-35/full/qiushuang.png) | 三十五 · 定案 |
+| 沈長風 | [對話 PNG](Tianjidu-Changfeng-20/art/D00.png) | [全身 PNG](TJD-Portraits-Approved/full/Changfeng-21C.png) | 21C · 持劍全身定案 |
+| 唐紫鈴 | [對話 PNG](Tianjidu-Trio-35/dialogue/ziling.png) | [全身 PNG](TJD-Portraits-Approved/full/Ziling-02-Scarlet.png) | 02 · 亮櫻紅全身定案 |
+| 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](TJD-Portraits-Approved/full/Wanqing-06B.png) | 06B · 微側全身定案 |
+| 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png) | 12B · 柔朱紅全身定案 |
 | 沈知夏 | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | 十九 · 暫定 |
 | 沈雲舒 | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | 十九 · 暫定 |
 | 監正 | [對話 PNG](opening-study/reference/jianzheng-dialogue.png) | [全身 PNG](opening-study/reference/jianzheng-approved.png) | 懸子站姿 · 定案 |
