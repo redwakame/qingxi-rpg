@@ -11,22 +11,22 @@
     {
       "name": "唐紫鈴",
       "dialogue": "Tianjidu-Trio-35/dialogue/ziling.png",
-      "full": "TJD-Portraits-Approved/full/Ziling-02-Scarlet.png",
-      "status": "02 · 亮櫻紅全身定案",
+      "full": "TJD-Portraits-Approved/full/Ziling-Wisteria-02.png",
+      "status": "藤紫 02 · 霧藤紫無鈴全身定案",
       "previousFull": "Tianjidu-Trio-35/full/ziling.png"
     },
     {
       "name": "蘇晚晴",
       "dialogue": "Tianjidu-Trio-35/dialogue/wanqing.png",
-      "full": "TJD-Portraits-Approved/full/Wanqing-06B.png",
-      "status": "06B · 微側全身定案",
+      "full": "TJD-Portraits-Approved/full/Wanqing-03-Floral.png",
+      "status": "03 · 石榴紅花神全身定案",
       "previousFull": "Tianjidu-Trio-35/full/wanqing.png"
     },
     {
       "name": "葉秋霜",
       "dialogue": "Tianjidu-Trio-35/dialogue/qiushuang.png",
-      "full": "TJD-Portraits-Approved/full/Qiushuang-12B-SoftVermilion.png",
-      "status": "12B · 柔朱紅全身定案（眉眼參照第 35 版）",
+      "full": "TJD-Portraits-Approved/full/Qiushuang-Silver-02.png",
+      "status": "銀羽 02 · 側身持劍全身定案",
       "previousFull": "Tianjidu-Trio-35/full/qiushuang.png"
     },
     {
