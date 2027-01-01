@@ -1,0 +1,133 @@
+{
+  "project": "天機渡",
+  "collection": "三位女主立繪定稿",
+  "edition": 16,
+  "distribution": "index",
+  "people": [
+    {
+      "name": "唐紫鈴",
+      "style": "青花白瓷",
+      "faceCrop": [
+        480,
+        51,
+        384,
+        424
+      ],
+      "faceScale": 4,
+      "full": "Ziling-Full.png",
+      "face": "Ziling-Face.png",
+      "head": "Ziling-Head.png",
+      "half": "Ziling-Half.png"
+    },
+    {
+      "name": "蘇晚晴",
+      "style": "白金花神",
+      "faceCrop": [
+        504,
+        0,
+        384,
+        424
+      ],
+      "faceScale": 4,
+      "full": "Wanqing-Full.png",
+      "face": "Wanqing-Face.png",
+      "head": "Wanqing-Head.png",
+      "half": "Wanqing-Half.png"
+    },
+    {
+      "name": "葉秋霜",
+      "style": "靛藍銀葉",
+      "faceCrop": [
+        508,
+        48,
+        384,
+        424
+      ],
+      "faceScale": 4,
+      "full": "Qiushuang-Full.png",
+      "face": "Qiushuang-Face.png",
+      "head": "Qiushuang-Head.png",
+      "half": "Qiushuang-Half.png"
+    }
+  ],
+  "images": {
+    "Ziling-Full.png": {
+      "width": 1440,
+      "height": 2560,
+      "bytes": 6360865,
+      "sha256": "f1b9cb2b2d7adaff8cfcbe207eece0656f97f6b3705519a7f4791b4412b50992"
+    },
+    "Ziling-Face.png": {
+      "width": 1536,
+      "height": 1696,
+      "bytes": 4226814,
+      "sha256": "29918638355915590f6a1adb14b1ce7288aa83aa7be489c4b802cf9eb3efa7b1"
+    },
+    "Ziling-Head.png": {
+      "width": 1536,
+      "height": 1536,
+      "bytes": 3972360,
+      "sha256": "ccbf02d99bf48b06ddcca1c974d3b807585859c669e110857064e4e2ca5556f0"
+    },
+    "Ziling-Half.png": {
+      "width": 1280,
+      "height": 1450,
+      "bytes": 3482272,
+      "sha256": "3d250a8c4ff416f78ff18dc65773b09fae48020974251fac8a0556596b931f44"
+    },
+    "Wanqing-Full.png": {
+      "width": 1440,
+      "height": 2560,
+      "bytes": 3191412,
+      "sha256": "b5999bf97e867ca5752203714be5f4e03f4f4f0c528d1bedd10972008c7ff50e"
+    },
+    "Wanqing-Face.png": {
+      "width": 1536,
+      "height": 1696,
+      "bytes": 5021193,
+      "sha256": "a889736af0d0f60807066cb40ee3b61098fd6740a472b9f4a97c87887d0ab494"
+    },
+    "Wanqing-Head.png": {
+      "width": 1536,
+      "height": 1536,
+      "bytes": 4420103,
+      "sha256": "e5dc4fed90ce205fdc37451e81502611575e70a816dd31c0d750ebac6535a439"
+    },
+    "Wanqing-Half.png": {
+      "width": 846,
+      "height": 1428,
+      "bytes": 2405821,
+      "sha256": "4fac6f2d414546fd2f87da4b9fcedd2ed2cc757958d95b7d15f69ebee156b70c"
+    },
+    "Qiushuang-Full.png": {
+      "width": 1440,
+      "height": 2560,
+      "bytes": 6362283,
+      "sha256": "05685a1952ea0f97f97e3374444c8c410c3191b8e1f6fd8607d6c700b03984e5"
+    },
+    "Qiushuang-Face.png": {
+      "width": 1536,
+      "height": 1696,
+      "bytes": 4410993,
+      "sha256": "a74bf3d6511a8d15f6bd0269e83fc620a48b720e7bc1617b6a38812d90cc95e2"
+    },
+    "Qiushuang-Head.png": {
+      "width": 1536,
+      "height": 1536,
+      "bytes": 3839573,
+      "sha256": "8ed09422bfc05af37ca390bb388f6424e6b1ee8f5ca514897195f881ed07c97a"
+    },
+    "Qiushuang-Half.png": {
+      "width": 1280,
+      "height": 1450,
+      "bytes": 3208524,
+      "sha256": "884dafff8f8b1093d1436d9cdb57a7251713e0abbe6a2ff7045759f23fcb60a7"
+    },
+    "Trio.jpg": {
+      "width": 3160,
+      "height": 2082,
+      "bytes": 1844458,
+      "sha256": "93e29aae25ebc518e2fa9aeedc60e3c903a61239650c3f26812d96d13943b4d6"
+    }
+  }
+}

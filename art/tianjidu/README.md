@@ -1,6 +1,6 @@
 # 《天機渡》人物美術
 
-[四人全身立繪](TJD-Portraits-Approved/)採用葉秋霜銀羽劍訣、蘇晚晴 03 石榴紅花神、唐紫鈴霧藤紫無鈴、沈長風 21C 持劍。三位女主對話稿仍用[第 35 版](Tianjidu-Trio-35/)，長風原有動作與對話保留第 20 版。監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。
+唐紫鈴採青花白瓷、蘇晚晴採白金花神、葉秋霜採靛藍銀葉。[三位女主定稿索引](TJD-Heroines-16/approved.json)已收錄 13 張圖的尺寸、取景與校驗值。圖檔尚未上傳。沈長風沿用 21C 持劍。三位女主對話稿仍用[第 35 版](Tianjidu-Trio-35/)，長風原有動作與對話保留第 20 版。監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。
 
 ## 開場試映
 
@@ -8,8 +8,9 @@
 
 ## 立繪取用順序
 
-- [四人新版全身合圖](TJD-Portraits-Approved/Four-Lineup.jpg) · [原圖與尺寸](TJD-Portraits-Approved/approved.json)
-- [第 35 版三位女主定案稿](Tianjidu-Trio-35/) · [白底總覽](Tianjidu-Trio-35/overview.png) · [原檔清單與取景座標](Tianjidu-Trio-35/approved-v35.json)
+- [三位女主立繪定稿](TJD-Heroines-16/) · [尺寸和校驗值](TJD-Heroines-16/approved.json)
+- [前版四人全身合圖](TJD-Portraits-Approved/Four-Lineup.jpg) · [原圖與尺寸](TJD-Portraits-Approved/approved.json)
+- [第 35 版三位女主對話參考](Tianjidu-Trio-35/) · [白底總覽](Tianjidu-Trio-35/overview.png) · [原檔清單與取景座標](Tianjidu-Trio-35/approved-v35.json)
 - [監正全身](opening-study/reference/jianzheng-approved.png) · [對話](opening-study/reference/jianzheng-dialogue.png) · [觀星臺](opening-study/reference/01-moonlight.png) · [懸子四格](opening-study/keys/07-unplayed-stone.png)。以監正本人為準，右手橫握微斜的白子，左手執酒。
 - [第二十版核准清單](Tianjidu-Changfeng-20/approved-v20.md) · [精確檔名及取景座標](Tianjidu-Changfeng-20/approved-v20.json) · [長風總覽](Tianjidu-Changfeng-20-both.jpg) · [秋霜舊版髮型](Tianjidu-Qiushuang-20-hair.jpg)
 - [第十九版十二人總覽](Tianjidu-Cast-19-both.jpg) · [全身](Tianjidu-Cast-19-body.jpg) · [對話](Tianjidu-Cast-19-dialogue.jpg) · [五官](Tianjidu-Cast-19-face.jpg) · [原稿與取景](Tianjidu-Cast-19/sources.json)
@@ -17,14 +18,14 @@
 
 ## 十二人取圖索引
 
-下表列出目前使用的來源。三位女主與監正已分別提供全身及對話 PNG，無須重新裁切。相同檔名的對話與全身有時共用一張透明原稿，使用對應取景。長風的標準對話參考 D00 另計，F01 已包含在五張全身內。
+下表列出倉庫可取用的來源。三位女主與監正已分別提供全身及對話 PNG，無須重新裁切。相同檔名的對話與全身有時共用一張透明原稿，使用對應取景。長風的標準對話參考 D00 另計，F01 已包含在五張全身內。
 
 | 人物 | 對話來源 | 全身來源 | 版本 |
 | --- | --- | --- | --- |
 | 沈長風 | [對話 PNG](Tianjidu-Changfeng-20/art/D00.png) | [全身 PNG](TJD-Portraits-Approved/full/Changfeng-21C.png) | 21C · 持劍全身定案 |
-| 唐紫鈴 | [對話 PNG](Tianjidu-Trio-35/dialogue/ziling.png) | [全身 PNG](TJD-Portraits-Approved/full/Ziling-Wisteria-02.png) | 藤紫 02 · 霧藤紫無鈴全身定案 |
-| 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](TJD-Portraits-Approved/full/Wanqing-03-Floral.png) | 03 · 石榴紅花神全身定案 |
-| 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](TJD-Portraits-Approved/full/Qiushuang-Silver-02.png) | 銀羽 02 · 側身持劍全身定案 |
+| 唐紫鈴 | [對話 PNG](Tianjidu-Trio-35/dialogue/ziling.png) | [全身 PNG](TJD-Portraits-Approved/full/Ziling-Wisteria-02.png) | 舊版參照 · 青花白瓷定稿見索引 |
+| 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](TJD-Portraits-Approved/full/Wanqing-03-Floral.png) | 舊版參照 · 白金花神定稿見索引 |
+| 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](TJD-Portraits-Approved/full/Qiushuang-Silver-02.png) | 舊版參照 · 靛藍銀葉定稿見索引 |
 | 沈知夏 | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | 十九 · 暫定 |
 | 沈雲舒 | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | 十九 · 暫定 |
 | 監正 | [對話 PNG](opening-study/reference/jianzheng-dialogue.png) | [全身 PNG](opening-study/reference/jianzheng-approved.png) | 懸子站姿 · 定案 |
