@@ -2,7 +2,7 @@
   "project": "天機渡",
   "collection": "三位女主立繪定稿",
   "edition": 16,
-  "distribution": "index",
+  "distribution": "git",
   "people": [
     {
       "name": "唐紫鈴",
@@ -32,7 +32,14 @@
       "full": "Wanqing-Full.png",
       "face": "Wanqing-Face.png",
       "head": "Wanqing-Head.png",
-      "half": "Wanqing-Half.png"
+      "half": "Wanqing-Half.png",
+      "edition": 20,
+      "halfCrop": [
+        297,
+        6,
+        846,
+        1428
+      ]
     },
     {
       "name": "葉秋霜",
@@ -77,9 +84,9 @@
     },
     "Wanqing-Full.png": {
       "width": 1440,
-      "height": 2560,
-      "bytes": 3191412,
-      "sha256": "b5999bf97e867ca5752203714be5f4e03f4f4f0c528d1bedd10972008c7ff50e"
+      "height": 2592,
+      "bytes": 3164908,
+      "sha256": "823049c2fa464db4c9be2e142295b2ad51a24603857fbf2fe9ae31886a2fefb3"
     },
     "Wanqing-Face.png": {
       "width": 1536,
@@ -96,8 +103,8 @@
     "Wanqing-Half.png": {
       "width": 846,
       "height": 1428,
-      "bytes": 2405821,
-      "sha256": "4fac6f2d414546fd2f87da4b9fcedd2ed2cc757958d95b7d15f69ebee156b70c"
+      "bytes": 2371351,
+      "sha256": "c25410ec6fc436d531571a84c4cf06665a0df7c2e93c9b52b2022496ff4b075e"
     },
     "Qiushuang-Full.png": {
       "width": 1440,
@@ -126,8 +133,8 @@
     "Trio.jpg": {
       "width": 3160,
       "height": 2082,
-      "bytes": 1844458,
-      "sha256": "93e29aae25ebc518e2fa9aeedc60e3c903a61239650c3f26812d96d13943b4d6"
+      "bytes": 1857171,
+      "sha256": "3021518ce9d3976cbb01c10c7a3a00099cf5e005a23913d8c513b781d2655e21"
     }
   }
 }

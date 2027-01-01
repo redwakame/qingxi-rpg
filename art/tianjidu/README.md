@@ -1,6 +1,6 @@
 # 《天機渡》人物美術
 
-唐紫鈴採青花白瓷、蘇晚晴採白金花神、葉秋霜採靛藍銀葉。[三位女主定稿索引](TJD-Heroines-16/approved.json)已收錄 13 張圖的尺寸、取景與校驗值。圖檔尚未上傳。沈長風沿用 21C 持劍。三位女主對話稿仍用[第 35 版](Tianjidu-Trio-35/)，長風原有動作與對話保留第 20 版。監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。
+唐紫鈴採青花白瓷、蘇晚晴採白金花神、葉秋霜採靛藍銀葉。[三位女主定稿索引](TJD-Heroines-16/approved.json)已收錄 13 張圖的尺寸、取景與校驗值。[蘇晚晴第 20 版半身](TJD-Heroines-16/Wanqing-Half.png)及[三人合圖](TJD-Heroines-16/Trio.jpg)已同步更新。沈長風沿用 21C 持劍。三位女主對話稿仍用[第 35 版](Tianjidu-Trio-35/)，長風原有動作與對話保留第 20 版。監正採用[懸子站姿定案稿](opening-study/reference/jianzheng-approved.png)。其餘七位角色沿用第 19 版暫定稿。
 
 ## 開場試映
 
@@ -24,7 +24,7 @@
 | --- | --- | --- | --- |
 | 沈長風 | [對話 PNG](Tianjidu-Changfeng-20/art/D00.png) | [全身 PNG](TJD-Portraits-Approved/full/Changfeng-21C.png) | 21C · 持劍全身定案 |
 | 唐紫鈴 | [對話 PNG](Tianjidu-Trio-35/dialogue/ziling.png) | [全身 PNG](TJD-Portraits-Approved/full/Ziling-Wisteria-02.png) | 舊版參照 · 青花白瓷定稿見索引 |
-| 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](TJD-Portraits-Approved/full/Wanqing-03-Floral.png) | 舊版參照 · 白金花神定稿見索引 |
+| 蘇晚晴 | [對話 PNG](Tianjidu-Trio-35/dialogue/wanqing.png) | [全身 PNG](TJD-Heroines-16/Wanqing-Full.png) | 白金花神 · 第 20 版定稿 |
 | 葉秋霜 | [對話 PNG](Tianjidu-Trio-35/dialogue/qiushuang.png) | [全身 PNG](TJD-Portraits-Approved/full/Qiushuang-Silver-02.png) | 舊版參照 · 靛藍銀葉定稿見索引 |
 | 沈知夏 | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | [zhixia.png](Tianjidu-Cast-13/art/zhixia.png) | 十九 · 暫定 |
 | 沈雲舒 | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | [yunshu.png](Tianjidu-Cast-19/art/yunshu.png) | 十九 · 暫定 |
