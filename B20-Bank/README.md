@@ -2,7 +2,7 @@
 
 靜態審閱版，等待主創確認後才開工。範圍從監牢長風已上銬的掙扎，到引渡醒來後握拳。包含新版銀行篇與兩段宣紙回憶。
 
-[下載完整交付包](https://github.com/redwakame/qingxi-rpg/releases/download/tjd-b20-bank/TJD-B20-Bank.zip) · [下載校驗碼](https://github.com/redwakame/qingxi-rpg/releases/download/tjd-b20-bank/TJD-B20-Bank.zip.sha256) · [本輪並排](https://github.com/redwakame/qingxi-rpg/releases/download/tjd-b20-bank/Compare.jpg) · [84 格總覽](https://github.com/redwakame/qingxi-rpg/releases/download/tjd-b20-bank/Full84.jpg)
+[下載完整交付包](https://github.com/redwakame/qingxi-rpg/archive/refs/tags/tjd-b20-bank.zip) · [查看校驗碼](https://github.com/redwakame/qingxi-rpg/releases/tag/tjd-b20-bank) · [本輪並排](Review/Compare.jpg) · [84 格總覽](Review/Full84.jpg)
 
 ## 審閱順序
 
@@ -19,7 +19,7 @@
 - [逐格索引](FRAMES.csv) 對應 84 個播放位置與實際路徑。兄弟之約兩次回到三拳相碰，共用同一張原畫。
 - [交接文字](GAGA.txt) 可直接複製。建議開工後先驗 G07、G08、G11、G12、G16，再製作其餘段落。
 - `Keys/` 有 45 張原畫，`Context/` 有 38 張銜接用影片截幀，`Cast/` 有長風 21C、雙人畢業照臉部基準和女人質共 3 張，`Review/` 有 5 張審閱表。請用原畫製作，勿從排版圖裁圖。原始影片由剪輯端保管。
-- 下載 Release 內的 **TJD-B20-Bank.zip**。可用同頁的 .sha256 比對 ZIP，解壓後在 B20-Bank 目錄用 `sha256sum -c SHA256SUMS` 核對內檔。
+- 請下載標籤 tjd-b20-bank 的 Source code (zip)，該標籤只含本次交付。可用 Release 頁列出的 SHA-256 比對 ZIP，解壓後在 B20-Bank 目錄用 `sha256sum -c SHA256SUMS` 核對內檔。
 
 ## 動作核對
 
